@@ -47,7 +47,7 @@ GO_SUBDIRS += cmd internal apis
 # ====================================================================================
 # Setup Kubernetes tools
 
-KIND_VERSION = v0.30.0
+KIND_VERSION = v0.33.0
 UP_VERSION = v0.41.0
 UP_CHANNEL = stable
 UPTEST_VERSION ?= v2.2.0
@@ -199,19 +199,28 @@ e2e: local-deploy uptest
 
 crddiff:
 	@$(INFO) Checking breaking CRD schema changes
-	@for crd in $${MODIFIED_CRD_LIST}; do \
+	@breaking=0; \
+	for crd in $${MODIFIED_CRD_LIST}; do \
 		if ! git cat-file -e "$${GITHUB_BASE_REF}:$${crd}" 2>/dev/null; then \
 			echo "CRD $${crd} does not exist in the $${GITHUB_BASE_REF} branch. Skipping..." ; \
 			continue ; \
 		fi ; \
 		echo "Checking $${crd} for breaking API changes..." ; \
-		changes_detected=$$(go run github.com/upbound/uptest/cmd/crddiff@$(CRDDIFF_VERSION) revision --enable-upjet-extensions <(git cat-file -p "$${GITHUB_BASE_REF}:$${crd}") "$${crd}" 2>&1) ; \
-		if [[ $$? != 0 ]] ; then \
+		upjet_flag="--enable-upjet-extensions" ; \
+		case "$${crd}" in *providerconfigs.yaml|*providerconfigusages.yaml) upjet_flag="" ;; esac ; \
+		changes_detected=$$(go run github.com/upbound/uptest/cmd/crddiff@$(CRDDIFF_VERSION) revision $${upjet_flag} <(git cat-file -p "$${GITHUB_BASE_REF}:$${crd}") "$${crd}" 2>&1) ; \
+		rc=$$? ; \
+		if [[ $${rc} != 0 ]] && echo "$${changes_detected}" | grep -qE '^ *- ' && ! echo "$${changes_detected}" | grep -E '^ *- ' | grep -qvE '^ *- (Schema changed|Properties changed|Modified property: .*|Required changed|Deleted required property: .*)$$' ; then \
+			echo "Only required properties were relaxed, not breaking:" ; \
+			echo "$${changes_detected}" ; \
+		elif [[ $${rc} != 0 ]] ; then \
 			printf "\033[31m"; echo "Breaking change detected!"; printf "\033[0m" ; \
 			echo "$${changes_detected}" ; \
 			echo ; \
+			breaking=1 ; \
 		fi ; \
-	done
+	done ; \
+	if [[ $${breaking} != 0 ]] ; then $(FAIL) ; fi
 	@$(OK) Checking breaking CRD schema changes
 
 schema-version-diff:

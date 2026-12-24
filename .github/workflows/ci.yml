@@ -14,7 +14,6 @@ on:
 env:
   # Common versions
   GO_VERSION: "1.27.5"
-  GOLANGCI_VERSION: "v2.5.0"
   DOCKER_BUILDX_VERSION: "v0.8.2"
 
   # Common users. We can't run a step 'if secrets.XXX != ""' but we can run a
@@ -59,7 +58,7 @@ jobs:
 
       - name: Get modified CRDs
         id: modified-crds
-        uses: tj-actions/changed-files@v41
+        uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
         with:
           files: |
             package/crds/**
