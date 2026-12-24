@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type EFSShareSnapshotInitParameters struct {
@@ -113,8 +112,8 @@ type EFSShareSnapshotSpec struct {
 
 // EFSShareSnapshotStatus defines the observed state of EFSShareSnapshot.
 type EFSShareSnapshotStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        EFSShareSnapshotObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               EFSShareSnapshotObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

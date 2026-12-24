@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type HealthMonitorInitParameters struct {
@@ -231,11 +230,11 @@ type LoadbalancerPoolInitParameters struct {
 
 	// Reference to a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDRef *v1.NamespacedReference `json:"loadbalancerIdRef,omitempty" tf:"-"`
+	LoadbalancerIDRef *v2.NamespacedReference `json:"loadbalancerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDSelector *v1.NamespacedSelector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
+	LoadbalancerIDSelector *v2.NamespacedSelector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
 
 	// Pool name
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -310,11 +309,11 @@ type LoadbalancerPoolParameters struct {
 
 	// Reference to a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDRef *v1.NamespacedReference `json:"loadbalancerIdRef,omitempty" tf:"-"`
+	LoadbalancerIDRef *v2.NamespacedReference `json:"loadbalancerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDSelector *v1.NamespacedSelector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
+	LoadbalancerIDSelector *v2.NamespacedSelector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
 
 	// Pool name
 	// +kubebuilder:validation:Optional
@@ -395,8 +394,8 @@ type LoadbalancerPoolSpec struct {
 
 // LoadbalancerPoolStatus defines the observed state of LoadbalancerPool.
 type LoadbalancerPoolStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LoadbalancerPoolObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LoadbalancerPoolObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

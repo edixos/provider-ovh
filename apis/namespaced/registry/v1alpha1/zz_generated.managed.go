@@ -5,204 +5,204 @@ Copyright 2022 Upbound Inc.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this ContainerRegistry.
-func (mg *ContainerRegistry) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ContainerRegistry) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this ContainerRegistry.
-func (mg *ContainerRegistry) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ContainerRegistry) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ContainerRegistry.
-func (mg *ContainerRegistry) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *ContainerRegistry) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ContainerRegistry.
-func (mg *ContainerRegistry) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *ContainerRegistry) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ContainerRegistry.
-func (mg *ContainerRegistry) SetConditions(c ...xpv1.Condition) {
+func (mg *ContainerRegistry) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this ContainerRegistry.
-func (mg *ContainerRegistry) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ContainerRegistry) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ContainerRegistry.
-func (mg *ContainerRegistry) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *ContainerRegistry) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ContainerRegistry.
-func (mg *ContainerRegistry) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *ContainerRegistry) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ContainerRegistryIPRestrictionsManagement.
-func (mg *ContainerRegistryIPRestrictionsManagement) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ContainerRegistryIPRestrictionsManagement) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this ContainerRegistryIPRestrictionsManagement.
-func (mg *ContainerRegistryIPRestrictionsManagement) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ContainerRegistryIPRestrictionsManagement) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ContainerRegistryIPRestrictionsManagement.
-func (mg *ContainerRegistryIPRestrictionsManagement) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *ContainerRegistryIPRestrictionsManagement) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ContainerRegistryIPRestrictionsManagement.
-func (mg *ContainerRegistryIPRestrictionsManagement) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *ContainerRegistryIPRestrictionsManagement) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ContainerRegistryIPRestrictionsManagement.
-func (mg *ContainerRegistryIPRestrictionsManagement) SetConditions(c ...xpv1.Condition) {
+func (mg *ContainerRegistryIPRestrictionsManagement) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this ContainerRegistryIPRestrictionsManagement.
-func (mg *ContainerRegistryIPRestrictionsManagement) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ContainerRegistryIPRestrictionsManagement) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ContainerRegistryIPRestrictionsManagement.
-func (mg *ContainerRegistryIPRestrictionsManagement) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *ContainerRegistryIPRestrictionsManagement) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ContainerRegistryIPRestrictionsManagement.
-func (mg *ContainerRegistryIPRestrictionsManagement) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *ContainerRegistryIPRestrictionsManagement) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ContainerRegistryIPRestrictionsRegistry.
-func (mg *ContainerRegistryIPRestrictionsRegistry) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ContainerRegistryIPRestrictionsRegistry) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this ContainerRegistryIPRestrictionsRegistry.
-func (mg *ContainerRegistryIPRestrictionsRegistry) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ContainerRegistryIPRestrictionsRegistry) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ContainerRegistryIPRestrictionsRegistry.
-func (mg *ContainerRegistryIPRestrictionsRegistry) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *ContainerRegistryIPRestrictionsRegistry) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ContainerRegistryIPRestrictionsRegistry.
-func (mg *ContainerRegistryIPRestrictionsRegistry) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *ContainerRegistryIPRestrictionsRegistry) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ContainerRegistryIPRestrictionsRegistry.
-func (mg *ContainerRegistryIPRestrictionsRegistry) SetConditions(c ...xpv1.Condition) {
+func (mg *ContainerRegistryIPRestrictionsRegistry) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this ContainerRegistryIPRestrictionsRegistry.
-func (mg *ContainerRegistryIPRestrictionsRegistry) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ContainerRegistryIPRestrictionsRegistry) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ContainerRegistryIPRestrictionsRegistry.
-func (mg *ContainerRegistryIPRestrictionsRegistry) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *ContainerRegistryIPRestrictionsRegistry) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ContainerRegistryIPRestrictionsRegistry.
-func (mg *ContainerRegistryIPRestrictionsRegistry) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *ContainerRegistryIPRestrictionsRegistry) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ContainerRegistryOIDC.
-func (mg *ContainerRegistryOIDC) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ContainerRegistryOIDC) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this ContainerRegistryOIDC.
-func (mg *ContainerRegistryOIDC) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ContainerRegistryOIDC) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ContainerRegistryOIDC.
-func (mg *ContainerRegistryOIDC) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *ContainerRegistryOIDC) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ContainerRegistryOIDC.
-func (mg *ContainerRegistryOIDC) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *ContainerRegistryOIDC) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ContainerRegistryOIDC.
-func (mg *ContainerRegistryOIDC) SetConditions(c ...xpv1.Condition) {
+func (mg *ContainerRegistryOIDC) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this ContainerRegistryOIDC.
-func (mg *ContainerRegistryOIDC) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ContainerRegistryOIDC) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ContainerRegistryOIDC.
-func (mg *ContainerRegistryOIDC) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *ContainerRegistryOIDC) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ContainerRegistryOIDC.
-func (mg *ContainerRegistryOIDC) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *ContainerRegistryOIDC) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ContainerRegistryUser.
-func (mg *ContainerRegistryUser) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ContainerRegistryUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this ContainerRegistryUser.
-func (mg *ContainerRegistryUser) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ContainerRegistryUser) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ContainerRegistryUser.
-func (mg *ContainerRegistryUser) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *ContainerRegistryUser) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ContainerRegistryUser.
-func (mg *ContainerRegistryUser) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *ContainerRegistryUser) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ContainerRegistryUser.
-func (mg *ContainerRegistryUser) SetConditions(c ...xpv1.Condition) {
+func (mg *ContainerRegistryUser) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this ContainerRegistryUser.
-func (mg *ContainerRegistryUser) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ContainerRegistryUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ContainerRegistryUser.
-func (mg *ContainerRegistryUser) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *ContainerRegistryUser) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ContainerRegistryUser.
-func (mg *ContainerRegistryUser) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *ContainerRegistryUser) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

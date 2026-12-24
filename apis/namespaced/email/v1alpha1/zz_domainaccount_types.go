@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type DomainAccountInitParameters struct {
@@ -26,7 +25,7 @@ type DomainAccountInitParameters struct {
 	Domain *string `json:"domain,omitempty" tf:"domain,omitempty"`
 
 	// Password of the email account
-	PasswordSecretRef v1.LocalSecretKeySelector `json:"passwordSecretRef" tf:"-"`
+	PasswordSecretRef v2.LocalSecretKeySelector `json:"passwordSecretRef" tf:"-"`
 
 	// Size of the email account in bytes
 	Size *float64 `json:"size,omitempty" tf:"size,omitempty"`
@@ -71,7 +70,7 @@ type DomainAccountParameters struct {
 
 	// Password of the email account
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef v1.LocalSecretKeySelector `json:"passwordSecretRef" tf:"-"`
+	PasswordSecretRef v2.LocalSecretKeySelector `json:"passwordSecretRef" tf:"-"`
 
 	// Size of the email account in bytes
 	// +kubebuilder:validation:Optional
@@ -97,8 +96,8 @@ type DomainAccountSpec struct {
 
 // DomainAccountStatus defines the observed state of DomainAccount.
 type DomainAccountStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        DomainAccountObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               DomainAccountObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

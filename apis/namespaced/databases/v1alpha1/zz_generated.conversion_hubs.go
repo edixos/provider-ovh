@@ -7,6 +7,63 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *ManagedAnalytics) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedAnalyticsClickhouseDatabase) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedAnalyticsClickhouseUser) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedAnalyticsIntegration) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedAnalyticsLogSubscription) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedAnalyticsOpensearchUser) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedAnalyticsPrometheus) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedAnalyticsUser) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedDatabase) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedDatabaseDatabase) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedDatabaseIntegration) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedDatabaseLogSubscription) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedDatabaseMongodbPrometheus) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedDatabaseMongodbUser) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedDatabasePostgresqlConnectionPool) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedDatabasePostgresqlUser) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedDatabasePrometheus) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedDatabaseUser) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedDatabaseValkeyUser) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *ProjectDatabase) Hub() {}
 
 // Hub marks this type as a conversion hub.

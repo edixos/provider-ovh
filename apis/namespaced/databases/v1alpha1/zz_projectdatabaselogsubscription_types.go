@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ProjectDatabaseLogSubscriptionInitParameters struct {
@@ -23,11 +22,11 @@ type ProjectDatabaseLogSubscriptionInitParameters struct {
 
 	// Reference to a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// The database engine for which you want to manage a subscription. To get a full list of available engine visit. public documentation.
 	// Name of the engine of the service
@@ -100,11 +99,11 @@ type ProjectDatabaseLogSubscriptionParameters struct {
 
 	// Reference to a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// The database engine for which you want to manage a subscription. To get a full list of available engine visit. public documentation.
 	// Name of the engine of the service
@@ -145,8 +144,8 @@ type ProjectDatabaseLogSubscriptionSpec struct {
 
 // ProjectDatabaseLogSubscriptionStatus defines the observed state of ProjectDatabaseLogSubscription.
 type ProjectDatabaseLogSubscriptionStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ProjectDatabaseLogSubscriptionObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ProjectDatabaseLogSubscriptionObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

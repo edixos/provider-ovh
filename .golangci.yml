@@ -109,6 +109,11 @@ linters:
       - linters:
           - gosec
         text: "G104:"
+      # crossplane-runtime event.NewAPIRecorder still takes a record.EventRecorder.
+      - linters:
+          - staticcheck
+        path: internal/controller/(cluster|namespaced)/providerconfig/
+        text: "SA1019:.*GetEventRecorderFor is deprecated"
     paths:
       - zz_\..+\.go$
       - third_party$

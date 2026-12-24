@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type APIServerInitParameters struct {
@@ -140,6 +140,7 @@ type ClusterInitParameters struct {
 	IPAllocationPolicy []IPAllocationPolicyInitParameters `json:"ipAllocationPolicy,omitempty" tf:"ip_allocation_policy,omitempty"`
 
 	// Selected mode for kube-proxy. Changing this value recreates the resource, including ETCD user data. Defaults to iptables.
+	// Selected mode for kube-proxy: `iptables` or `ipvs`. Only available on the `free` plan.
 	KubeProxyMode *string `json:"kubeProxyMode,omitempty" tf:"kube_proxy_mode,omitempty"`
 
 	// Subnet ID to use for Public Load Balancers, this subnet must belong to  private_network_id. Defaults to the same subnet as the nodes (see nodes_subnet_id). Requires private_network_id to be defined. See more network requirements in the documentation for more information.
@@ -154,13 +155,14 @@ type ClusterInitParameters struct {
 
 	// Reference to a Subnet in network to populate nodesSubnetId.
 	// +kubebuilder:validation:Optional
-	NodesSubnetIDRef *v1.Reference `json:"nodesSubnetIdRef,omitempty" tf:"-"`
+	NodesSubnetIDRef *v2.Reference `json:"nodesSubnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in network to populate nodesSubnetId.
 	// +kubebuilder:validation:Optional
-	NodesSubnetIDSelector *v1.Selector `json:"nodesSubnetIdSelector,omitempty" tf:"-"`
+	NodesSubnetIDSelector *v2.Selector `json:"nodesSubnetIdSelector,omitempty" tf:"-"`
 
 	// Plan of the MKS cluster free or standard. Default to free. Migration to another plan is not implemented yet.
+	// Plan of the MKS cluster: `free` or `standard`. Migration to another plan is not implemented yet.
 	Plan *string `json:"plan,omitempty" tf:"plan,omitempty"`
 
 	// The private network configuration. If this is set then the 2 parameters below shall be defined.
@@ -173,11 +175,11 @@ type ClusterInitParameters struct {
 
 	// Reference to a PrivateNetwork in network to populate privateNetworkId.
 	// +kubebuilder:validation:Optional
-	PrivateNetworkIDRef *v1.Reference `json:"privateNetworkIdRef,omitempty" tf:"-"`
+	PrivateNetworkIDRef *v2.Reference `json:"privateNetworkIdRef,omitempty" tf:"-"`
 
 	// Selector for a PrivateNetwork in network to populate privateNetworkId.
 	// +kubebuilder:validation:Optional
-	PrivateNetworkIDSelector *v1.Selector `json:"privateNetworkIdSelector,omitempty" tf:"-"`
+	PrivateNetworkIDSelector *v2.Selector `json:"privateNetworkIdSelector,omitempty" tf:"-"`
 
 	// a valid OVHcloud public cloud region ID in which the kubernetes cluster will be available. Ex.: "GRA9". Defaults to all public cloud regions. Changing this value recreates the resource.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
@@ -254,6 +256,7 @@ type ClusterObservation struct {
 	IsUpToDate *bool `json:"isUpToDate,omitempty" tf:"is_up_to_date,omitempty"`
 
 	// Selected mode for kube-proxy. Changing this value recreates the resource, including ETCD user data. Defaults to iptables.
+	// Selected mode for kube-proxy: `iptables` or `ipvs`. Only available on the `free` plan.
 	KubeProxyMode *string `json:"kubeProxyMode,omitempty" tf:"kube_proxy_mode,omitempty"`
 
 	// Subnet ID to use for Public Load Balancers, this subnet must belong to  private_network_id. Defaults to the same subnet as the nodes (see nodes_subnet_id). Requires private_network_id to be defined. See more network requirements in the documentation for more information.
@@ -273,6 +276,7 @@ type ClusterObservation struct {
 	NodesURL *string `json:"nodesUrl,omitempty" tf:"nodes_url,omitempty"`
 
 	// Plan of the MKS cluster free or standard. Default to free. Migration to another plan is not implemented yet.
+	// Plan of the MKS cluster: `free` or `standard`. Migration to another plan is not implemented yet.
 	Plan *string `json:"plan,omitempty" tf:"plan,omitempty"`
 
 	// The private network configuration. If this is set then the 2 parameters below shall be defined.
@@ -327,6 +331,7 @@ type ClusterParameters struct {
 	IPAllocationPolicy []IPAllocationPolicyParameters `json:"ipAllocationPolicy,omitempty" tf:"ip_allocation_policy,omitempty"`
 
 	// Selected mode for kube-proxy. Changing this value recreates the resource, including ETCD user data. Defaults to iptables.
+	// Selected mode for kube-proxy: `iptables` or `ipvs`. Only available on the `free` plan.
 	// +kubebuilder:validation:Optional
 	KubeProxyMode *string `json:"kubeProxyMode,omitempty" tf:"kube_proxy_mode,omitempty"`
 
@@ -345,13 +350,14 @@ type ClusterParameters struct {
 
 	// Reference to a Subnet in network to populate nodesSubnetId.
 	// +kubebuilder:validation:Optional
-	NodesSubnetIDRef *v1.Reference `json:"nodesSubnetIdRef,omitempty" tf:"-"`
+	NodesSubnetIDRef *v2.Reference `json:"nodesSubnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in network to populate nodesSubnetId.
 	// +kubebuilder:validation:Optional
-	NodesSubnetIDSelector *v1.Selector `json:"nodesSubnetIdSelector,omitempty" tf:"-"`
+	NodesSubnetIDSelector *v2.Selector `json:"nodesSubnetIdSelector,omitempty" tf:"-"`
 
 	// Plan of the MKS cluster free or standard. Default to free. Migration to another plan is not implemented yet.
+	// Plan of the MKS cluster: `free` or `standard`. Migration to another plan is not implemented yet.
 	// +kubebuilder:validation:Optional
 	Plan *string `json:"plan,omitempty" tf:"plan,omitempty"`
 
@@ -367,11 +373,11 @@ type ClusterParameters struct {
 
 	// Reference to a PrivateNetwork in network to populate privateNetworkId.
 	// +kubebuilder:validation:Optional
-	PrivateNetworkIDRef *v1.Reference `json:"privateNetworkIdRef,omitempty" tf:"-"`
+	PrivateNetworkIDRef *v2.Reference `json:"privateNetworkIdRef,omitempty" tf:"-"`
 
 	// Selector for a PrivateNetwork in network to populate privateNetworkId.
 	// +kubebuilder:validation:Optional
-	PrivateNetworkIDSelector *v1.Selector `json:"privateNetworkIdSelector,omitempty" tf:"-"`
+	PrivateNetworkIDSelector *v2.Selector `json:"privateNetworkIdSelector,omitempty" tf:"-"`
 
 	// a valid OVHcloud public cloud region ID in which the kubernetes cluster will be available. Ex.: "GRA9". Defaults to all public cloud regions. Changing this value recreates the resource.
 	// +kubebuilder:validation:Optional
@@ -933,8 +939,8 @@ type UIParameters struct {
 
 // ClusterSpec defines the desired state of Cluster
 type ClusterSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ClusterParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ClusterParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -950,8 +956,8 @@ type ClusterSpec struct {
 
 // ClusterStatus defines the observed state of Cluster.
 type ClusterStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ClusterObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ClusterObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

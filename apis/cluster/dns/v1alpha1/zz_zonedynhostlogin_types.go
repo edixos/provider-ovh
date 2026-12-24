@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ZoneDynhostLoginInitParameters struct {
@@ -21,7 +21,7 @@ type ZoneDynhostLoginInitParameters struct {
 
 	// (String, Sensitive) Password of the login
 	// Password of the login
-	PasswordSecretRef v1.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
+	PasswordSecretRef v2.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
 
 	// (String) Subdomain that the login will be allowed to update (use * to allow all)
 	// Subdomain that the login will be allowed to update (use * to allow all)
@@ -66,7 +66,7 @@ type ZoneDynhostLoginParameters struct {
 	// (String, Sensitive) Password of the login
 	// Password of the login
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef v1.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
+	PasswordSecretRef v2.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
 
 	// (String) Subdomain that the login will be allowed to update (use * to allow all)
 	// Subdomain that the login will be allowed to update (use * to allow all)
@@ -81,8 +81,8 @@ type ZoneDynhostLoginParameters struct {
 
 // ZoneDynhostLoginSpec defines the desired state of ZoneDynhostLogin
 type ZoneDynhostLoginSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ZoneDynhostLoginParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ZoneDynhostLoginParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -98,8 +98,8 @@ type ZoneDynhostLoginSpec struct {
 
 // ZoneDynhostLoginStatus defines the observed state of ZoneDynhostLogin.
 type ZoneDynhostLoginStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ZoneDynhostLoginObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ZoneDynhostLoginObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

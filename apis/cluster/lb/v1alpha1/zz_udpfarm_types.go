@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type UDPFarmInitParameters struct {
@@ -95,8 +95,8 @@ type UDPFarmParameters struct {
 
 // UDPFarmSpec defines the desired state of UDPFarm
 type UDPFarmSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     UDPFarmParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   UDPFarmParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -112,8 +112,8 @@ type UDPFarmSpec struct {
 
 // UDPFarmStatus defines the observed state of UDPFarm.
 type UDPFarmStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        UDPFarmObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               UDPFarmObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

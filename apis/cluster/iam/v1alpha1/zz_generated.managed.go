@@ -5,254 +5,254 @@ Copyright 2022 Upbound Inc.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this IAMLogSubscription.
-func (mg *IAMLogSubscription) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *IAMLogSubscription) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this IAMLogSubscription.
-func (mg *IAMLogSubscription) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *IAMLogSubscription) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this IAMLogSubscription.
-func (mg *IAMLogSubscription) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *IAMLogSubscription) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this IAMLogSubscription.
-func (mg *IAMLogSubscription) GetProviderConfigReference() *xpv1.Reference {
+func (mg *IAMLogSubscription) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this IAMLogSubscription.
-func (mg *IAMLogSubscription) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *IAMLogSubscription) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this IAMLogSubscription.
-func (mg *IAMLogSubscription) SetConditions(c ...xpv1.Condition) {
+func (mg *IAMLogSubscription) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this IAMLogSubscription.
-func (mg *IAMLogSubscription) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *IAMLogSubscription) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this IAMLogSubscription.
-func (mg *IAMLogSubscription) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *IAMLogSubscription) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this IAMLogSubscription.
-func (mg *IAMLogSubscription) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *IAMLogSubscription) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this IAMLogSubscription.
-func (mg *IAMLogSubscription) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *IAMLogSubscription) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this IAMPermissionsGroup.
-func (mg *IAMPermissionsGroup) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *IAMPermissionsGroup) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this IAMPermissionsGroup.
-func (mg *IAMPermissionsGroup) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *IAMPermissionsGroup) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this IAMPermissionsGroup.
-func (mg *IAMPermissionsGroup) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *IAMPermissionsGroup) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this IAMPermissionsGroup.
-func (mg *IAMPermissionsGroup) GetProviderConfigReference() *xpv1.Reference {
+func (mg *IAMPermissionsGroup) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this IAMPermissionsGroup.
-func (mg *IAMPermissionsGroup) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *IAMPermissionsGroup) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this IAMPermissionsGroup.
-func (mg *IAMPermissionsGroup) SetConditions(c ...xpv1.Condition) {
+func (mg *IAMPermissionsGroup) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this IAMPermissionsGroup.
-func (mg *IAMPermissionsGroup) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *IAMPermissionsGroup) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this IAMPermissionsGroup.
-func (mg *IAMPermissionsGroup) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *IAMPermissionsGroup) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this IAMPermissionsGroup.
-func (mg *IAMPermissionsGroup) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *IAMPermissionsGroup) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this IAMPermissionsGroup.
-func (mg *IAMPermissionsGroup) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *IAMPermissionsGroup) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this IAMPolicy.
-func (mg *IAMPolicy) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *IAMPolicy) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this IAMPolicy.
-func (mg *IAMPolicy) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *IAMPolicy) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this IAMPolicy.
-func (mg *IAMPolicy) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *IAMPolicy) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this IAMPolicy.
-func (mg *IAMPolicy) GetProviderConfigReference() *xpv1.Reference {
+func (mg *IAMPolicy) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this IAMPolicy.
-func (mg *IAMPolicy) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *IAMPolicy) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this IAMPolicy.
-func (mg *IAMPolicy) SetConditions(c ...xpv1.Condition) {
+func (mg *IAMPolicy) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this IAMPolicy.
-func (mg *IAMPolicy) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *IAMPolicy) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this IAMPolicy.
-func (mg *IAMPolicy) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *IAMPolicy) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this IAMPolicy.
-func (mg *IAMPolicy) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *IAMPolicy) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this IAMPolicy.
-func (mg *IAMPolicy) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *IAMPolicy) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this IAMResourceGroup.
-func (mg *IAMResourceGroup) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *IAMResourceGroup) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this IAMResourceGroup.
-func (mg *IAMResourceGroup) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *IAMResourceGroup) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this IAMResourceGroup.
-func (mg *IAMResourceGroup) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *IAMResourceGroup) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this IAMResourceGroup.
-func (mg *IAMResourceGroup) GetProviderConfigReference() *xpv1.Reference {
+func (mg *IAMResourceGroup) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this IAMResourceGroup.
-func (mg *IAMResourceGroup) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *IAMResourceGroup) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this IAMResourceGroup.
-func (mg *IAMResourceGroup) SetConditions(c ...xpv1.Condition) {
+func (mg *IAMResourceGroup) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this IAMResourceGroup.
-func (mg *IAMResourceGroup) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *IAMResourceGroup) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this IAMResourceGroup.
-func (mg *IAMResourceGroup) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *IAMResourceGroup) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this IAMResourceGroup.
-func (mg *IAMResourceGroup) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *IAMResourceGroup) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this IAMResourceGroup.
-func (mg *IAMResourceGroup) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *IAMResourceGroup) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this IAMResourceTags.
-func (mg *IAMResourceTags) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *IAMResourceTags) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this IAMResourceTags.
-func (mg *IAMResourceTags) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *IAMResourceTags) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this IAMResourceTags.
-func (mg *IAMResourceTags) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *IAMResourceTags) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this IAMResourceTags.
-func (mg *IAMResourceTags) GetProviderConfigReference() *xpv1.Reference {
+func (mg *IAMResourceTags) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this IAMResourceTags.
-func (mg *IAMResourceTags) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *IAMResourceTags) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this IAMResourceTags.
-func (mg *IAMResourceTags) SetConditions(c ...xpv1.Condition) {
+func (mg *IAMResourceTags) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this IAMResourceTags.
-func (mg *IAMResourceTags) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *IAMResourceTags) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this IAMResourceTags.
-func (mg *IAMResourceTags) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *IAMResourceTags) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this IAMResourceTags.
-func (mg *IAMResourceTags) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *IAMResourceTags) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this IAMResourceTags.
-func (mg *IAMResourceTags) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *IAMResourceTags) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

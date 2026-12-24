@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ProjectDatabaseIntegrationInitParameters struct {
@@ -22,11 +22,11 @@ type ProjectDatabaseIntegrationInitParameters struct {
 
 	// Reference to a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// ID of the destination service.
 	// ID of the destination service
@@ -101,11 +101,11 @@ type ProjectDatabaseIntegrationParameters struct {
 
 	// Reference to a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// ID of the destination service.
 	// ID of the destination service
@@ -140,8 +140,8 @@ type ProjectDatabaseIntegrationParameters struct {
 
 // ProjectDatabaseIntegrationSpec defines the desired state of ProjectDatabaseIntegration
 type ProjectDatabaseIntegrationSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ProjectDatabaseIntegrationParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ProjectDatabaseIntegrationParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -157,8 +157,8 @@ type ProjectDatabaseIntegrationSpec struct {
 
 // ProjectDatabaseIntegrationStatus defines the observed state of ProjectDatabaseIntegration.
 type ProjectDatabaseIntegrationStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ProjectDatabaseIntegrationObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ProjectDatabaseIntegrationObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

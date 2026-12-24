@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type CloudprojectInitParameters struct {
@@ -48,8 +48,8 @@ type CloudprojectParameters struct {
 
 // CloudprojectSpec defines the desired state of Cloudproject
 type CloudprojectSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     CloudprojectParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   CloudprojectParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -65,8 +65,8 @@ type CloudprojectSpec struct {
 
 // CloudprojectStatus defines the observed state of Cloudproject.
 type CloudprojectStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        CloudprojectObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               CloudprojectObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -1,0 +1,947 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: manageddatabases.databases.ovh.m.edixos.io
+spec:
+  group: databases.ovh.m.edixos.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - ovh
+    kind: ManagedDatabase
+    listKind: ManagedDatabaseList
+    plural: manageddatabases
+    singular: manageddatabase
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: ManagedDatabase is the Schema for the ManagedDatabases API. <no
+          value>
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ManagedDatabaseSpec defines the desired state of ManagedDatabase
+            properties:
+              forProvider:
+                properties:
+                  backup:
+                    properties:
+                      regions:
+                        description: Regions where the backups are stored.
+                        items:
+                          type: string
+                        type: array
+                      time:
+                        description: Time of the daily backup, as HH:MM UTC.
+                        type: string
+                    type: object
+                  deletionProtected:
+                    description: Whether the service is protected from deletion. It
+                      must be false to destroy the service.
+                    type: boolean
+                  description:
+                    description: Description of the service.
+                    type: string
+                  engine:
+                    description: 'Engine of the service: mongodb, mysql, postgresql,
+                      valkey. Changing it recreates the service.'
+                    type: string
+                  flavor:
+                    description: Flavor of the nodes. Available flavors are returned
+                      by the capabilities endpoint.
+                    type: string
+                  forkSourceBackupId:
+                    description: ID of the backup to create the service from. When
+                      it and fork_source_point_in_time are null, the latest backup
+                      of fork_source_service_id is used. Changing it to another value
+                      recreates the service.
+                    type: string
+                  forkSourcePointInTime:
+                    description: Point in time to create the service from, in RFC
+                      3339 format. The source service must have point-in-time recovery
+                      enabled. Changing it to another value recreates the service.
+                    type: string
+                  forkSourceServiceId:
+                    description: ID of the service to create this one from, using
+                      one of its backups. Changing it to another value recreates the
+                      service.
+                    type: string
+                  maintenanceWindow:
+                    properties:
+                      startTimeUtc:
+                        description: Start time of the maintenance window, as HH:MM
+                          UTC.
+                        type: string
+                    type: object
+                  network:
+                    properties:
+                      authorizedIps:
+                        properties:
+                          rules:
+                            items:
+                              properties:
+                                cidr:
+                                  description: CIDR block, with no bit set after its
+                                    prefix length, such as 203.0.113.0/24, or 203.0.113.5/32
+                                    for one address.
+                                  type: string
+                                description:
+                                  description: Description of the rule.
+                                  type: string
+                              type: object
+                            type: array
+                        type: object
+                      networkId:
+                        description: 'ID of the private network the service is attached
+                          to. It can''t change after the creation: the plan refuses
+                          a change rather than recreate the service.'
+                        type: string
+                      public:
+                        description: Whether the service is published on a public
+                          address, with a public domain name and TLS. The authorized
+                          IPs apply to it too. Changing it sends a PATCH request,
+                          which a consumer key must allow.
+                        type: boolean
+                      subnetId:
+                        description: ID of the subnet the service is attached to.
+                          It can't change after the creation, like network_id.
+                        type: string
+                    type: object
+                  nodesCount:
+                    description: 'Number of nodes. Set it on a plan of more than one
+                      node: without it, the API creates one node, which such a plan
+                      refuses.'
+                    type: number
+                  plan:
+                    description: Plan of the service. Available plans are returned
+                      by the capabilities endpoint.
+                    type: string
+                  prometheusEnabled:
+                    description: Whether the Prometheus endpoint is enabled.
+                    type: boolean
+                  region:
+                    description: Region of the nodes, such as eu-west-gra. Changing
+                      it recreates the service.
+                    type: string
+                  serviceName:
+                    description: ID of the public cloud project. If omitted, the OVH_CLOUD_PROJECT_SERVICE
+                      environment variable is used. Changing it recreates the service.
+                    type: string
+                  storage:
+                    properties:
+                      size:
+                        properties:
+                          unit:
+                            description: 'Unit of the size: GB or MB.'
+                            type: string
+                          value:
+                            description: Size, in the unit.
+                            type: number
+                        type: object
+                    type: object
+                  timeouts:
+                    properties:
+                      create:
+                        description: Wait for the creation of the service. Defaults
+                          to 40m.
+                        type: string
+                      delete:
+                        description: Wait for the deletion of the service. Defaults
+                          to 20m.
+                        type: string
+                      update:
+                        description: Wait for an update of the service. Defaults to
+                          40m.
+                        type: string
+                    type: object
+                  version:
+                    description: Engine version. Available versions are returned by
+                      the capabilities endpoint.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  backup:
+                    properties:
+                      regions:
+                        description: Regions where the backups are stored.
+                        items:
+                          type: string
+                        type: array
+                      time:
+                        description: Time of the daily backup, as HH:MM UTC.
+                        type: string
+                    type: object
+                  deletionProtected:
+                    description: Whether the service is protected from deletion. It
+                      must be false to destroy the service.
+                    type: boolean
+                  description:
+                    description: Description of the service.
+                    type: string
+                  engine:
+                    description: 'Engine of the service: mongodb, mysql, postgresql,
+                      valkey. Changing it recreates the service.'
+                    type: string
+                  flavor:
+                    description: Flavor of the nodes. Available flavors are returned
+                      by the capabilities endpoint.
+                    type: string
+                  forkSourceBackupId:
+                    description: ID of the backup to create the service from. When
+                      it and fork_source_point_in_time are null, the latest backup
+                      of fork_source_service_id is used. Changing it to another value
+                      recreates the service.
+                    type: string
+                  forkSourcePointInTime:
+                    description: Point in time to create the service from, in RFC
+                      3339 format. The source service must have point-in-time recovery
+                      enabled. Changing it to another value recreates the service.
+                    type: string
+                  forkSourceServiceId:
+                    description: ID of the service to create this one from, using
+                      one of its backups. Changing it to another value recreates the
+                      service.
+                    type: string
+                  maintenanceWindow:
+                    properties:
+                      startTimeUtc:
+                        description: Start time of the maintenance window, as HH:MM
+                          UTC.
+                        type: string
+                    type: object
+                  network:
+                    properties:
+                      authorizedIps:
+                        properties:
+                          rules:
+                            items:
+                              properties:
+                                cidr:
+                                  description: CIDR block, with no bit set after its
+                                    prefix length, such as 203.0.113.0/24, or 203.0.113.5/32
+                                    for one address.
+                                  type: string
+                                description:
+                                  description: Description of the rule.
+                                  type: string
+                              type: object
+                            type: array
+                        type: object
+                      networkId:
+                        description: 'ID of the private network the service is attached
+                          to. It can''t change after the creation: the plan refuses
+                          a change rather than recreate the service.'
+                        type: string
+                      public:
+                        description: Whether the service is published on a public
+                          address, with a public domain name and TLS. The authorized
+                          IPs apply to it too. Changing it sends a PATCH request,
+                          which a consumer key must allow.
+                        type: boolean
+                      subnetId:
+                        description: ID of the subnet the service is attached to.
+                          It can't change after the creation, like network_id.
+                        type: string
+                    type: object
+                  nodesCount:
+                    description: 'Number of nodes. Set it on a plan of more than one
+                      node: without it, the API creates one node, which such a plan
+                      refuses.'
+                    type: number
+                  plan:
+                    description: Plan of the service. Available plans are returned
+                      by the capabilities endpoint.
+                    type: string
+                  prometheusEnabled:
+                    description: Whether the Prometheus endpoint is enabled.
+                    type: boolean
+                  region:
+                    description: Region of the nodes, such as eu-west-gra. Changing
+                      it recreates the service.
+                    type: string
+                  serviceName:
+                    description: ID of the public cloud project. If omitted, the OVH_CLOUD_PROJECT_SERVICE
+                      environment variable is used. Changing it recreates the service.
+                    type: string
+                  storage:
+                    properties:
+                      size:
+                        properties:
+                          unit:
+                            description: 'Unit of the size: GB or MB.'
+                            type: string
+                          value:
+                            description: Size, in the unit.
+                            type: number
+                        type: object
+                    type: object
+                  timeouts:
+                    properties:
+                      create:
+                        description: Wait for the creation of the service. Defaults
+                          to 40m.
+                        type: string
+                      delete:
+                        description: Wait for the deletion of the service. Defaults
+                          to 20m.
+                        type: string
+                      update:
+                        description: Wait for an update of the service. Defaults to
+                          40m.
+                        type: string
+                    type: object
+                  version:
+                    description: Engine version. Available versions are returned by
+                      the capabilities endpoint.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  kind: ClusterProviderConfig
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  kind:
+                    description: Kind of the referenced object.
+                    type: string
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                required:
+                - kind
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                required:
+                - name
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.engine is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.engine)
+                || (has(self.initProvider) && has(self.initProvider.engine))'
+            - message: spec.forProvider.flavor is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.flavor)
+                || (has(self.initProvider) && has(self.initProvider.flavor))'
+            - message: spec.forProvider.plan is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.plan)
+                || (has(self.initProvider) && has(self.initProvider.plan))'
+            - message: spec.forProvider.region is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.region)
+                || (has(self.initProvider) && has(self.initProvider.region))'
+            - message: spec.forProvider.version is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.version)
+                || (has(self.initProvider) && has(self.initProvider.version))'
+          status:
+            description: ManagedDatabaseStatus defines the observed state of ManagedDatabase.
+            properties:
+              atProvider:
+                properties:
+                  advancedConfiguration:
+                    additionalProperties:
+                      type: string
+                    description: Advanced configuration properties requested for the
+                      service, with the defaults the API adds.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  backup:
+                    properties:
+                      regions:
+                        description: Regions where the backups are stored.
+                        items:
+                          type: string
+                        type: array
+                      time:
+                        description: Time of the daily backup, as HH:MM UTC.
+                        type: string
+                    type: object
+                  checksum:
+                    description: Hash of the service, computed by the API.
+                    type: string
+                  createdAt:
+                    description: Creation date of the service.
+                    type: string
+                  currentState:
+                    properties:
+                      advancedConfiguration:
+                        additionalProperties:
+                          type: string
+                        description: Advanced configuration properties.
+                        type: object
+                        x-kubernetes-map-type: granular
+                      backup:
+                        properties:
+                          pitr:
+                            description: Date until which point-in-time recovery is
+                              available.
+                            type: string
+                          regions:
+                            description: Regions where the backups are stored.
+                            items:
+                              type: string
+                            type: array
+                          retentionDays:
+                            description: Number of days the backups are kept.
+                            type: number
+                          time:
+                            description: Time of the daily backup, as HH:MM UTC.
+                            type: string
+                        type: object
+                      capabilities:
+                        additionalProperties:
+                          properties:
+                            create:
+                              description: State of the create action.
+                              type: string
+                            delete:
+                              description: State of the delete action.
+                              type: string
+                            read:
+                              description: State of the read action.
+                              type: string
+                            update:
+                              description: State of the update action.
+                              type: string
+                          type: object
+                        type: object
+                      deletionProtected:
+                        description: Whether the service is protected from deletion.
+                        type: boolean
+                      description:
+                        description: Description of the service.
+                        type: string
+                      endpoints:
+                        items:
+                          properties:
+                            component:
+                              description: Component reached through the endpoint.
+                              type: string
+                            domain:
+                              description: Domain name of the endpoint.
+                              type: string
+                            path:
+                              description: Path of the endpoint.
+                              type: string
+                            port:
+                              description: Port of the endpoint.
+                              type: number
+                            public:
+                              description: Whether the endpoint uses the public domain
+                                name of the service.
+                              type: boolean
+                            scheme:
+                              description: Scheme of the endpoint.
+                              type: string
+                            ssl:
+                              description: Whether TLS is enabled on the endpoint.
+                              type: boolean
+                            sslMode:
+                              description: TLS mode of the endpoint.
+                              type: string
+                            uri:
+                              description: Connection URI of the endpoint.
+                              type: string
+                          type: object
+                        type: array
+                      engineCapabilities:
+                        properties:
+                          advancedConfigurationProperties:
+                            items:
+                              properties:
+                                default:
+                                  description: Default value of the property.
+                                  type: string
+                                description:
+                                  description: Description of the property.
+                                  type: string
+                                maximum:
+                                  description: Maximum value of a numeric property.
+                                  type: number
+                                minimum:
+                                  description: Minimum value of a numeric property.
+                                  type: number
+                                name:
+                                  description: Name of the property.
+                                  type: string
+                                requiresRestart:
+                                  description: Whether changing the property restarts
+                                    the service.
+                                  type: boolean
+                                type:
+                                  description: 'Type of the property: BOOLEAN, DOUBLE,
+                                    LONG or STRING.'
+                                  type: string
+                                values:
+                                  description: Possible values of a string property.
+                                  items:
+                                    type: string
+                                  type: array
+                              type: object
+                            type: array
+                          backupRegions:
+                            description: Regions where the backups can be stored.
+                            items:
+                              type: string
+                            type: array
+                          categories:
+                            description: Command categories a user can be given. Valkey
+                              only.
+                            items:
+                              type: string
+                            type: array
+                          commands:
+                            description: Commands a user can be given. Valkey only.
+                            items:
+                              type: string
+                            type: array
+                          integrations:
+                            items:
+                              properties:
+                                destinationEngine:
+                                  description: Engine of the destination service.
+                                  type: string
+                                parameters:
+                                  items:
+                                    properties:
+                                      name:
+                                        description: Name of the parameter.
+                                        type: string
+                                      type:
+                                        description: 'Type of the parameter: INTEGER
+                                          or STRING.'
+                                        type: string
+                                    type: object
+                                  type: array
+                                sourceEngine:
+                                  description: Engine of the source service.
+                                  type: string
+                                type:
+                                  description: Type of the integration.
+                                  type: string
+                              type: object
+                            type: array
+                        type: object
+                      flavor:
+                        description: Flavor of the nodes.
+                        type: string
+                      maintenanceWindow:
+                        properties:
+                          startTimeUtc:
+                            description: Start time of the maintenance window, as
+                              HH:MM UTC.
+                            type: string
+                        type: object
+                      network:
+                        properties:
+                          authorizedIps:
+                            properties:
+                              rules:
+                                items:
+                                  properties:
+                                    cidr:
+                                      description: CIDR block.
+                                      type: string
+                                    createdAt:
+                                      description: Creation date of the rule.
+                                      type: string
+                                    description:
+                                      description: Description of the rule.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          networkId:
+                            description: ID of the private network.
+                            type: string
+                          public:
+                            description: Whether the service is published on a public
+                              address.
+                            type: boolean
+                          subnetId:
+                            description: ID of the subnet.
+                            type: string
+                        type: object
+                      nodes:
+                        items:
+                          properties:
+                            createdAt:
+                              description: Creation date of the node.
+                              type: string
+                            flavor:
+                              description: Flavor of the node.
+                              type: string
+                            id:
+                              description: ID of the node.
+                              type: string
+                            location:
+                              properties:
+                                availabilityZone:
+                                  description: Availability zone of the node.
+                                  type: string
+                                region:
+                                  description: Region of the node.
+                                  type: string
+                              type: object
+                            name:
+                              description: Name of the node.
+                              type: string
+                            port:
+                              description: Port of the node.
+                              type: number
+                            role:
+                              description: 'Role of the node: PRIMARY, SECONDARY,
+                                STANDBY…'
+                              type: string
+                            status:
+                              description: Readiness of the node.
+                              type: string
+                          type: object
+                        type: array
+                      nodesCount:
+                        description: Number of nodes.
+                        type: number
+                      plan:
+                        description: Plan of the service.
+                        type: string
+                      prometheusEnabled:
+                        description: Whether the Prometheus endpoint is enabled.
+                        type: boolean
+                      status:
+                        description: Status of the service reported by the engine.
+                        type: string
+                      storage:
+                        properties:
+                          size:
+                            properties:
+                              unit:
+                                description: Unit of the size.
+                                type: string
+                              value:
+                                description: Size, in the unit.
+                                type: number
+                            type: object
+                          type:
+                            description: Type of storage.
+                            type: string
+                        type: object
+                      version:
+                        description: Engine version.
+                        type: string
+                    type: object
+                  currentTasks:
+                    items:
+                      properties:
+                        errors:
+                          items:
+                            properties:
+                              message:
+                                description: Description of the error.
+                                type: string
+                            type: object
+                          type: array
+                        id:
+                          description: ID of the task.
+                          type: string
+                        link:
+                          description: Link to the details of the task.
+                          type: string
+                        status:
+                          description: 'Status of the task: ERROR, PENDING, RUNNING,
+                            SCHEDULED or WAITING_USER_INPUT.'
+                          type: string
+                        type:
+                          description: Type of the task.
+                          type: string
+                      type: object
+                    type: array
+                  deletionProtected:
+                    description: Whether the service is protected from deletion. It
+                      must be false to destroy the service.
+                    type: boolean
+                  description:
+                    description: Description of the service.
+                    type: string
+                  engine:
+                    description: 'Engine of the service: mongodb, mysql, postgresql,
+                      valkey. Changing it recreates the service.'
+                    type: string
+                  flavor:
+                    description: Flavor of the nodes. Available flavors are returned
+                      by the capabilities endpoint.
+                    type: string
+                  forkSourceBackupId:
+                    description: ID of the backup to create the service from. When
+                      it and fork_source_point_in_time are null, the latest backup
+                      of fork_source_service_id is used. Changing it to another value
+                      recreates the service.
+                    type: string
+                  forkSourcePointInTime:
+                    description: Point in time to create the service from, in RFC
+                      3339 format. The source service must have point-in-time recovery
+                      enabled. Changing it to another value recreates the service.
+                    type: string
+                  forkSourceServiceId:
+                    description: ID of the service to create this one from, using
+                      one of its backups. Changing it to another value recreates the
+                      service.
+                    type: string
+                  id:
+                    type: string
+                  maintenanceWindow:
+                    properties:
+                      startTimeUtc:
+                        description: Start time of the maintenance window, as HH:MM
+                          UTC.
+                        type: string
+                    type: object
+                  network:
+                    properties:
+                      authorizedIps:
+                        properties:
+                          rules:
+                            items:
+                              properties:
+                                cidr:
+                                  description: CIDR block, with no bit set after its
+                                    prefix length, such as 203.0.113.0/24, or 203.0.113.5/32
+                                    for one address.
+                                  type: string
+                                description:
+                                  description: Description of the rule.
+                                  type: string
+                              type: object
+                            type: array
+                        type: object
+                      networkId:
+                        description: 'ID of the private network the service is attached
+                          to. It can''t change after the creation: the plan refuses
+                          a change rather than recreate the service.'
+                        type: string
+                      public:
+                        description: Whether the service is published on a public
+                          address, with a public domain name and TLS. The authorized
+                          IPs apply to it too. Changing it sends a PATCH request,
+                          which a consumer key must allow.
+                        type: boolean
+                      subnetId:
+                        description: ID of the subnet the service is attached to.
+                          It can't change after the creation, like network_id.
+                        type: string
+                    type: object
+                  nodesCount:
+                    description: 'Number of nodes. Set it on a plan of more than one
+                      node: without it, the API creates one node, which such a plan
+                      refuses.'
+                    type: number
+                  plan:
+                    description: Plan of the service. Available plans are returned
+                      by the capabilities endpoint.
+                    type: string
+                  prometheusEnabled:
+                    description: Whether the Prometheus endpoint is enabled.
+                    type: boolean
+                  region:
+                    description: Region of the nodes, such as eu-west-gra. Changing
+                      it recreates the service.
+                    type: string
+                  resourceStatus:
+                    description: 'Readiness of the service: CREATING, UPDATING, READY,
+                      ERROR, OUT_OF_SYNC, DELETING… The next apply updates an OUT_OF_SYNC
+                      service, sending its configuration again.'
+                    type: string
+                  serviceName:
+                    description: ID of the public cloud project. If omitted, the OVH_CLOUD_PROJECT_SERVICE
+                      environment variable is used. Changing it recreates the service.
+                    type: string
+                  storage:
+                    properties:
+                      size:
+                        properties:
+                          unit:
+                            description: 'Unit of the size: GB or MB.'
+                            type: string
+                          value:
+                            description: Size, in the unit.
+                            type: number
+                        type: object
+                    type: object
+                  timeouts:
+                    properties:
+                      create:
+                        description: Wait for the creation of the service. Defaults
+                          to 40m.
+                        type: string
+                      delete:
+                        description: Wait for the deletion of the service. Defaults
+                          to 20m.
+                        type: string
+                      update:
+                        description: Wait for an update of the service. Defaults to
+                          40m.
+                        type: string
+                    type: object
+                  updatedAt:
+                    description: Last update date of the service.
+                    type: string
+                  version:
+                    description: Engine version. Available versions are returned by
+                      the capabilities endpoint.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
+              observedGeneration:
+                description: |-
+                  ObservedGeneration is the latest metadata.generation
+                  which resulted in either a ready state, or stalled due to error
+                  it can not recover from without human intervention.
+                format: int64
+                type: integer
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

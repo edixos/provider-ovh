@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type IpRestrictionInitParameters struct {
@@ -27,11 +27,11 @@ type IpRestrictionInitParameters struct {
 
 	// Reference to a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDRef *v1.Reference `json:"kubeIdRef,omitempty" tf:"-"`
+	KubeIDRef *v2.Reference `json:"kubeIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDSelector *v1.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
+	KubeIDSelector *v2.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
 
 	// The id of the public cloud project. If omitted, the OVH_CLOUD_PROJECT_SERVICE environment variable is used. Changing this value recreates the resource.
 	// Service name
@@ -71,11 +71,11 @@ type IpRestrictionParameters struct {
 
 	// Reference to a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDRef *v1.Reference `json:"kubeIdRef,omitempty" tf:"-"`
+	KubeIDRef *v2.Reference `json:"kubeIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDSelector *v1.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
+	KubeIDSelector *v2.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
 
 	// The id of the public cloud project. If omitted, the OVH_CLOUD_PROJECT_SERVICE environment variable is used. Changing this value recreates the resource.
 	// Service name
@@ -85,8 +85,8 @@ type IpRestrictionParameters struct {
 
 // IpRestrictionSpec defines the desired state of IpRestriction
 type IpRestrictionSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     IpRestrictionParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   IpRestrictionParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -102,8 +102,8 @@ type IpRestrictionSpec struct {
 
 // IpRestrictionStatus defines the observed state of IpRestriction.
 type IpRestrictionStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        IpRestrictionObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               IpRestrictionObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

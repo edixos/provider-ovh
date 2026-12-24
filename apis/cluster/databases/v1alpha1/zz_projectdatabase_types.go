@@ -10,49 +10,8 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
-
-type EndpointsInitParameters struct {
-}
-
-type EndpointsObservation struct {
-
-	// Type of component the URI relates to.
-	// Type of component the URI relates to
-	Component *string `json:"component,omitempty" tf:"component,omitempty"`
-
-	// Domain of the cluster.
-	// Domain of the cluster
-	Domain *string `json:"domain,omitempty" tf:"domain,omitempty"`
-
-	// Path of the endpoint.
-	// Path of the endpoint
-	Path *string `json:"path,omitempty" tf:"path,omitempty"`
-
-	// Connection port for the endpoint.
-	// Connection port for the endpoint
-	Port *int64 `json:"port,omitempty" tf:"port,omitempty"`
-
-	// Defines whether the endpoint uses SSL.
-	// Defines whether the endpoint uses SSL
-	SSL *bool `json:"ssl,omitempty" tf:"ssl,omitempty"`
-
-	// SSL mode used to connect to the service if the SSL is enabled.
-	// SSL mode used to connect to the service if the SSL is enabled
-	SSLMode *string `json:"sslMode,omitempty" tf:"ssl_mode,omitempty"`
-
-	// Scheme used to generate the URI.
-	// Scheme used to generate the URI
-	Scheme *string `json:"scheme,omitempty" tf:"scheme,omitempty"`
-
-	// URI of the endpoint.
-	// URI of the endpoint
-	URI *string `json:"uri,omitempty" tf:"uri,omitempty"`
-}
-
-type EndpointsParameters struct {
-}
 
 type IPRestrictionsInitParameters struct {
 
@@ -93,52 +52,45 @@ type IPRestrictionsParameters struct {
 	IP *string `json:"ip,omitempty" tf:"ip,omitempty"`
 }
 
-type NodesInitParameters struct {
-
-	// Private network id in which the node should be deployed. It's the regional openstackId of the private network
-	// Private network ID in which the node is. It's the regional openstackId of the private network.
-	NetworkID *string `json:"networkId,omitempty" tf:"network_id,omitempty"`
-
-	// Public cloud region in which the node should be deployed. Ex: "GRA'.
-	// Region of the node
-	Region *string `json:"region,omitempty" tf:"region,omitempty"`
-
-	// Private subnet ID in which the node is.
-	// Private subnet ID in which the node is
-	SubnetID *string `json:"subnetId,omitempty" tf:"subnet_id,omitempty"`
+type ProjectDatabaseEndpointsInitParameters struct {
 }
 
-type NodesObservation struct {
+type ProjectDatabaseEndpointsObservation struct {
 
-	// Private network id in which the node should be deployed. It's the regional openstackId of the private network
-	// Private network ID in which the node is. It's the regional openstackId of the private network.
-	NetworkID *string `json:"networkId,omitempty" tf:"network_id,omitempty"`
+	// Type of component the URI relates to.
+	// Type of component the URI relates to
+	Component *string `json:"component,omitempty" tf:"component,omitempty"`
 
-	// Public cloud region in which the node should be deployed. Ex: "GRA'.
-	// Region of the node
-	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+	// Domain of the cluster.
+	// Domain of the cluster
+	Domain *string `json:"domain,omitempty" tf:"domain,omitempty"`
 
-	// Private subnet ID in which the node is.
-	// Private subnet ID in which the node is
-	SubnetID *string `json:"subnetId,omitempty" tf:"subnet_id,omitempty"`
+	// Path of the endpoint.
+	// Path of the endpoint
+	Path *string `json:"path,omitempty" tf:"path,omitempty"`
+
+	// Connection port for the endpoint.
+	// Connection port for the endpoint
+	Port *int64 `json:"port,omitempty" tf:"port,omitempty"`
+
+	// Defines whether the endpoint uses SSL.
+	// Defines whether the endpoint uses SSL
+	SSL *bool `json:"ssl,omitempty" tf:"ssl,omitempty"`
+
+	// SSL mode used to connect to the service if the SSL is enabled.
+	// SSL mode used to connect to the service if the SSL is enabled
+	SSLMode *string `json:"sslMode,omitempty" tf:"ssl_mode,omitempty"`
+
+	// Scheme used to generate the URI.
+	// Scheme used to generate the URI
+	Scheme *string `json:"scheme,omitempty" tf:"scheme,omitempty"`
+
+	// URI of the endpoint.
+	// URI of the endpoint
+	URI *string `json:"uri,omitempty" tf:"uri,omitempty"`
 }
 
-type NodesParameters struct {
-
-	// Private network id in which the node should be deployed. It's the regional openstackId of the private network
-	// Private network ID in which the node is. It's the regional openstackId of the private network.
-	// +kubebuilder:validation:Optional
-	NetworkID *string `json:"networkId,omitempty" tf:"network_id,omitempty"`
-
-	// Public cloud region in which the node should be deployed. Ex: "GRA'.
-	// Region of the node
-	// +kubebuilder:validation:Optional
-	Region *string `json:"region" tf:"region,omitempty"`
-
-	// Private subnet ID in which the node is.
-	// Private subnet ID in which the node is
-	// +kubebuilder:validation:Optional
-	SubnetID *string `json:"subnetId,omitempty" tf:"subnet_id,omitempty"`
+type ProjectDatabaseEndpointsParameters struct {
 }
 
 type ProjectDatabaseInitParameters struct {
@@ -194,7 +146,7 @@ type ProjectDatabaseInitParameters struct {
 
 	// List of nodes object. Multi region cluster are not yet available, all node should be identical.
 	// List of nodes composing the service
-	Nodes []NodesInitParameters `json:"nodes,omitempty" tf:"nodes,omitempty"`
+	Nodes []ProjectDatabaseNodesInitParameters `json:"nodes,omitempty" tf:"nodes,omitempty"`
 
 	// Defines whether the ACLs are enabled on an OpenSearch cluster
 	// Defines whether the ACLs are enabled on an Opensearch cluster
@@ -210,6 +162,54 @@ type ProjectDatabaseInitParameters struct {
 	// The version of the engine in which the service should be deployed
 	// Version of the engine deployed on the cluster
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
+}
+
+type ProjectDatabaseNodesInitParameters struct {
+
+	// Private network id in which the node should be deployed. It's the regional openstackId of the private network
+	// Private network ID in which the node is. It's the regional openstackId of the private network.
+	NetworkID *string `json:"networkId,omitempty" tf:"network_id,omitempty"`
+
+	// Public cloud region in which the node should be deployed. Ex: "GRA'.
+	// Region of the node
+	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+
+	// Private subnet ID in which the node is.
+	// Private subnet ID in which the node is
+	SubnetID *string `json:"subnetId,omitempty" tf:"subnet_id,omitempty"`
+}
+
+type ProjectDatabaseNodesObservation struct {
+
+	// Private network id in which the node should be deployed. It's the regional openstackId of the private network
+	// Private network ID in which the node is. It's the regional openstackId of the private network.
+	NetworkID *string `json:"networkId,omitempty" tf:"network_id,omitempty"`
+
+	// Public cloud region in which the node should be deployed. Ex: "GRA'.
+	// Region of the node
+	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+
+	// Private subnet ID in which the node is.
+	// Private subnet ID in which the node is
+	SubnetID *string `json:"subnetId,omitempty" tf:"subnet_id,omitempty"`
+}
+
+type ProjectDatabaseNodesParameters struct {
+
+	// Private network id in which the node should be deployed. It's the regional openstackId of the private network
+	// Private network ID in which the node is. It's the regional openstackId of the private network.
+	// +kubebuilder:validation:Optional
+	NetworkID *string `json:"networkId,omitempty" tf:"network_id,omitempty"`
+
+	// Public cloud region in which the node should be deployed. Ex: "GRA'.
+	// Region of the node
+	// +kubebuilder:validation:Optional
+	Region *string `json:"region" tf:"region,omitempty"`
+
+	// Private subnet ID in which the node is.
+	// Private subnet ID in which the node is
+	// +kubebuilder:validation:Optional
+	SubnetID *string `json:"subnetId,omitempty" tf:"subnet_id,omitempty"`
 }
 
 type ProjectDatabaseObservation struct {
@@ -249,7 +249,7 @@ type ProjectDatabaseObservation struct {
 
 	// List of all endpoints objects of the service.
 	// List of all endpoints of the service
-	Endpoints []EndpointsObservation `json:"endpoints,omitempty" tf:"endpoints,omitempty"`
+	Endpoints []ProjectDatabaseEndpointsObservation `json:"endpoints,omitempty" tf:"endpoints,omitempty"`
 
 	// The database engine you want to deploy. To get a full list of available engine visit. public documentation.
 	// Name of the engine of the service
@@ -284,7 +284,7 @@ type ProjectDatabaseObservation struct {
 
 	// List of nodes object. Multi region cluster are not yet available, all node should be identical.
 	// List of nodes composing the service
-	Nodes []NodesObservation `json:"nodes,omitempty" tf:"nodes,omitempty"`
+	Nodes []ProjectDatabaseNodesObservation `json:"nodes,omitempty" tf:"nodes,omitempty"`
 
 	// Defines whether the ACLs are enabled on an OpenSearch cluster
 	// Defines whether the ACLs are enabled on an Opensearch cluster
@@ -372,7 +372,7 @@ type ProjectDatabaseParameters struct {
 	// List of nodes object. Multi region cluster are not yet available, all node should be identical.
 	// List of nodes composing the service
 	// +kubebuilder:validation:Optional
-	Nodes []NodesParameters `json:"nodes,omitempty" tf:"nodes,omitempty"`
+	Nodes []ProjectDatabaseNodesParameters `json:"nodes,omitempty" tf:"nodes,omitempty"`
 
 	// Defines whether the ACLs are enabled on an OpenSearch cluster
 	// Defines whether the ACLs are enabled on an Opensearch cluster
@@ -396,8 +396,8 @@ type ProjectDatabaseParameters struct {
 
 // ProjectDatabaseSpec defines the desired state of ProjectDatabase
 type ProjectDatabaseSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ProjectDatabaseParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ProjectDatabaseParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -413,8 +413,8 @@ type ProjectDatabaseSpec struct {
 
 // ProjectDatabaseStatus defines the observed state of ProjectDatabase.
 type ProjectDatabaseStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ProjectDatabaseObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ProjectDatabaseObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

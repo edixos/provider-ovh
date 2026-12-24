@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ProjectFileStorageShareInitParameters struct {
@@ -40,11 +39,11 @@ type ProjectFileStorageShareInitParameters struct {
 
 	// Reference to a ProjectFileStorageShareNetwork in storage to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDRef *v1.NamespacedReference `json:"shareNetworkIdRef,omitempty" tf:"-"`
+	ShareNetworkIDRef *v2.NamespacedReference `json:"shareNetworkIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectFileStorageShareNetwork in storage to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDSelector *v1.NamespacedSelector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
+	ShareNetworkIDSelector *v2.NamespacedSelector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
 
 	// Share size in Gigabytes
 	Size *float64 `json:"size,omitempty" tf:"size,omitempty"`
@@ -142,11 +141,11 @@ type ProjectFileStorageShareParameters struct {
 
 	// Reference to a ProjectFileStorageShareNetwork in storage to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDRef *v1.NamespacedReference `json:"shareNetworkIdRef,omitempty" tf:"-"`
+	ShareNetworkIDRef *v2.NamespacedReference `json:"shareNetworkIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectFileStorageShareNetwork in storage to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDSelector *v1.NamespacedSelector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
+	ShareNetworkIDSelector *v2.NamespacedSelector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
 
 	// Share size in Gigabytes
 	// +kubebuilder:validation:Optional
@@ -184,8 +183,8 @@ type ProjectFileStorageShareSpec struct {
 
 // ProjectFileStorageShareStatus defines the observed state of ProjectFileStorageShare.
 type ProjectFileStorageShareStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ProjectFileStorageShareObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ProjectFileStorageShareObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

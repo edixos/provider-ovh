@@ -5,304 +5,304 @@ Copyright 2022 Upbound Inc.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this APILogSubscription.
-func (mg *APILogSubscription) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *APILogSubscription) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this APILogSubscription.
-func (mg *APILogSubscription) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *APILogSubscription) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this APILogSubscription.
-func (mg *APILogSubscription) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *APILogSubscription) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this APILogSubscription.
-func (mg *APILogSubscription) GetProviderConfigReference() *xpv1.Reference {
+func (mg *APILogSubscription) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this APILogSubscription.
-func (mg *APILogSubscription) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *APILogSubscription) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this APILogSubscription.
-func (mg *APILogSubscription) SetConditions(c ...xpv1.Condition) {
+func (mg *APILogSubscription) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this APILogSubscription.
-func (mg *APILogSubscription) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *APILogSubscription) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this APILogSubscription.
-func (mg *APILogSubscription) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *APILogSubscription) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this APILogSubscription.
-func (mg *APILogSubscription) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *APILogSubscription) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this APILogSubscription.
-func (mg *APILogSubscription) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *APILogSubscription) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this AuditLogSubscription.
-func (mg *AuditLogSubscription) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *AuditLogSubscription) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this AuditLogSubscription.
-func (mg *AuditLogSubscription) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *AuditLogSubscription) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this AuditLogSubscription.
-func (mg *AuditLogSubscription) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *AuditLogSubscription) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this AuditLogSubscription.
-func (mg *AuditLogSubscription) GetProviderConfigReference() *xpv1.Reference {
+func (mg *AuditLogSubscription) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this AuditLogSubscription.
-func (mg *AuditLogSubscription) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *AuditLogSubscription) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this AuditLogSubscription.
-func (mg *AuditLogSubscription) SetConditions(c ...xpv1.Condition) {
+func (mg *AuditLogSubscription) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this AuditLogSubscription.
-func (mg *AuditLogSubscription) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *AuditLogSubscription) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this AuditLogSubscription.
-func (mg *AuditLogSubscription) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *AuditLogSubscription) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this AuditLogSubscription.
-func (mg *AuditLogSubscription) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *AuditLogSubscription) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this AuditLogSubscription.
-func (mg *AuditLogSubscription) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *AuditLogSubscription) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this Group.
-func (mg *Group) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *Group) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this Group.
-func (mg *Group) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *Group) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this Group.
-func (mg *Group) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *Group) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this Group.
-func (mg *Group) GetProviderConfigReference() *xpv1.Reference {
+func (mg *Group) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this Group.
-func (mg *Group) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *Group) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this Group.
-func (mg *Group) SetConditions(c ...xpv1.Condition) {
+func (mg *Group) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this Group.
-func (mg *Group) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *Group) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this Group.
-func (mg *Group) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *Group) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this Group.
-func (mg *Group) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *Group) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this Group.
-func (mg *Group) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *Group) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this IdentityUserToken.
-func (mg *IdentityUserToken) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *IdentityUserToken) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this IdentityUserToken.
-func (mg *IdentityUserToken) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *IdentityUserToken) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this IdentityUserToken.
-func (mg *IdentityUserToken) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *IdentityUserToken) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this IdentityUserToken.
-func (mg *IdentityUserToken) GetProviderConfigReference() *xpv1.Reference {
+func (mg *IdentityUserToken) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this IdentityUserToken.
-func (mg *IdentityUserToken) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *IdentityUserToken) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this IdentityUserToken.
-func (mg *IdentityUserToken) SetConditions(c ...xpv1.Condition) {
+func (mg *IdentityUserToken) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this IdentityUserToken.
-func (mg *IdentityUserToken) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *IdentityUserToken) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this IdentityUserToken.
-func (mg *IdentityUserToken) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *IdentityUserToken) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this IdentityUserToken.
-func (mg *IdentityUserToken) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *IdentityUserToken) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this IdentityUserToken.
-func (mg *IdentityUserToken) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *IdentityUserToken) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this Oauth2Client.
-func (mg *Oauth2Client) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *Oauth2Client) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this Oauth2Client.
-func (mg *Oauth2Client) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *Oauth2Client) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this Oauth2Client.
-func (mg *Oauth2Client) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *Oauth2Client) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this Oauth2Client.
-func (mg *Oauth2Client) GetProviderConfigReference() *xpv1.Reference {
+func (mg *Oauth2Client) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this Oauth2Client.
-func (mg *Oauth2Client) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *Oauth2Client) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this Oauth2Client.
-func (mg *Oauth2Client) SetConditions(c ...xpv1.Condition) {
+func (mg *Oauth2Client) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this Oauth2Client.
-func (mg *Oauth2Client) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *Oauth2Client) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this Oauth2Client.
-func (mg *Oauth2Client) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *Oauth2Client) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this Oauth2Client.
-func (mg *Oauth2Client) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *Oauth2Client) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this Oauth2Client.
-func (mg *Oauth2Client) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *Oauth2Client) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this User.
-func (mg *User) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *User) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this User.
-func (mg *User) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *User) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this User.
-func (mg *User) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *User) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this User.
-func (mg *User) GetProviderConfigReference() *xpv1.Reference {
+func (mg *User) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this User.
-func (mg *User) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *User) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this User.
-func (mg *User) SetConditions(c ...xpv1.Condition) {
+func (mg *User) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this User.
-func (mg *User) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *User) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this User.
-func (mg *User) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *User) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this User.
-func (mg *User) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *User) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this User.
-func (mg *User) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *User) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

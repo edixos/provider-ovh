@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ContainerRegistryIPRestrictionsManagementInitParameters struct {
@@ -26,11 +26,11 @@ type ContainerRegistryIPRestrictionsManagementInitParameters struct {
 
 	// Reference to a ContainerRegistry in registry to populate registryId.
 	// +kubebuilder:validation:Optional
-	RegistryIDRef *v1.Reference `json:"registryIdRef,omitempty" tf:"-"`
+	RegistryIDRef *v2.Reference `json:"registryIdRef,omitempty" tf:"-"`
 
 	// Selector for a ContainerRegistry in registry to populate registryId.
 	// +kubebuilder:validation:Optional
-	RegistryIDSelector *v1.Selector `json:"registryIdSelector,omitempty" tf:"-"`
+	RegistryIDSelector *v2.Selector `json:"registryIdSelector,omitempty" tf:"-"`
 
 	// The id of the public cloud project. If omitted, the OVH_CLOUD_PROJECT_SERVICE environment variable is used.
 	// Service name
@@ -68,11 +68,11 @@ type ContainerRegistryIPRestrictionsManagementParameters struct {
 
 	// Reference to a ContainerRegistry in registry to populate registryId.
 	// +kubebuilder:validation:Optional
-	RegistryIDRef *v1.Reference `json:"registryIdRef,omitempty" tf:"-"`
+	RegistryIDRef *v2.Reference `json:"registryIdRef,omitempty" tf:"-"`
 
 	// Selector for a ContainerRegistry in registry to populate registryId.
 	// +kubebuilder:validation:Optional
-	RegistryIDSelector *v1.Selector `json:"registryIdSelector,omitempty" tf:"-"`
+	RegistryIDSelector *v2.Selector `json:"registryIdSelector,omitempty" tf:"-"`
 
 	// The id of the public cloud project. If omitted, the OVH_CLOUD_PROJECT_SERVICE environment variable is used.
 	// Service name
@@ -82,8 +82,8 @@ type ContainerRegistryIPRestrictionsManagementParameters struct {
 
 // ContainerRegistryIPRestrictionsManagementSpec defines the desired state of ContainerRegistryIPRestrictionsManagement
 type ContainerRegistryIPRestrictionsManagementSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ContainerRegistryIPRestrictionsManagementParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ContainerRegistryIPRestrictionsManagementParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -99,8 +99,8 @@ type ContainerRegistryIPRestrictionsManagementSpec struct {
 
 // ContainerRegistryIPRestrictionsManagementStatus defines the observed state of ContainerRegistryIPRestrictionsManagement.
 type ContainerRegistryIPRestrictionsManagementStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ContainerRegistryIPRestrictionsManagementObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ContainerRegistryIPRestrictionsManagementObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

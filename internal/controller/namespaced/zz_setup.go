@@ -46,6 +46,25 @@ import (
 	cephacl "github.com/edixos/provider-ovh/internal/controller/namespaced/clouddiskarray/cephacl"
 	cephpool "github.com/edixos/provider-ovh/internal/controller/namespaced/clouddiskarray/cephpool"
 	cephuser "github.com/edixos/provider-ovh/internal/controller/namespaced/clouddiskarray/cephuser"
+	managedanalytics "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalytics"
+	managedanalyticsclickhousedatabase "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalyticsclickhousedatabase"
+	managedanalyticsclickhouseuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalyticsclickhouseuser"
+	managedanalyticsintegration "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalyticsintegration"
+	managedanalyticslogsubscription "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalyticslogsubscription"
+	managedanalyticsopensearchuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalyticsopensearchuser"
+	managedanalyticsprometheus "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalyticsprometheus"
+	managedanalyticsuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalyticsuser"
+	manageddatabase "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabase"
+	manageddatabasedatabase "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabasedatabase"
+	manageddatabaseintegration "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabaseintegration"
+	manageddatabaselogsubscription "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabaselogsubscription"
+	manageddatabasemongodbprometheus "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabasemongodbprometheus"
+	manageddatabasemongodbuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabasemongodbuser"
+	manageddatabasepostgresqlconnectionpool "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabasepostgresqlconnectionpool"
+	manageddatabasepostgresqluser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabasepostgresqluser"
+	manageddatabaseprometheus "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabaseprometheus"
+	manageddatabaseuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabaseuser"
+	manageddatabasevalkeyuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabasevalkeyuser"
 	projectdatabase "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/projectdatabase"
 	projectdatabaseclickhouseuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/projectdatabaseclickhouseuser"
 	projectdatabasedatabase "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/projectdatabasedatabase"
@@ -63,6 +82,8 @@ import (
 	projectdatabaseprometheus "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/projectdatabaseprometheus"
 	projectdatabaseuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/projectdatabaseuser"
 	projectdatabasevalkeyuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/projectdatabasevalkeyuser"
+	clouduser "github.com/edixos/provider-ovh/internal/controller/namespaced/dedicated/clouduser"
+	clouduserobjectright "github.com/edixos/provider-ovh/internal/controller/namespaced/dedicated/clouduserobjectright"
 	server "github.com/edixos/provider-ovh/internal/controller/namespaced/dedicated/server"
 	serverreinstalltask "github.com/edixos/provider-ovh/internal/controller/namespaced/dedicated/serverreinstalltask"
 	servernetworking "github.com/edixos/provider-ovh/internal/controller/namespaced/dedicatedserver/servernetworking"
@@ -81,6 +102,7 @@ import (
 	zoneimport "github.com/edixos/provider-ovh/internal/controller/namespaced/domain/zoneimport"
 	domainaccount "github.com/edixos/provider-ovh/internal/controller/namespaced/email/domainaccount"
 	domaindkim "github.com/edixos/provider-ovh/internal/controller/namespaced/email/domaindkim"
+	domainfilter "github.com/edixos/provider-ovh/internal/controller/namespaced/email/domainfilter"
 	domainredirection "github.com/edixos/provider-ovh/internal/controller/namespaced/email/domainredirection"
 	cloudgateway "github.com/edixos/provider-ovh/internal/controller/namespaced/gateway/cloudgateway"
 	projectgateway "github.com/edixos/provider-ovh/internal/controller/namespaced/gateway/projectgateway"
@@ -139,6 +161,7 @@ import (
 	nashapartition "github.com/edixos/provider-ovh/internal/controller/namespaced/nas/nashapartition"
 	nashapartitionaccess "github.com/edixos/provider-ovh/internal/controller/namespaced/nas/nashapartitionaccess"
 	nashapartitionsnapshot "github.com/edixos/provider-ovh/internal/controller/namespaced/nas/nashapartitionsnapshot"
+	privateendpoint "github.com/edixos/provider-ovh/internal/controller/namespaced/network/privateendpoint"
 	privatenetwork "github.com/edixos/provider-ovh/internal/controller/namespaced/network/privatenetwork"
 	privatevracknetwork "github.com/edixos/provider-ovh/internal/controller/namespaced/network/privatevracknetwork"
 	privatevracksubnet "github.com/edixos/provider-ovh/internal/controller/namespaced/network/privatevracksubnet"
@@ -171,11 +194,15 @@ import (
 	filesharenetwork "github.com/edixos/provider-ovh/internal/controller/namespaced/storage/filesharenetwork"
 	filesharesnapshot "github.com/edixos/provider-ovh/internal/controller/namespaced/storage/filesharesnapshot"
 	objectbucket "github.com/edixos/provider-ovh/internal/controller/namespaced/storage/objectbucket"
+	objectbucketlifecycle "github.com/edixos/provider-ovh/internal/controller/namespaced/storage/objectbucketlifecycle"
+	objectbucketreplication "github.com/edixos/provider-ovh/internal/controller/namespaced/storage/objectbucketreplication"
+	objectbucketreplicationjob "github.com/edixos/provider-ovh/internal/controller/namespaced/storage/objectbucketreplicationjob"
 	projectfilestorageshare "github.com/edixos/provider-ovh/internal/controller/namespaced/storage/projectfilestorageshare"
 	projectfilestoragesharenetwork "github.com/edixos/provider-ovh/internal/controller/namespaced/storage/projectfilestoragesharenetwork"
 	projectregionstoragepresign "github.com/edixos/provider-ovh/internal/controller/namespaced/storage/projectregionstoragepresign"
 	projectstoragelifecycleconfiguration "github.com/edixos/provider-ovh/internal/controller/namespaced/storage/projectstoragelifecycleconfiguration"
 	projectstoragereplicationjob "github.com/edixos/provider-ovh/internal/controller/namespaced/storage/projectstoragereplicationjob"
+	swiftcontainer "github.com/edixos/provider-ovh/internal/controller/namespaced/storage/swiftcontainer"
 	projectworkflowbackup "github.com/edixos/provider-ovh/internal/controller/namespaced/vminstances/projectworkflowbackup"
 	cloudproject "github.com/edixos/provider-ovh/internal/controller/namespaced/vrack/cloudproject"
 	connectpopconfig "github.com/edixos/provider-ovh/internal/controller/namespaced/vrack/connectpopconfig"
@@ -237,6 +264,25 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		cephacl.Setup,
 		cephpool.Setup,
 		cephuser.Setup,
+		managedanalytics.Setup,
+		managedanalyticsclickhousedatabase.Setup,
+		managedanalyticsclickhouseuser.Setup,
+		managedanalyticsintegration.Setup,
+		managedanalyticslogsubscription.Setup,
+		managedanalyticsopensearchuser.Setup,
+		managedanalyticsprometheus.Setup,
+		managedanalyticsuser.Setup,
+		manageddatabase.Setup,
+		manageddatabasedatabase.Setup,
+		manageddatabaseintegration.Setup,
+		manageddatabaselogsubscription.Setup,
+		manageddatabasemongodbprometheus.Setup,
+		manageddatabasemongodbuser.Setup,
+		manageddatabasepostgresqlconnectionpool.Setup,
+		manageddatabasepostgresqluser.Setup,
+		manageddatabaseprometheus.Setup,
+		manageddatabaseuser.Setup,
+		manageddatabasevalkeyuser.Setup,
 		projectdatabase.Setup,
 		projectdatabaseclickhouseuser.Setup,
 		projectdatabasedatabase.Setup,
@@ -254,6 +300,8 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		projectdatabaseprometheus.Setup,
 		projectdatabaseuser.Setup,
 		projectdatabasevalkeyuser.Setup,
+		clouduser.Setup,
+		clouduserobjectright.Setup,
 		server.Setup,
 		serverreinstalltask.Setup,
 		servernetworking.Setup,
@@ -272,6 +320,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		zoneimport.Setup,
 		domainaccount.Setup,
 		domaindkim.Setup,
+		domainfilter.Setup,
 		domainredirection.Setup,
 		cloudgateway.Setup,
 		projectgateway.Setup,
@@ -330,6 +379,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		nashapartition.Setup,
 		nashapartitionaccess.Setup,
 		nashapartitionsnapshot.Setup,
+		privateendpoint.Setup,
 		privatenetwork.Setup,
 		privatevracknetwork.Setup,
 		privatevracksubnet.Setup,
@@ -362,11 +412,15 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		filesharenetwork.Setup,
 		filesharesnapshot.Setup,
 		objectbucket.Setup,
+		objectbucketlifecycle.Setup,
+		objectbucketreplication.Setup,
+		objectbucketreplicationjob.Setup,
 		projectfilestorageshare.Setup,
 		projectfilestoragesharenetwork.Setup,
 		projectregionstoragepresign.Setup,
 		projectstoragelifecycleconfiguration.Setup,
 		projectstoragereplicationjob.Setup,
+		swiftcontainer.Setup,
 		projectworkflowbackup.Setup,
 		cloudproject.Setup,
 		connectpopconfig.Setup,
@@ -434,6 +488,25 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		cephacl.SetupGated,
 		cephpool.SetupGated,
 		cephuser.SetupGated,
+		managedanalytics.SetupGated,
+		managedanalyticsclickhousedatabase.SetupGated,
+		managedanalyticsclickhouseuser.SetupGated,
+		managedanalyticsintegration.SetupGated,
+		managedanalyticslogsubscription.SetupGated,
+		managedanalyticsopensearchuser.SetupGated,
+		managedanalyticsprometheus.SetupGated,
+		managedanalyticsuser.SetupGated,
+		manageddatabase.SetupGated,
+		manageddatabasedatabase.SetupGated,
+		manageddatabaseintegration.SetupGated,
+		manageddatabaselogsubscription.SetupGated,
+		manageddatabasemongodbprometheus.SetupGated,
+		manageddatabasemongodbuser.SetupGated,
+		manageddatabasepostgresqlconnectionpool.SetupGated,
+		manageddatabasepostgresqluser.SetupGated,
+		manageddatabaseprometheus.SetupGated,
+		manageddatabaseuser.SetupGated,
+		manageddatabasevalkeyuser.SetupGated,
 		projectdatabase.SetupGated,
 		projectdatabaseclickhouseuser.SetupGated,
 		projectdatabasedatabase.SetupGated,
@@ -451,6 +524,8 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		projectdatabaseprometheus.SetupGated,
 		projectdatabaseuser.SetupGated,
 		projectdatabasevalkeyuser.SetupGated,
+		clouduser.SetupGated,
+		clouduserobjectright.SetupGated,
 		server.SetupGated,
 		serverreinstalltask.SetupGated,
 		servernetworking.SetupGated,
@@ -469,6 +544,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		zoneimport.SetupGated,
 		domainaccount.SetupGated,
 		domaindkim.SetupGated,
+		domainfilter.SetupGated,
 		domainredirection.SetupGated,
 		cloudgateway.SetupGated,
 		projectgateway.SetupGated,
@@ -527,6 +603,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		nashapartition.SetupGated,
 		nashapartitionaccess.SetupGated,
 		nashapartitionsnapshot.SetupGated,
+		privateendpoint.SetupGated,
 		privatenetwork.SetupGated,
 		privatevracknetwork.SetupGated,
 		privatevracksubnet.SetupGated,
@@ -559,11 +636,15 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		filesharenetwork.SetupGated,
 		filesharesnapshot.SetupGated,
 		objectbucket.SetupGated,
+		objectbucketlifecycle.SetupGated,
+		objectbucketreplication.SetupGated,
+		objectbucketreplicationjob.SetupGated,
 		projectfilestorageshare.SetupGated,
 		projectfilestoragesharenetwork.SetupGated,
 		projectregionstoragepresign.SetupGated,
 		projectstoragelifecycleconfiguration.SetupGated,
 		projectstoragereplicationjob.SetupGated,
+		swiftcontainer.SetupGated,
 		projectworkflowbackup.SetupGated,
 		cloudproject.SetupGated,
 		connectpopconfig.SetupGated,
@@ -584,6 +665,229 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		vrackservicesorder.SetupGated,
 	} {
 		if err := setup(mgr, o); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// SetupWebhookWithManager registers conversion webhooks for all resource kinds in the group.
+func SetupWebhookWithManager(mgr ctrl.Manager) error {
+	for _, setup := range []func(ctrl.Manager) error{
+		firewall.SetupWebhookWithManager,
+		firewallrule.SetupWebhookWithManager,
+		mitigation.SetupWebhookWithManager,
+		move.SetupWebhookWithManager,
+		projectfailoveripattach.SetupWebhookWithManager,
+		reverse.SetupWebhookWithManager,
+		service.SetupWebhookWithManager,
+		floatingip.SetupWebhookWithManager,
+		instance.SetupWebhookWithManager,
+		instancegroup.SetupWebhookWithManager,
+		instancesnapshot.SetupWebhookWithManager,
+		loadbalancer.SetupWebhookWithManager,
+		loadbalancerl7policy.SetupWebhookWithManager,
+		loadbalancerlistener.SetupWebhookWithManager,
+		loadbalancerpool.SetupWebhookWithManager,
+		loadbalancerpoolmember.SetupWebhookWithManager,
+		plan.SetupWebhookWithManager,
+		project.SetupWebhookWithManager,
+		projectcontainerregistryiam.SetupWebhookWithManager,
+		projectgatewayinterface.SetupWebhookWithManager,
+		projectinstance.SetupWebhookWithManager,
+		projectinstancesnapshot.SetupWebhookWithManager,
+		projectrancher.SetupWebhookWithManager,
+		projectregion.SetupWebhookWithManager,
+		projectsshkey.SetupWebhookWithManager,
+		projectstorage.SetupWebhookWithManager,
+		projectvolume.SetupWebhookWithManager,
+		projectvolumebackup.SetupWebhookWithManager,
+		quota.SetupWebhookWithManager,
+		s3credentials.SetupWebhookWithManager,
+		s3policy.SetupWebhookWithManager,
+		securitygroup.SetupWebhookWithManager,
+		sshkey.SetupWebhookWithManager,
+		user.SetupWebhookWithManager,
+		cephacl.SetupWebhookWithManager,
+		cephpool.SetupWebhookWithManager,
+		cephuser.SetupWebhookWithManager,
+		managedanalytics.SetupWebhookWithManager,
+		managedanalyticsclickhousedatabase.SetupWebhookWithManager,
+		managedanalyticsclickhouseuser.SetupWebhookWithManager,
+		managedanalyticsintegration.SetupWebhookWithManager,
+		managedanalyticslogsubscription.SetupWebhookWithManager,
+		managedanalyticsopensearchuser.SetupWebhookWithManager,
+		managedanalyticsprometheus.SetupWebhookWithManager,
+		managedanalyticsuser.SetupWebhookWithManager,
+		manageddatabase.SetupWebhookWithManager,
+		manageddatabasedatabase.SetupWebhookWithManager,
+		manageddatabaseintegration.SetupWebhookWithManager,
+		manageddatabaselogsubscription.SetupWebhookWithManager,
+		manageddatabasemongodbprometheus.SetupWebhookWithManager,
+		manageddatabasemongodbuser.SetupWebhookWithManager,
+		manageddatabasepostgresqlconnectionpool.SetupWebhookWithManager,
+		manageddatabasepostgresqluser.SetupWebhookWithManager,
+		manageddatabaseprometheus.SetupWebhookWithManager,
+		manageddatabaseuser.SetupWebhookWithManager,
+		manageddatabasevalkeyuser.SetupWebhookWithManager,
+		projectdatabase.SetupWebhookWithManager,
+		projectdatabaseclickhouseuser.SetupWebhookWithManager,
+		projectdatabasedatabase.SetupWebhookWithManager,
+		projectdatabaseintegration.SetupWebhookWithManager,
+		projectdatabasekafkaacl.SetupWebhookWithManager,
+		projectdatabasekafkaschemaregistryacl.SetupWebhookWithManager,
+		projectdatabasekafkatopic.SetupWebhookWithManager,
+		projectdatabaselogsubscription.SetupWebhookWithManager,
+		projectdatabasemongodbprometheus.SetupWebhookWithManager,
+		projectdatabasemongodbuser.SetupWebhookWithManager,
+		projectdatabaseopensearchpattern.SetupWebhookWithManager,
+		projectdatabaseopensearchuser.SetupWebhookWithManager,
+		projectdatabasepostgresqlconnectionpool.SetupWebhookWithManager,
+		projectdatabasepostgresqluser.SetupWebhookWithManager,
+		projectdatabaseprometheus.SetupWebhookWithManager,
+		projectdatabaseuser.SetupWebhookWithManager,
+		projectdatabasevalkeyuser.SetupWebhookWithManager,
+		clouduser.SetupWebhookWithManager,
+		clouduserobjectright.SetupWebhookWithManager,
+		server.SetupWebhookWithManager,
+		serverreinstalltask.SetupWebhookWithManager,
+		servernetworking.SetupWebhookWithManager,
+		serverreboottask.SetupWebhookWithManager,
+		serverupdate.SetupWebhookWithManager,
+		servervirtualmac.SetupWebhookWithManager,
+		dsrecords.SetupWebhookWithManager,
+		name.SetupWebhookWithManager,
+		nameservers.SetupWebhookWithManager,
+		zone.SetupWebhookWithManager,
+		zonednssec.SetupWebhookWithManager,
+		zonedynhostlogin.SetupWebhookWithManager,
+		zonedynhostrecord.SetupWebhookWithManager,
+		zonerecord.SetupWebhookWithManager,
+		zoneredirection.SetupWebhookWithManager,
+		zoneimport.SetupWebhookWithManager,
+		domainaccount.SetupWebhookWithManager,
+		domaindkim.SetupWebhookWithManager,
+		domainfilter.SetupWebhookWithManager,
+		domainredirection.SetupWebhookWithManager,
+		cloudgateway.SetupWebhookWithManager,
+		projectgateway.SetupWebhookWithManager,
+		iamlogsubscription.SetupWebhookWithManager,
+		iampermissionsgroup.SetupWebhookWithManager,
+		iampolicy.SetupWebhookWithManager,
+		iamresourcegroup.SetupWebhookWithManager,
+		iamresourcetags.SetupWebhookWithManager,
+		credential.SetupWebhookWithManager,
+		keymanagercontainer.SetupWebhookWithManager,
+		keymanagercontainerconsumer.SetupWebhookWithManager,
+		keymanagersecret.SetupWebhookWithManager,
+		keymanagersecretconsumer.SetupWebhookWithManager,
+		okms.SetupWebhookWithManager,
+		secret.SetupWebhookWithManager,
+		servicekey.SetupWebhookWithManager,
+		cluster.SetupWebhookWithManager,
+		iprestriction.SetupWebhookWithManager,
+		logsubscription.SetupWebhookWithManager,
+		nodepool.SetupWebhookWithManager,
+		oidcconfiguration.SetupWebhookWithManager,
+		httpfarm.SetupWebhookWithManager,
+		httpfarmserver.SetupWebhookWithManager,
+		httpfrontend.SetupWebhookWithManager,
+		httproute.SetupWebhookWithManager,
+		httprouterule.SetupWebhookWithManager,
+		iploadbalancing.SetupWebhookWithManager,
+		projectloadbalancer.SetupWebhookWithManager,
+		projectregionloadbalancerlogsubscription.SetupWebhookWithManager,
+		refresh.SetupWebhookWithManager,
+		ssl.SetupWebhookWithManager,
+		tcpfarm.SetupWebhookWithManager,
+		tcpfarmserver.SetupWebhookWithManager,
+		tcpfrontend.SetupWebhookWithManager,
+		tcproute.SetupWebhookWithManager,
+		tcprouterule.SetupWebhookWithManager,
+		udpfarm.SetupWebhookWithManager,
+		udpfarmserver.SetupWebhookWithManager,
+		udpfrontend.SetupWebhookWithManager,
+		vracknetwork.SetupWebhookWithManager,
+		logscluster.SetupWebhookWithManager,
+		logsencryptionkey.SetupWebhookWithManager,
+		logsinput.SetupWebhookWithManager,
+		logsoutputgraylogstream.SetupWebhookWithManager,
+		logsoutputopensearchalias.SetupWebhookWithManager,
+		logsoutputopensearchindex.SetupWebhookWithManager,
+		logsrole.SetupWebhookWithManager,
+		logsrolepermissionstream.SetupWebhookWithManager,
+		logstoken.SetupWebhookWithManager,
+		apilogsubscription.SetupWebhookWithManager,
+		auditlogsubscription.SetupWebhookWithManager,
+		group.SetupWebhookWithManager,
+		identityusertoken.SetupWebhookWithManager,
+		oauth2client.SetupWebhookWithManager,
+		userme.SetupWebhookWithManager,
+		nashapartition.SetupWebhookWithManager,
+		nashapartitionaccess.SetupWebhookWithManager,
+		nashapartitionsnapshot.SetupWebhookWithManager,
+		privateendpoint.SetupWebhookWithManager,
+		privatenetwork.SetupWebhookWithManager,
+		privatevracknetwork.SetupWebhookWithManager,
+		privatevracksubnet.SetupWebhookWithManager,
+		projectregionnetwork.SetupWebhookWithManager,
+		subnet.SetupWebhookWithManager,
+		subnetv2.SetupWebhookWithManager,
+		servicekeyjwk.SetupWebhookWithManager,
+		vps.SetupWebhookWithManager,
+		privatedatabase.SetupWebhookWithManager,
+		privatedatabasedatabase.SetupWebhookWithManager,
+		privatedatabaseuser.SetupWebhookWithManager,
+		privatedatabaseusergrant.SetupWebhookWithManager,
+		privatedatabasewebhostingnetwork.SetupWebhookWithManager,
+		privatedatabasewhitelist.SetupWebhookWithManager,
+		providerconfig.SetupWebhookWithManager,
+		containerregistry.SetupWebhookWithManager,
+		containerregistryiprestrictionsmanagement.SetupWebhookWithManager,
+		containerregistryiprestrictionsregistry.SetupWebhookWithManager,
+		containerregistryoidc.SetupWebhookWithManager,
+		containerregistryuser.SetupWebhookWithManager,
+		blockvolume.SetupWebhookWithManager,
+		blockvolumebackup.SetupWebhookWithManager,
+		blockvolumesnapshot.SetupWebhookWithManager,
+		efs.SetupWebhookWithManager,
+		efsshare.SetupWebhookWithManager,
+		efsshareacl.SetupWebhookWithManager,
+		efssharesnapshot.SetupWebhookWithManager,
+		fileshare.SetupWebhookWithManager,
+		fileshareacl.SetupWebhookWithManager,
+		filesharenetwork.SetupWebhookWithManager,
+		filesharesnapshot.SetupWebhookWithManager,
+		objectbucket.SetupWebhookWithManager,
+		objectbucketlifecycle.SetupWebhookWithManager,
+		objectbucketreplication.SetupWebhookWithManager,
+		objectbucketreplicationjob.SetupWebhookWithManager,
+		projectfilestorageshare.SetupWebhookWithManager,
+		projectfilestoragesharenetwork.SetupWebhookWithManager,
+		projectregionstoragepresign.SetupWebhookWithManager,
+		projectstoragelifecycleconfiguration.SetupWebhookWithManager,
+		projectstoragereplicationjob.SetupWebhookWithManager,
+		swiftcontainer.SetupWebhookWithManager,
+		projectworkflowbackup.SetupWebhookWithManager,
+		cloudproject.SetupWebhookWithManager,
+		connectpopconfig.SetupWebhookWithManager,
+		connectpopdatacenterconfig.SetupWebhookWithManager,
+		connectpopdatacenterextraconfig.SetupWebhookWithManager,
+		dedicatedcloud.SetupWebhookWithManager,
+		dedicatedclouddatacenter.SetupWebhookWithManager,
+		dedicatedserver.SetupWebhookWithManager,
+		dedicatedserverinterface.SetupWebhookWithManager,
+		ip.SetupWebhookWithManager,
+		iploadbalancingvrack.SetupWebhookWithManager,
+		ipv6.SetupWebhookWithManager,
+		ipv6routedsubrange.SetupWebhookWithManager,
+		ovhcloudconnect.SetupWebhookWithManager,
+		publicroutingpriority.SetupWebhookWithManager,
+		vrack.SetupWebhookWithManager,
+		vrackservices.SetupWebhookWithManager,
+		vrackservicesorder.SetupWebhookWithManager,
+	} {
+		if err := setup(mgr); err != nil {
 			return err
 		}
 	}

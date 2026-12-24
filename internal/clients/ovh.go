@@ -70,7 +70,7 @@ func TerraformSetupBuilder(version, providerSource, providerVersion string) terr
 		// Build cache key from ProviderConfig reference and secret reference
 		var cacheKey string
 		switch managed := mg.(type) {
-		case resource.LegacyManaged:
+		case resource.LegacyManaged: //nolint:staticcheck // cluster-scoped MRs implement LegacyManaged
 			if ref := managed.GetProviderConfigReference(); ref != nil {
 				cacheKey = buildCacheKey(ref.Name, pcSpec)
 			}
@@ -167,7 +167,7 @@ func toSharedPCSpec(pc *clusterv1beta1.ProviderConfig) (*namespacedv1beta1.Provi
 
 func resolveProviderConfig(ctx context.Context, crClient client.Client, mg resource.Managed) (*namespacedv1beta1.ProviderConfigSpec, error) {
 	switch managed := mg.(type) {
-	case resource.LegacyManaged:
+	case resource.LegacyManaged: //nolint:staticcheck // cluster-scoped MRs implement LegacyManaged
 		return resolveLegacy(ctx, crClient, managed)
 	case resource.ModernManaged:
 		return resolveModern(ctx, crClient, managed)
@@ -176,7 +176,7 @@ func resolveProviderConfig(ctx context.Context, crClient client.Client, mg resou
 	}
 }
 
-func resolveLegacy(ctx context.Context, client client.Client, mg resource.LegacyManaged) (*namespacedv1beta1.ProviderConfigSpec, error) {
+func resolveLegacy(ctx context.Context, client client.Client, mg resource.LegacyManaged) (*namespacedv1beta1.ProviderConfigSpec, error) { //nolint:staticcheck // cluster-scoped MRs implement LegacyManaged
 	configRef := mg.GetProviderConfigReference()
 	if configRef == nil {
 		return nil, errors.New(errNoProviderConfig)

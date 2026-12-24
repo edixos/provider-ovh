@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ProjectSSHKeyInitParameters struct {
@@ -87,8 +87,8 @@ type ProjectSSHKeyParameters struct {
 
 // ProjectSSHKeySpec defines the desired state of ProjectSSHKey
 type ProjectSSHKeySpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ProjectSSHKeyParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ProjectSSHKeyParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -104,8 +104,8 @@ type ProjectSSHKeySpec struct {
 
 // ProjectSSHKeyStatus defines the observed state of ProjectSSHKey.
 type ProjectSSHKeyStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ProjectSSHKeyObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ProjectSSHKeyObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

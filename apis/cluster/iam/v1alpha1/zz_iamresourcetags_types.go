@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type IAMResourceTagsInitParameters struct {
@@ -56,8 +56,8 @@ type IAMResourceTagsParameters struct {
 
 // IAMResourceTagsSpec defines the desired state of IAMResourceTags
 type IAMResourceTagsSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     IAMResourceTagsParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   IAMResourceTagsParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -73,8 +73,8 @@ type IAMResourceTagsSpec struct {
 
 // IAMResourceTagsStatus defines the observed state of IAMResourceTags.
 type IAMResourceTagsStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        IAMResourceTagsObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               IAMResourceTagsObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

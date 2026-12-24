@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ProjectDatabaseMongodbUserInitParameters struct {
@@ -22,11 +22,11 @@ type ProjectDatabaseMongodbUserInitParameters struct {
 
 	// Reference to a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// Name of the user. A user named "admin" is mapped with already created admin@admin user instead of creating a new user.
 	// Name of the user
@@ -89,11 +89,11 @@ type ProjectDatabaseMongodbUserParameters struct {
 
 	// Reference to a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// Name of the user. A user named "admin" is mapped with already created admin@admin user instead of creating a new user.
 	// Name of the user
@@ -118,8 +118,8 @@ type ProjectDatabaseMongodbUserParameters struct {
 
 // ProjectDatabaseMongodbUserSpec defines the desired state of ProjectDatabaseMongodbUser
 type ProjectDatabaseMongodbUserSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ProjectDatabaseMongodbUserParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ProjectDatabaseMongodbUserParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -135,8 +135,8 @@ type ProjectDatabaseMongodbUserSpec struct {
 
 // ProjectDatabaseMongodbUserStatus defines the observed state of ProjectDatabaseMongodbUser.
 type ProjectDatabaseMongodbUserStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ProjectDatabaseMongodbUserObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ProjectDatabaseMongodbUserObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

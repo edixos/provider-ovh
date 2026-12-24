@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type DsRecordsDsRecordsInitParameters struct {
@@ -113,8 +113,8 @@ type DsRecordsParameters struct {
 
 // DsRecordsSpec defines the desired state of DsRecords
 type DsRecordsSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     DsRecordsParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   DsRecordsParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -130,8 +130,8 @@ type DsRecordsSpec struct {
 
 // DsRecordsStatus defines the observed state of DsRecords.
 type DsRecordsStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        DsRecordsObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               DsRecordsObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

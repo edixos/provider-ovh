@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type FileShareSnapshotCurrentStateInitParameters struct {
@@ -68,11 +68,11 @@ type FileShareSnapshotInitParameters struct {
 
 	// Reference to a FileShare in storage to populate shareId.
 	// +kubebuilder:validation:Optional
-	ShareIDRef *v1.Reference `json:"shareIdRef,omitempty" tf:"-"`
+	ShareIDRef *v2.Reference `json:"shareIdRef,omitempty" tf:"-"`
 
 	// Selector for a FileShare in storage to populate shareId.
 	// +kubebuilder:validation:Optional
-	ShareIDSelector *v1.Selector `json:"shareIdSelector,omitempty" tf:"-"`
+	ShareIDSelector *v2.Selector `json:"shareIdSelector,omitempty" tf:"-"`
 }
 
 type FileShareSnapshotObservation struct {
@@ -127,17 +127,17 @@ type FileShareSnapshotParameters struct {
 
 	// Reference to a FileShare in storage to populate shareId.
 	// +kubebuilder:validation:Optional
-	ShareIDRef *v1.Reference `json:"shareIdRef,omitempty" tf:"-"`
+	ShareIDRef *v2.Reference `json:"shareIdRef,omitempty" tf:"-"`
 
 	// Selector for a FileShare in storage to populate shareId.
 	// +kubebuilder:validation:Optional
-	ShareIDSelector *v1.Selector `json:"shareIdSelector,omitempty" tf:"-"`
+	ShareIDSelector *v2.Selector `json:"shareIdSelector,omitempty" tf:"-"`
 }
 
 // FileShareSnapshotSpec defines the desired state of FileShareSnapshot
 type FileShareSnapshotSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     FileShareSnapshotParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   FileShareSnapshotParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -153,8 +153,8 @@ type FileShareSnapshotSpec struct {
 
 // FileShareSnapshotStatus defines the observed state of FileShareSnapshot.
 type FileShareSnapshotStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        FileShareSnapshotObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               FileShareSnapshotObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

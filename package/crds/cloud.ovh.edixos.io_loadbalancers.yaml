@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.18.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: loadbalancers.cloud.ovh.edixos.io
 spec:
   group: cloud.ovh.edixos.io
@@ -87,7 +87,8 @@ spec:
                   network:
                     properties:
                       id:
-                        description: ID of the network for the VIP
+                        description: ID of the network for the VIP. When omitted,
+                          the network of subnet_id is used
                         type: string
                       ip:
                         description: IP of the VIP. Inside the subnet CIDR it pins
@@ -134,7 +135,8 @@ spec:
                   network:
                     properties:
                       id:
-                        description: ID of the network for the VIP
+                        description: ID of the network for the VIP. When omitted,
+                          the network of subnet_id is used
                         type: string
                       ip:
                         description: IP of the VIP. Inside the subnet CIDR it pins
@@ -336,7 +338,8 @@ spec:
                   network:
                     properties:
                       id:
-                        description: ID of the network for the VIP
+                        description: ID of the network for the VIP. When omitted,
+                          the network of subnet_id is used
                         type: string
                       ip:
                         description: IP of the VIP. Inside the subnet CIDR it pins
@@ -408,6 +411,13 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
               observedGeneration:
                 description: |-
                   ObservedGeneration is the latest metadata.generation

@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ProjectDatabasePrometheusInitParameters struct {
@@ -53,7 +53,7 @@ type ProjectDatabasePrometheusObservation struct {
 
 	// List of all endpoint targets.
 	// List of all endpoint targets
-	Targets []TargetsObservation `json:"targets,omitempty" tf:"targets,omitempty"`
+	Targets []ProjectDatabasePrometheusTargetsObservation `json:"targets,omitempty" tf:"targets,omitempty"`
 
 	// name of the prometheus user.
 	// Name of the user
@@ -82,10 +82,10 @@ type ProjectDatabasePrometheusParameters struct {
 	ServiceName *string `json:"serviceName,omitempty" tf:"service_name,omitempty"`
 }
 
-type TargetsInitParameters struct {
+type ProjectDatabasePrometheusTargetsInitParameters struct {
 }
 
-type TargetsObservation struct {
+type ProjectDatabasePrometheusTargetsObservation struct {
 
 	// Host of the endpoint
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
@@ -94,13 +94,13 @@ type TargetsObservation struct {
 	Port *int64 `json:"port,omitempty" tf:"port,omitempty"`
 }
 
-type TargetsParameters struct {
+type ProjectDatabasePrometheusTargetsParameters struct {
 }
 
 // ProjectDatabasePrometheusSpec defines the desired state of ProjectDatabasePrometheus
 type ProjectDatabasePrometheusSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ProjectDatabasePrometheusParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ProjectDatabasePrometheusParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -116,8 +116,8 @@ type ProjectDatabasePrometheusSpec struct {
 
 // ProjectDatabasePrometheusStatus defines the observed state of ProjectDatabasePrometheus.
 type ProjectDatabasePrometheusStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ProjectDatabasePrometheusObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ProjectDatabasePrometheusObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

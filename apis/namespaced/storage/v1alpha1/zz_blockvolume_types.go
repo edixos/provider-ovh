@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AttachedInstancesInitParameters struct {
@@ -28,7 +27,7 @@ type AttachedInstancesParameters struct {
 
 type BlockVolumeEncryptionInitParameters struct {
 
-	// Whether the volume is encrypted at rest with LUKS
+	// Whether the volume is encrypted at rest with LUKS. **Changing this value recreates the resource.**
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
 	KMS *EncryptionKMSInitParameters `json:"kms,omitempty" tf:"kms,omitempty"`
@@ -36,7 +35,7 @@ type BlockVolumeEncryptionInitParameters struct {
 
 type BlockVolumeEncryptionObservation struct {
 
-	// Whether the volume is encrypted at rest with LUKS
+	// Whether the volume is encrypted at rest with LUKS. **Changing this value recreates the resource.**
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
 	KMS *EncryptionKMSObservation `json:"kms,omitempty" tf:"kms,omitempty"`
@@ -44,7 +43,7 @@ type BlockVolumeEncryptionObservation struct {
 
 type BlockVolumeEncryptionParameters struct {
 
-	// Whether the volume is encrypted at rest with LUKS
+	// Whether the volume is encrypted at rest with LUKS. **Changing this value recreates the resource.**
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
@@ -70,7 +69,7 @@ type BlockVolumeInitParameters struct {
 	// Service name of the resource representing the id of the cloud project. If omitted, the `OVH_CLOUD_PROJECT_SERVICE` environment variable is used.
 	ServiceName *string `json:"serviceName,omitempty" tf:"service_name,omitempty"`
 
-	// Size of the volume in GB
+	// Size of the volume in GB. Required for an empty volume or one created from an image. Optional with `create_from.backup_id` or `create_from.snapshot_id`: when omitted, the volume gets the size of the source, and an explicit value must not be smaller than the source.
 	Size *float64 `json:"size,omitempty" tf:"size,omitempty"`
 
 	// Volume type (`CLASSIC`, `HIGH_SPEED`, `HIGH_SPEED_GEN2`). Can be changed after creation (triggers online retype).
@@ -108,7 +107,7 @@ type BlockVolumeObservation struct {
 	// Service name of the resource representing the id of the cloud project. If omitted, the `OVH_CLOUD_PROJECT_SERVICE` environment variable is used.
 	ServiceName *string `json:"serviceName,omitempty" tf:"service_name,omitempty"`
 
-	// Size of the volume in GB
+	// Size of the volume in GB. Required for an empty volume or one created from an image. Optional with `create_from.backup_id` or `create_from.snapshot_id`: when omitted, the volume gets the size of the source, and an explicit value must not be smaller than the source.
 	Size *float64 `json:"size,omitempty" tf:"size,omitempty"`
 
 	// Last update date of the volume
@@ -142,7 +141,7 @@ type BlockVolumeParameters struct {
 	// +kubebuilder:validation:Optional
 	ServiceName *string `json:"serviceName,omitempty" tf:"service_name,omitempty"`
 
-	// Size of the volume in GB
+	// Size of the volume in GB. Required for an empty volume or one created from an image. Optional with `create_from.backup_id` or `create_from.snapshot_id`: when omitted, the volume gets the size of the source, and an explicit value must not be smaller than the source.
 	// +kubebuilder:validation:Optional
 	Size *float64 `json:"size,omitempty" tf:"size,omitempty"`
 
@@ -153,39 +152,39 @@ type BlockVolumeParameters struct {
 
 type CreateFromInitParameters struct {
 
-	// Identifier of a backup to restore the volume from
+	// Identifier of a backup to restore the volume from. `size` and `volume_type` default to the source values, and `encryption` follows the source.
 	BackupID *string `json:"backupId,omitempty" tf:"backup_id,omitempty"`
 
-	// UUID of a Glance image to create the volume from. The resulting volume will be bootable. `volumeType` is required when using this field.
+	// UUID of a Glance image to create the volume from. The resulting volume will be bootable. `volume_type` and `size` are required when using this field.
 	ImageID *string `json:"imageId,omitempty" tf:"image_id,omitempty"`
 
-	// Identifier of a snapshot to create the volume from
+	// Identifier of a snapshot to create the volume from. `size` and `volume_type` default to the source values, and `encryption` follows the source.
 	SnapshotID *string `json:"snapshotId,omitempty" tf:"snapshot_id,omitempty"`
 }
 
 type CreateFromObservation struct {
 
-	// Identifier of a backup to restore the volume from
+	// Identifier of a backup to restore the volume from. `size` and `volume_type` default to the source values, and `encryption` follows the source.
 	BackupID *string `json:"backupId,omitempty" tf:"backup_id,omitempty"`
 
-	// UUID of a Glance image to create the volume from. The resulting volume will be bootable. `volumeType` is required when using this field.
+	// UUID of a Glance image to create the volume from. The resulting volume will be bootable. `volume_type` and `size` are required when using this field.
 	ImageID *string `json:"imageId,omitempty" tf:"image_id,omitempty"`
 
-	// Identifier of a snapshot to create the volume from
+	// Identifier of a snapshot to create the volume from. `size` and `volume_type` default to the source values, and `encryption` follows the source.
 	SnapshotID *string `json:"snapshotId,omitempty" tf:"snapshot_id,omitempty"`
 }
 
 type CreateFromParameters struct {
 
-	// Identifier of a backup to restore the volume from
+	// Identifier of a backup to restore the volume from. `size` and `volume_type` default to the source values, and `encryption` follows the source.
 	// +kubebuilder:validation:Optional
 	BackupID *string `json:"backupId,omitempty" tf:"backup_id,omitempty"`
 
-	// UUID of a Glance image to create the volume from. The resulting volume will be bootable. `volumeType` is required when using this field.
+	// UUID of a Glance image to create the volume from. The resulting volume will be bootable. `volume_type` and `size` are required when using this field.
 	// +kubebuilder:validation:Optional
 	ImageID *string `json:"imageId,omitempty" tf:"image_id,omitempty"`
 
-	// Identifier of a snapshot to create the volume from
+	// Identifier of a snapshot to create the volume from. `size` and `volume_type` default to the source values, and `encryption` follows the source.
 	// +kubebuilder:validation:Optional
 	SnapshotID *string `json:"snapshotId,omitempty" tf:"snapshot_id,omitempty"`
 }
@@ -311,8 +310,8 @@ type BlockVolumeSpec struct {
 
 // BlockVolumeStatus defines the observed state of BlockVolume.
 type BlockVolumeStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BlockVolumeObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BlockVolumeObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
@@ -330,7 +329,6 @@ type BlockVolume struct {
 	metav1.ObjectMeta `json:"metadata,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.name) || (has(self.initProvider) && has(self.initProvider.name))",message="spec.forProvider.name is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.region) || (has(self.initProvider) && has(self.initProvider.region))",message="spec.forProvider.region is a required parameter"
-	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.size) || (has(self.initProvider) && has(self.initProvider.size))",message="spec.forProvider.size is a required parameter"
 	Spec   BlockVolumeSpec   `json:"spec"`
 	Status BlockVolumeStatus `json:"status,omitempty"`
 }

@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type LogSubscriptionInitParameters struct {
@@ -24,11 +24,11 @@ type LogSubscriptionInitParameters struct {
 
 	// Reference to a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDRef *v1.Reference `json:"kubeIdRef,omitempty" tf:"-"`
+	KubeIDRef *v2.Reference `json:"kubeIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDSelector *v1.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
+	KubeIDSelector *v2.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
 
 	// Service name of the resource representing the id of the cloud project.
 	ServiceName *string `json:"serviceName,omitempty" tf:"service_name,omitempty"`
@@ -79,11 +79,11 @@ type LogSubscriptionParameters struct {
 
 	// Reference to a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDRef *v1.Reference `json:"kubeIdRef,omitempty" tf:"-"`
+	KubeIDRef *v2.Reference `json:"kubeIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDSelector *v1.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
+	KubeIDSelector *v2.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
 
 	// Service name of the resource representing the id of the cloud project.
 	// +kubebuilder:validation:Optional
@@ -111,8 +111,8 @@ type ResourceParameters struct {
 
 // LogSubscriptionSpec defines the desired state of LogSubscription
 type LogSubscriptionSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     LogSubscriptionParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   LogSubscriptionParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -128,8 +128,8 @@ type LogSubscriptionSpec struct {
 
 // LogSubscriptionStatus defines the observed state of LogSubscription.
 type LogSubscriptionStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LogSubscriptionObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LogSubscriptionObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

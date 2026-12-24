@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type SSLInitParameters struct {
@@ -30,7 +29,7 @@ type SSLInitParameters struct {
 
 	// Certificate key
 	// Certificate key
-	KeySecretRef v1.LocalSecretKeySelector `json:"keySecretRef" tf:"-"`
+	KeySecretRef v2.LocalSecretKeySelector `json:"keySecretRef" tf:"-"`
 
 	// The internal name of your IP load balancing
 	// The internal name of your IP load balancing
@@ -104,7 +103,7 @@ type SSLParameters struct {
 	// Certificate key
 	// Certificate key
 	// +kubebuilder:validation:Optional
-	KeySecretRef v1.LocalSecretKeySelector `json:"keySecretRef" tf:"-"`
+	KeySecretRef v2.LocalSecretKeySelector `json:"keySecretRef" tf:"-"`
 
 	// The internal name of your IP load balancing
 	// The internal name of your IP load balancing
@@ -131,8 +130,8 @@ type SSLSpec struct {
 
 // SSLStatus defines the observed state of SSL.
 type SSLStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SSLObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SSLObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

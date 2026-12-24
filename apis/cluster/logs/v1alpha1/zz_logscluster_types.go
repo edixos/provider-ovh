@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type LogsClusterInitParameters struct {
@@ -114,8 +114,8 @@ type LogsClusterParameters struct {
 
 // LogsClusterSpec defines the desired state of LogsCluster
 type LogsClusterSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     LogsClusterParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   LogsClusterParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -131,8 +131,8 @@ type LogsClusterSpec struct {
 
 // LogsClusterStatus defines the observed state of LogsCluster.
 type LogsClusterStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LogsClusterObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LogsClusterObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

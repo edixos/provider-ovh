@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.18.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: blockvolumebackups.storage.ovh.m.edixos.io
 spec:
   group: storage.ovh.m.edixos.io
@@ -368,6 +368,11 @@ spec:
                       size:
                         description: Size of the backup in GB
                         type: number
+                      status:
+                        description: Backup status (`AVAILABLE`, `CREATING`, `DELETED`,
+                          `DELETING`, `ERROR`, `ERROR_DELETING`, `ERROR_RESTORING`,
+                          `RESTORING`, `UNMANAGING`)
+                        type: string
                       volumeId:
                         description: ID of the backed-up volume
                         type: string
@@ -445,6 +450,13 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
               observedGeneration:
                 description: |-
                   ObservedGeneration is the latest metadata.generation

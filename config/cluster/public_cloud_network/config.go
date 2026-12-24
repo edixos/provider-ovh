@@ -41,4 +41,14 @@ func Configure(p *config.Provider) {
 			TerraformName: "ovh_cloud_network_private_vrack",
 		}
 	})
+	p.AddResourceConfigurator("ovh_cloud_private_endpoint", func(r *config.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "PrivateEndpoint"
+		r.References["network_id"] = config.Reference{
+			TerraformName: "ovh_cloud_network_private_vrack",
+		}
+		r.References["subnet_id"] = config.Reference{
+			TerraformName: "ovh_cloud_network_private_vrack_subnet",
+		}
+	})
 }

@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.18.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: blockvolumes.storage.ovh.edixos.io
 spec:
   group: storage.ovh.edixos.io
@@ -79,23 +79,25 @@ spec:
                     properties:
                       backupId:
                         description: Identifier of a backup to restore the volume
-                          from
+                          from. `size` and `volume_type` default to the source values,
+                          and `encryption` follows the source.
                         type: string
                       imageId:
                         description: UUID of a Glance image to create the volume from.
-                          The resulting volume will be bootable. `volumeType` is required
-                          when using this field.
+                          The resulting volume will be bootable. `volume_type` and
+                          `size` are required when using this field.
                         type: string
                       snapshotId:
                         description: Identifier of a snapshot to create the volume
-                          from
+                          from. `size` and `volume_type` default to the source values,
+                          and `encryption` follows the source.
                         type: string
                     type: object
                   encryption:
                     properties:
                       enabled:
                         description: Whether the volume is encrypted at rest with
-                          LUKS
+                          LUKS. **Changing this value recreates the resource.**
                         type: boolean
                       kms:
                         properties:
@@ -119,7 +121,11 @@ spec:
                       environment variable is used.
                     type: string
                   size:
-                    description: Size of the volume in GB
+                    description: 'Size of the volume in GB. Required for an empty
+                      volume or one created from an image. Optional with `create_from.backup_id`
+                      or `create_from.snapshot_id`: when omitted, the volume gets
+                      the size of the source, and an explicit value must not be smaller
+                      than the source.'
                     type: number
                   volumeType:
                     description: Volume type (`CLASSIC`, `HIGH_SPEED`, `HIGH_SPEED_GEN2`).
@@ -146,23 +152,25 @@ spec:
                     properties:
                       backupId:
                         description: Identifier of a backup to restore the volume
-                          from
+                          from. `size` and `volume_type` default to the source values,
+                          and `encryption` follows the source.
                         type: string
                       imageId:
                         description: UUID of a Glance image to create the volume from.
-                          The resulting volume will be bootable. `volumeType` is required
-                          when using this field.
+                          The resulting volume will be bootable. `volume_type` and
+                          `size` are required when using this field.
                         type: string
                       snapshotId:
                         description: Identifier of a snapshot to create the volume
-                          from
+                          from. `size` and `volume_type` default to the source values,
+                          and `encryption` follows the source.
                         type: string
                     type: object
                   encryption:
                     properties:
                       enabled:
                         description: Whether the volume is encrypted at rest with
-                          LUKS
+                          LUKS. **Changing this value recreates the resource.**
                         type: boolean
                       kms:
                         properties:
@@ -186,7 +194,11 @@ spec:
                       environment variable is used.
                     type: string
                   size:
-                    description: Size of the volume in GB
+                    description: 'Size of the volume in GB. Required for an empty
+                      volume or one created from an image. Optional with `create_from.backup_id`
+                      or `create_from.snapshot_id`: when omitted, the volume gets
+                      the size of the source, and an explicit value must not be smaller
+                      than the source.'
                     type: number
                   volumeType:
                     description: Volume type (`CLASSIC`, `HIGH_SPEED`, `HIGH_SPEED_GEN2`).
@@ -288,10 +300,6 @@ spec:
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.region)
                 || (has(self.initProvider) && has(self.initProvider.region))'
-            - message: spec.forProvider.size is a required parameter
-              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
-                || ''Update'' in self.managementPolicies) || has(self.forProvider.size)
-                || (has(self.initProvider) && has(self.initProvider.size))'
           status:
             description: BlockVolumeStatus defines the observed state of BlockVolume.
             properties:
@@ -308,16 +316,18 @@ spec:
                     properties:
                       backupId:
                         description: Identifier of a backup to restore the volume
-                          from
+                          from. `size` and `volume_type` default to the source values,
+                          and `encryption` follows the source.
                         type: string
                       imageId:
                         description: UUID of a Glance image to create the volume from.
-                          The resulting volume will be bootable. `volumeType` is required
-                          when using this field.
+                          The resulting volume will be bootable. `volume_type` and
+                          `size` are required when using this field.
                         type: string
                       snapshotId:
                         description: Identifier of a snapshot to create the volume
-                          from
+                          from. `size` and `volume_type` default to the source values,
+                          and `encryption` follows the source.
                         type: string
                     type: object
                   createdAt:
@@ -382,7 +392,7 @@ spec:
                     properties:
                       enabled:
                         description: Whether the volume is encrypted at rest with
-                          LUKS
+                          LUKS. **Changing this value recreates the resource.**
                         type: boolean
                       kms:
                         properties:
@@ -412,7 +422,11 @@ spec:
                       environment variable is used.
                     type: string
                   size:
-                    description: Size of the volume in GB
+                    description: 'Size of the volume in GB. Required for an empty
+                      volume or one created from an image. Optional with `create_from.backup_id`
+                      or `create_from.snapshot_id`: when omitted, the volume gets
+                      the size of the source, and an explicit value must not be smaller
+                      than the source.'
                     type: number
                   updatedAt:
                     description: Last update date of the volume
@@ -468,6 +482,13 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
               observedGeneration:
                 description: |-
                   ObservedGeneration is the latest metadata.generation

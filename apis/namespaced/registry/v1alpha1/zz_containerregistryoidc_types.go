@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ContainerRegistryOIDCInitParameters struct {
@@ -29,7 +28,7 @@ type ContainerRegistryOIDCInitParameters struct {
 	OidcClientID *string `json:"oidcClientId,omitempty" tf:"oidc_client_id,omitempty"`
 
 	// The secret for the Harbor client application.
-	OidcClientSecretSecretRef v1.LocalSecretKeySelector `json:"oidcClientSecretSecretRef" tf:"-"`
+	OidcClientSecretSecretRef v2.LocalSecretKeySelector `json:"oidcClientSecretSecretRef" tf:"-"`
 
 	// The URL of an OIDC-compliant server.
 	OidcEndpoint *string `json:"oidcEndpoint,omitempty" tf:"oidc_endpoint,omitempty"`
@@ -57,11 +56,11 @@ type ContainerRegistryOIDCInitParameters struct {
 
 	// Reference to a ContainerRegistry in registry to populate registryId.
 	// +kubebuilder:validation:Optional
-	RegistryIDRef *v1.NamespacedReference `json:"registryIdRef,omitempty" tf:"-"`
+	RegistryIDRef *v2.NamespacedReference `json:"registryIdRef,omitempty" tf:"-"`
 
 	// Selector for a ContainerRegistry in registry to populate registryId.
 	// +kubebuilder:validation:Optional
-	RegistryIDSelector *v1.NamespacedSelector `json:"registryIdSelector,omitempty" tf:"-"`
+	RegistryIDSelector *v2.NamespacedSelector `json:"registryIdSelector,omitempty" tf:"-"`
 
 	// The ID of the public cloud project. If omitted, the OVH_CLOUD_PROJECT_SERVICE environment variable is used. Changing this value recreates the resource.
 	ServiceName *string `json:"serviceName,omitempty" tf:"service_name,omitempty"`
@@ -130,7 +129,7 @@ type ContainerRegistryOIDCParameters struct {
 
 	// The secret for the Harbor client application.
 	// +kubebuilder:validation:Optional
-	OidcClientSecretSecretRef v1.LocalSecretKeySelector `json:"oidcClientSecretSecretRef" tf:"-"`
+	OidcClientSecretSecretRef v2.LocalSecretKeySelector `json:"oidcClientSecretSecretRef" tf:"-"`
 
 	// The URL of an OIDC-compliant server.
 	// +kubebuilder:validation:Optional
@@ -166,11 +165,11 @@ type ContainerRegistryOIDCParameters struct {
 
 	// Reference to a ContainerRegistry in registry to populate registryId.
 	// +kubebuilder:validation:Optional
-	RegistryIDRef *v1.NamespacedReference `json:"registryIdRef,omitempty" tf:"-"`
+	RegistryIDRef *v2.NamespacedReference `json:"registryIdRef,omitempty" tf:"-"`
 
 	// Selector for a ContainerRegistry in registry to populate registryId.
 	// +kubebuilder:validation:Optional
-	RegistryIDSelector *v1.NamespacedSelector `json:"registryIdSelector,omitempty" tf:"-"`
+	RegistryIDSelector *v2.NamespacedSelector `json:"registryIdSelector,omitempty" tf:"-"`
 
 	// The ID of the public cloud project. If omitted, the OVH_CLOUD_PROJECT_SERVICE environment variable is used. Changing this value recreates the resource.
 	// +kubebuilder:validation:Optional
@@ -196,8 +195,8 @@ type ContainerRegistryOIDCSpec struct {
 
 // ContainerRegistryOIDCStatus defines the observed state of ContainerRegistryOIDC.
 type ContainerRegistryOIDCStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ContainerRegistryOIDCObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ContainerRegistryOIDCObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

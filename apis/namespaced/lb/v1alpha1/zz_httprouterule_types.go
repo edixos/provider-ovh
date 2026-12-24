@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type HTTPRouteRuleInitParameters struct {
@@ -124,8 +123,8 @@ type HTTPRouteRuleSpec struct {
 
 // HTTPRouteRuleStatus defines the observed state of HTTPRouteRule.
 type HTTPRouteRuleStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        HTTPRouteRuleObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               HTTPRouteRuleObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

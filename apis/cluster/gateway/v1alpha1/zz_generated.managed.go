@@ -5,104 +5,104 @@ Copyright 2022 Upbound Inc.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this CloudGateway.
-func (mg *CloudGateway) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *CloudGateway) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this CloudGateway.
-func (mg *CloudGateway) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *CloudGateway) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this CloudGateway.
-func (mg *CloudGateway) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *CloudGateway) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this CloudGateway.
-func (mg *CloudGateway) GetProviderConfigReference() *xpv1.Reference {
+func (mg *CloudGateway) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this CloudGateway.
-func (mg *CloudGateway) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *CloudGateway) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this CloudGateway.
-func (mg *CloudGateway) SetConditions(c ...xpv1.Condition) {
+func (mg *CloudGateway) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this CloudGateway.
-func (mg *CloudGateway) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *CloudGateway) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this CloudGateway.
-func (mg *CloudGateway) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *CloudGateway) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this CloudGateway.
-func (mg *CloudGateway) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *CloudGateway) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this CloudGateway.
-func (mg *CloudGateway) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *CloudGateway) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectGateway.
-func (mg *ProjectGateway) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectGateway) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectGateway.
-func (mg *ProjectGateway) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectGateway) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectGateway.
-func (mg *ProjectGateway) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectGateway) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectGateway.
-func (mg *ProjectGateway) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectGateway) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectGateway.
-func (mg *ProjectGateway) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectGateway) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectGateway.
-func (mg *ProjectGateway) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectGateway) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectGateway.
-func (mg *ProjectGateway) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectGateway) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectGateway.
-func (mg *ProjectGateway) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectGateway) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectGateway.
-func (mg *ProjectGateway) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectGateway) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectGateway.
-func (mg *ProjectGateway) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectGateway) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type OIDCConfigurationInitParameters struct {
@@ -27,11 +27,11 @@ type OIDCConfigurationInitParameters struct {
 
 	// Reference to a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDRef *v1.Reference `json:"kubeIdRef,omitempty" tf:"-"`
+	KubeIDRef *v2.Reference `json:"kubeIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDSelector *v1.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
+	KubeIDSelector *v2.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
 
 	// Content of the certificate for the CA, in Base64 format, that signed your identity provider's web certificate. Defaults to the host's root CAs.
 	OidcCAContent *string `json:"oidcCaContent,omitempty" tf:"oidc_ca_content,omitempty"`
@@ -113,11 +113,11 @@ type OIDCConfigurationParameters struct {
 
 	// Reference to a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDRef *v1.Reference `json:"kubeIdRef,omitempty" tf:"-"`
+	KubeIDRef *v2.Reference `json:"kubeIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDSelector *v1.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
+	KubeIDSelector *v2.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
 
 	// Content of the certificate for the CA, in Base64 format, that signed your identity provider's web certificate. Defaults to the host's root CAs.
 	// +kubebuilder:validation:Optional
@@ -154,8 +154,8 @@ type OIDCConfigurationParameters struct {
 
 // OIDCConfigurationSpec defines the desired state of OIDCConfiguration
 type OIDCConfigurationSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     OIDCConfigurationParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   OIDCConfigurationParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -171,8 +171,8 @@ type OIDCConfigurationSpec struct {
 
 // OIDCConfigurationStatus defines the observed state of OIDCConfiguration.
 type OIDCConfigurationStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        OIDCConfigurationObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               OIDCConfigurationObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

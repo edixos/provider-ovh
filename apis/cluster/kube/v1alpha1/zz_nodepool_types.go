@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AttachFloatingIpsInitParameters struct {
@@ -129,11 +129,11 @@ type NodePoolInitParameters struct {
 
 	// Reference to a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDRef *v1.Reference `json:"kubeIdRef,omitempty" tf:"-"`
+	KubeIDRef *v2.Reference `json:"kubeIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDSelector *v1.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
+	KubeIDSelector *v2.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
 
 	// maximum number of nodes allowed in the pool. Setting desired_nodes over this value will raise an error.
 	// Number of nodes you desire in the pool
@@ -314,11 +314,11 @@ type NodePoolParameters struct {
 
 	// Reference to a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDRef *v1.Reference `json:"kubeIdRef,omitempty" tf:"-"`
+	KubeIDRef *v2.Reference `json:"kubeIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDSelector *v1.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
+	KubeIDSelector *v2.Selector `json:"kubeIdSelector,omitempty" tf:"-"`
 
 	// maximum number of nodes allowed in the pool. Setting desired_nodes over this value will raise an error.
 	// Number of nodes you desire in the pool
@@ -422,8 +422,8 @@ type TemplateParameters struct {
 
 // NodePoolSpec defines the desired state of NodePool
 type NodePoolSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     NodePoolParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   NodePoolParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -439,8 +439,8 @@ type NodePoolSpec struct {
 
 // NodePoolStatus defines the observed state of NodePool.
 type NodePoolStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        NodePoolObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               NodePoolObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

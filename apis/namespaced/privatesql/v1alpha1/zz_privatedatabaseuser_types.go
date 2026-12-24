@@ -10,15 +10,14 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type PrivatedatabaseUserInitParameters struct {
 
 	// Password for the new user (alphanumeric, minimum one number and 8 characters minimum)
 	// Password for the new user ( alphanumeric and 8 characters minimum )
-	PasswordSecretRef v1.LocalSecretKeySelector `json:"passwordSecretRef" tf:"-"`
+	PasswordSecretRef v2.LocalSecretKeySelector `json:"passwordSecretRef" tf:"-"`
 
 	// The internal name of your private database.
 	// The internal name of your private database
@@ -46,7 +45,7 @@ type PrivatedatabaseUserParameters struct {
 	// Password for the new user (alphanumeric, minimum one number and 8 characters minimum)
 	// Password for the new user ( alphanumeric and 8 characters minimum )
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef v1.LocalSecretKeySelector `json:"passwordSecretRef" tf:"-"`
+	PasswordSecretRef v2.LocalSecretKeySelector `json:"passwordSecretRef" tf:"-"`
 
 	// The internal name of your private database.
 	// The internal name of your private database
@@ -78,8 +77,8 @@ type PrivatedatabaseUserSpec struct {
 
 // PrivatedatabaseUserStatus defines the observed state of PrivatedatabaseUser.
 type PrivatedatabaseUserStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        PrivatedatabaseUserObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               PrivatedatabaseUserObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

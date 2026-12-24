@@ -5,124 +5,164 @@ Copyright 2022 Upbound Inc.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this DomainAccount.
-func (mg *DomainAccount) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *DomainAccount) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this DomainAccount.
-func (mg *DomainAccount) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *DomainAccount) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this DomainAccount.
-func (mg *DomainAccount) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *DomainAccount) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this DomainAccount.
-func (mg *DomainAccount) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *DomainAccount) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this DomainAccount.
-func (mg *DomainAccount) SetConditions(c ...xpv1.Condition) {
+func (mg *DomainAccount) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this DomainAccount.
-func (mg *DomainAccount) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *DomainAccount) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this DomainAccount.
-func (mg *DomainAccount) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *DomainAccount) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this DomainAccount.
-func (mg *DomainAccount) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *DomainAccount) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this DomainDKIM.
-func (mg *DomainDKIM) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *DomainDKIM) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this DomainDKIM.
-func (mg *DomainDKIM) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *DomainDKIM) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this DomainDKIM.
-func (mg *DomainDKIM) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *DomainDKIM) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this DomainDKIM.
-func (mg *DomainDKIM) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *DomainDKIM) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this DomainDKIM.
-func (mg *DomainDKIM) SetConditions(c ...xpv1.Condition) {
+func (mg *DomainDKIM) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this DomainDKIM.
-func (mg *DomainDKIM) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *DomainDKIM) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this DomainDKIM.
-func (mg *DomainDKIM) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *DomainDKIM) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this DomainDKIM.
-func (mg *DomainDKIM) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *DomainDKIM) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this DomainFilter.
+func (mg *DomainFilter) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetManagementPolicies of this DomainFilter.
+func (mg *DomainFilter) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this DomainFilter.
+func (mg *DomainFilter) GetProviderConfigReference() *xpv2.ProviderConfigReference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this DomainFilter.
+func (mg *DomainFilter) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this DomainFilter.
+func (mg *DomainFilter) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetManagementPolicies of this DomainFilter.
+func (mg *DomainFilter) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this DomainFilter.
+func (mg *DomainFilter) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this DomainFilter.
+func (mg *DomainFilter) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this DomainRedirection.
-func (mg *DomainRedirection) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *DomainRedirection) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this DomainRedirection.
-func (mg *DomainRedirection) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *DomainRedirection) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this DomainRedirection.
-func (mg *DomainRedirection) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *DomainRedirection) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this DomainRedirection.
-func (mg *DomainRedirection) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *DomainRedirection) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this DomainRedirection.
-func (mg *DomainRedirection) SetConditions(c ...xpv1.Condition) {
+func (mg *DomainRedirection) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this DomainRedirection.
-func (mg *DomainRedirection) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *DomainRedirection) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this DomainRedirection.
-func (mg *DomainRedirection) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *DomainRedirection) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this DomainRedirection.
-func (mg *DomainRedirection) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *DomainRedirection) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

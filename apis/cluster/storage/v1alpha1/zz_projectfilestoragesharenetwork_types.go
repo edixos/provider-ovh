@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ProjectFileStorageShareNetworkInitParameters struct {
@@ -108,8 +108,8 @@ type ProjectFileStorageShareNetworkParameters struct {
 
 // ProjectFileStorageShareNetworkSpec defines the desired state of ProjectFileStorageShareNetwork
 type ProjectFileStorageShareNetworkSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ProjectFileStorageShareNetworkParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ProjectFileStorageShareNetworkParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -125,8 +125,8 @@ type ProjectFileStorageShareNetworkSpec struct {
 
 // ProjectFileStorageShareNetworkStatus defines the observed state of ProjectFileStorageShareNetwork.
 type ProjectFileStorageShareNetworkStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ProjectFileStorageShareNetworkObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ProjectFileStorageShareNetworkObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
