@@ -10,9 +10,9 @@ require (
 	github.com/crossplane/crossplane/apis/v2 v2.5.0
 	github.com/crossplane/upjet/v2 v2.5.1
 	github.com/hashicorp/terraform-plugin-go v0.31.0
-	github.com/hashicorp/terraform-plugin-sdk/v2 v2.40.1
-	github.com/ovh/go-ovh v1.9.0
-	github.com/ovh/terraform-provider-ovh/v2 v2.26.0
+	github.com/hashicorp/terraform-plugin-sdk/v2 v2.41.1
+	github.com/ovh/go-ovh v1.10.0
+	github.com/ovh/terraform-provider-ovh/v2 v2.27.0
 	github.com/pkg/errors v0.9.1
 	golang.org/x/oauth2 v0.38.0
 	google.golang.org/grpc v1.85.0
@@ -113,7 +113,7 @@ require (
 	github.com/oasdiff/yaml3 v0.0.14 // indirect
 	github.com/oklog/run v1.2.0 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
-	github.com/peterhellberg/duration v0.0.2 // indirect
+	github.com/peterhellberg/duration v0.0.4 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
 	github.com/prometheus/client_golang v1.25.0 // indirect
 	github.com/prometheus/client_model v0.6.3 // indirect

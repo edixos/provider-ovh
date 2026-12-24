@@ -25,6 +25,15 @@ func (l *ManagedAnalyticsClickhouseUserList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this ManagedAnalyticsIntegrationList.
+func (l *ManagedAnalyticsIntegrationList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this ManagedAnalyticsList.
 func (l *ManagedAnalyticsList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -34,8 +43,26 @@ func (l *ManagedAnalyticsList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this ManagedAnalyticsLogSubscriptionList.
+func (l *ManagedAnalyticsLogSubscriptionList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this ManagedAnalyticsOpensearchUserList.
 func (l *ManagedAnalyticsOpensearchUserList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this ManagedAnalyticsPrometheusList.
+func (l *ManagedAnalyticsPrometheusList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -61,8 +88,35 @@ func (l *ManagedDatabaseDatabaseList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this ManagedDatabaseIntegrationList.
+func (l *ManagedDatabaseIntegrationList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this ManagedDatabaseList.
 func (l *ManagedDatabaseList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this ManagedDatabaseLogSubscriptionList.
+func (l *ManagedDatabaseLogSubscriptionList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this ManagedDatabaseMongodbPrometheusList.
+func (l *ManagedDatabaseMongodbPrometheusList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -90,6 +144,15 @@ func (l *ManagedDatabasePostgresqlConnectionPoolList) GetItems() []resource.Mana
 
 // GetItems of this ManagedDatabasePostgresqlUserList.
 func (l *ManagedDatabasePostgresqlUserList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this ManagedDatabasePrometheusList.
+func (l *ManagedDatabasePrometheusList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]

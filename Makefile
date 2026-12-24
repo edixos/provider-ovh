@@ -8,7 +8,7 @@ export TERRAFORM_VERSION ?= 1.17.3
 
 export TERRAFORM_PROVIDER_SOURCE ?= ovh/ovh
 export TERRAFORM_PROVIDER_REPO ?= https://github.com/ovh/terraform-provider-ovh
-export TERRAFORM_PROVIDER_VERSION ?= 2.26.0
+export TERRAFORM_PROVIDER_VERSION ?= 2.27.0
 export TERRAFORM_DOCS_PATH ?= docs/resources
 
 

@@ -128,8 +128,9 @@ spec:
                             type: array
                         type: object
                       networkId:
-                        description: ID of the private network the service is attached
-                          to. Changing it recreates the service.
+                        description: 'ID of the private network the service is attached
+                          to. It can''t change after the creation: the plan refuses
+                          a change rather than recreate the service.'
                         type: string
                       public:
                         description: Whether the service is published on a public
@@ -139,7 +140,7 @@ spec:
                         type: boolean
                       subnetId:
                         description: ID of the subnet the service is attached to.
-                          Changing it recreates the service.
+                          It can't change after the creation, like network_id.
                         type: string
                     type: object
                   nodesCount:
@@ -276,8 +277,9 @@ spec:
                             type: array
                         type: object
                       networkId:
-                        description: ID of the private network the service is attached
-                          to. Changing it recreates the service.
+                        description: 'ID of the private network the service is attached
+                          to. It can''t change after the creation: the plan refuses
+                          a change rather than recreate the service.'
                         type: string
                       public:
                         description: Whether the service is published on a public
@@ -287,7 +289,7 @@ spec:
                         type: boolean
                       subnetId:
                         description: ID of the subnet the service is attached to.
-                          Changing it recreates the service.
+                          It can't change after the creation, like network_id.
                         type: string
                     type: object
                   nodesCount:
@@ -803,8 +805,9 @@ spec:
                             type: array
                         type: object
                       networkId:
-                        description: ID of the private network the service is attached
-                          to. Changing it recreates the service.
+                        description: 'ID of the private network the service is attached
+                          to. It can''t change after the creation: the plan refuses
+                          a change rather than recreate the service.'
                         type: string
                       public:
                         description: Whether the service is published on a public
@@ -814,7 +817,7 @@ spec:
                         type: boolean
                       subnetId:
                         description: ID of the subnet the service is attached to.
-                          Changing it recreates the service.
+                          It can't change after the creation, like network_id.
                         type: string
                     type: object
                   nodesCount:

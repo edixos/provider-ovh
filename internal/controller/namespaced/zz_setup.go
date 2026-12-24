@@ -49,13 +49,20 @@ import (
 	managedanalytics "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalytics"
 	managedanalyticsclickhousedatabase "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalyticsclickhousedatabase"
 	managedanalyticsclickhouseuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalyticsclickhouseuser"
+	managedanalyticsintegration "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalyticsintegration"
+	managedanalyticslogsubscription "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalyticslogsubscription"
 	managedanalyticsopensearchuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalyticsopensearchuser"
+	managedanalyticsprometheus "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalyticsprometheus"
 	managedanalyticsuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/managedanalyticsuser"
 	manageddatabase "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabase"
 	manageddatabasedatabase "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabasedatabase"
+	manageddatabaseintegration "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabaseintegration"
+	manageddatabaselogsubscription "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabaselogsubscription"
+	manageddatabasemongodbprometheus "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabasemongodbprometheus"
 	manageddatabasemongodbuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabasemongodbuser"
 	manageddatabasepostgresqlconnectionpool "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabasepostgresqlconnectionpool"
 	manageddatabasepostgresqluser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabasepostgresqluser"
+	manageddatabaseprometheus "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabaseprometheus"
 	manageddatabaseuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabaseuser"
 	manageddatabasevalkeyuser "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/manageddatabasevalkeyuser"
 	projectdatabase "github.com/edixos/provider-ovh/internal/controller/namespaced/databases/projectdatabase"
@@ -260,13 +267,20 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		managedanalytics.Setup,
 		managedanalyticsclickhousedatabase.Setup,
 		managedanalyticsclickhouseuser.Setup,
+		managedanalyticsintegration.Setup,
+		managedanalyticslogsubscription.Setup,
 		managedanalyticsopensearchuser.Setup,
+		managedanalyticsprometheus.Setup,
 		managedanalyticsuser.Setup,
 		manageddatabase.Setup,
 		manageddatabasedatabase.Setup,
+		manageddatabaseintegration.Setup,
+		manageddatabaselogsubscription.Setup,
+		manageddatabasemongodbprometheus.Setup,
 		manageddatabasemongodbuser.Setup,
 		manageddatabasepostgresqlconnectionpool.Setup,
 		manageddatabasepostgresqluser.Setup,
+		manageddatabaseprometheus.Setup,
 		manageddatabaseuser.Setup,
 		manageddatabasevalkeyuser.Setup,
 		projectdatabase.Setup,
@@ -477,13 +491,20 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		managedanalytics.SetupGated,
 		managedanalyticsclickhousedatabase.SetupGated,
 		managedanalyticsclickhouseuser.SetupGated,
+		managedanalyticsintegration.SetupGated,
+		managedanalyticslogsubscription.SetupGated,
 		managedanalyticsopensearchuser.SetupGated,
+		managedanalyticsprometheus.SetupGated,
 		managedanalyticsuser.SetupGated,
 		manageddatabase.SetupGated,
 		manageddatabasedatabase.SetupGated,
+		manageddatabaseintegration.SetupGated,
+		manageddatabaselogsubscription.SetupGated,
+		manageddatabasemongodbprometheus.SetupGated,
 		manageddatabasemongodbuser.SetupGated,
 		manageddatabasepostgresqlconnectionpool.SetupGated,
 		manageddatabasepostgresqluser.SetupGated,
+		manageddatabaseprometheus.SetupGated,
 		manageddatabaseuser.SetupGated,
 		manageddatabasevalkeyuser.SetupGated,
 		projectdatabase.SetupGated,
@@ -693,13 +714,20 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		managedanalytics.SetupWebhookWithManager,
 		managedanalyticsclickhousedatabase.SetupWebhookWithManager,
 		managedanalyticsclickhouseuser.SetupWebhookWithManager,
+		managedanalyticsintegration.SetupWebhookWithManager,
+		managedanalyticslogsubscription.SetupWebhookWithManager,
 		managedanalyticsopensearchuser.SetupWebhookWithManager,
+		managedanalyticsprometheus.SetupWebhookWithManager,
 		managedanalyticsuser.SetupWebhookWithManager,
 		manageddatabase.SetupWebhookWithManager,
 		manageddatabasedatabase.SetupWebhookWithManager,
+		manageddatabaseintegration.SetupWebhookWithManager,
+		manageddatabaselogsubscription.SetupWebhookWithManager,
+		manageddatabasemongodbprometheus.SetupWebhookWithManager,
 		manageddatabasemongodbuser.SetupWebhookWithManager,
 		manageddatabasepostgresqlconnectionpool.SetupWebhookWithManager,
 		manageddatabasepostgresqluser.SetupWebhookWithManager,
+		manageddatabaseprometheus.SetupWebhookWithManager,
 		manageddatabaseuser.SetupWebhookWithManager,
 		manageddatabasevalkeyuser.SetupWebhookWithManager,
 		projectdatabase.SetupWebhookWithManager,

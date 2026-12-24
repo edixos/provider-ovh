@@ -513,26 +513,26 @@ type ManagedDatabaseNetworkAuthorizedIpsRulesParameters struct {
 type ManagedDatabaseNetworkInitParameters struct {
 	AuthorizedIps *ManagedDatabaseNetworkAuthorizedIpsInitParameters `json:"authorizedIps,omitempty" tf:"authorized_ips,omitempty"`
 
-	// ID of the private network the service is attached to. Changing it recreates the service.
+	// ID of the private network the service is attached to. It can't change after the creation: the plan refuses a change rather than recreate the service.
 	NetworkID *string `json:"networkId,omitempty" tf:"network_id,omitempty"`
 
 	// Whether the service is published on a public address, with a public domain name and TLS. The authorized IPs apply to it too. Changing it sends a PATCH request, which a consumer key must allow.
 	Public *bool `json:"public,omitempty" tf:"public,omitempty"`
 
-	// ID of the subnet the service is attached to. Changing it recreates the service.
+	// ID of the subnet the service is attached to. It can't change after the creation, like network_id.
 	SubnetID *string `json:"subnetId,omitempty" tf:"subnet_id,omitempty"`
 }
 
 type ManagedDatabaseNetworkObservation struct {
 	AuthorizedIps *ManagedDatabaseNetworkAuthorizedIpsObservation `json:"authorizedIps,omitempty" tf:"authorized_ips,omitempty"`
 
-	// ID of the private network the service is attached to. Changing it recreates the service.
+	// ID of the private network the service is attached to. It can't change after the creation: the plan refuses a change rather than recreate the service.
 	NetworkID *string `json:"networkId,omitempty" tf:"network_id,omitempty"`
 
 	// Whether the service is published on a public address, with a public domain name and TLS. The authorized IPs apply to it too. Changing it sends a PATCH request, which a consumer key must allow.
 	Public *bool `json:"public,omitempty" tf:"public,omitempty"`
 
-	// ID of the subnet the service is attached to. Changing it recreates the service.
+	// ID of the subnet the service is attached to. It can't change after the creation, like network_id.
 	SubnetID *string `json:"subnetId,omitempty" tf:"subnet_id,omitempty"`
 }
 
@@ -541,7 +541,7 @@ type ManagedDatabaseNetworkParameters struct {
 	// +kubebuilder:validation:Optional
 	AuthorizedIps *ManagedDatabaseNetworkAuthorizedIpsParameters `json:"authorizedIps,omitempty" tf:"authorized_ips,omitempty"`
 
-	// ID of the private network the service is attached to. Changing it recreates the service.
+	// ID of the private network the service is attached to. It can't change after the creation: the plan refuses a change rather than recreate the service.
 	// +kubebuilder:validation:Optional
 	NetworkID *string `json:"networkId,omitempty" tf:"network_id,omitempty"`
 
@@ -549,7 +549,7 @@ type ManagedDatabaseNetworkParameters struct {
 	// +kubebuilder:validation:Optional
 	Public *bool `json:"public,omitempty" tf:"public,omitempty"`
 
-	// ID of the subnet the service is attached to. Changing it recreates the service.
+	// ID of the subnet the service is attached to. It can't change after the creation, like network_id.
 	// +kubebuilder:validation:Optional
 	SubnetID *string `json:"subnetId,omitempty" tf:"subnet_id,omitempty"`
 }

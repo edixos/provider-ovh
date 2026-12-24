@@ -238,6 +238,21 @@ func ipFirewallID(attrs map[string]any, withSequence bool) (string, error) {
 	return fmt.Sprintf("%s/%s/%d", ip, ipOnFirewall, sequence), nil
 }
 
+// Placeholder ids of the right shape for the API: an empty id would make the
+// first Read GET the collection URL instead of answering 404.
+const (
+	uuidPlaceholder           = "00000000-0000-0000-0000-000000000000"
+	ipPlaceholder             = "192.0.2.1"
+	swiftContainerPlaceholder = "GRA_00000000-0000-0000-0000-000000000000"
+)
+
+// placeholderID observes a not yet created Framework resource by a placeholder id.
+func placeholderID(placeholder string) config.ExternalName {
+	en := config.FrameworkResourceWithComputedIdentifier("id", placeholder)
+	en.IsNotFoundDiagnosticFn = isOVHNotFoundError
+	return en
+}
+
 // ipFirewallIdentifier is shared by ovh_ip_firewall and ovh_ip_firewall_rule.
 // Their upstream Read returns an error on a 404 and does not set the id when
 // adopting an existing object, so the identity is rebuilt from the arguments
@@ -487,12 +502,12 @@ func frameworkResourceConfigurator() config.ResourceOption {
 var TerraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName{
 	// Cloud Project Framework resources
 	"ovh_cloud_project_gateway_interface": config.IdentifierFromProvider,
-	"ovh_cloud_project_instance_snapshot": config.IdentifierFromProvider,
-	"ovh_cloud_project_loadbalancer":      config.IdentifierFromProvider,
-	"ovh_cloud_project_rancher":           config.IdentifierFromProvider,
+	"ovh_cloud_project_instance_snapshot": placeholderID(uuidPlaceholder),
+	"ovh_cloud_project_loadbalancer":      placeholderID(uuidPlaceholder),
+	"ovh_cloud_project_rancher":           placeholderID(uuidPlaceholder),
 	"ovh_cloud_project_region":            config.IdentifierFromProvider,
-	"ovh_cloud_project_region_network":    config.IdentifierFromProvider,
-	"ovh_cloud_project_ssh_key":           config.IdentifierFromProvider,
+	"ovh_cloud_project_region_network":    placeholderID(uuidPlaceholder),
+	"ovh_cloud_project_ssh_key":           placeholderID(uuidPlaceholder),
 	// ovh_cloud_project_storage needs IsNotFoundDiagnosticFn for 404 handling
 	"ovh_cloud_project_storage": {
 		// Use name as the external identifier
@@ -526,7 +541,7 @@ var TerraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 		IsNotFoundDiagnosticFn: isOVHNotFoundError,
 	},
 	"ovh_cloud_project_volume":        config.IdentifierFromProvider,
-	"ovh_cloud_project_volume_backup": config.IdentifierFromProvider,
+	"ovh_cloud_project_volume_backup": placeholderID(uuidPlaceholder),
 
 	// DBaaS Logs Framework resources
 	"ovh_dbaas_logs_token": config.IdentifierFromProvider,
@@ -553,11 +568,11 @@ var TerraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	"ovh_iploadbalancing_udp_frontend":    config.IdentifierFromProvider,
 
 	// OKMS Framework resources
-	"ovh_okms":                 config.IdentifierFromProvider,
-	"ovh_okms_credential":      config.IdentifierFromProvider,
+	"ovh_okms":                 placeholderID(uuidPlaceholder),
+	"ovh_okms_credential":      placeholderID(uuidPlaceholder),
 	"ovh_okms_secret":          config.IdentifierFromProvider,
-	"ovh_okms_service_key":     config.IdentifierFromProvider,
-	"ovh_okms_service_key_jwk": config.IdentifierFromProvider,
+	"ovh_okms_service_key":     placeholderID(uuidPlaceholder),
+	"ovh_okms_service_key_jwk": placeholderID(uuidPlaceholder),
 
 	// OVH Cloud Connect Framework resources
 	"ovh_ovhcloud_connect_pop_config":                  config.IdentifierFromProvider,
@@ -565,9 +580,9 @@ var TerraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	"ovh_ovhcloud_connect_pop_datacenter_extra_config": config.IdentifierFromProvider,
 
 	// Storage EFS Framework resources
-	"ovh_storage_efs_share":          config.IdentifierFromProvider,
-	"ovh_storage_efs_share_acl":      config.IdentifierFromProvider,
-	"ovh_storage_efs_share_snapshot": config.IdentifierFromProvider,
+	"ovh_storage_efs_share":          placeholderID(uuidPlaceholder),
+	"ovh_storage_efs_share_acl":      placeholderID(uuidPlaceholder),
+	"ovh_storage_efs_share_snapshot": placeholderID(uuidPlaceholder),
 
 	// VPS Framework resource
 	"ovh_vps": config.IdentifierFromProvider,
@@ -578,48 +593,48 @@ var TerraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	"ovh_vrack_ipv6_routed_subrange":       config.IdentifierFromProvider,
 	"ovh_vrack_ovhcloudconnect":            config.IdentifierFromProvider,
 	"ovh_vrack_public_routing_priority":    config.IdentifierFromProvider,
-	"ovh_vrackservices":                    config.IdentifierFromProvider,
+	"ovh_vrackservices":                    placeholderID(uuidPlaceholder),
 
 	// Public Cloud Framework resources
-	"ovh_cloud_floating_ip":              config.IdentifierFromProvider,
-	"ovh_cloud_gateway":                  config.IdentifierFromProvider,
-	"ovh_cloud_instance":                 config.IdentifierFromProvider,
-	"ovh_cloud_instance_group":           config.IdentifierFromProvider,
-	"ovh_cloud_instance_snapshot":        config.IdentifierFromProvider,
-	"ovh_cloud_loadbalancer":             config.IdentifierFromProvider,
-	"ovh_cloud_loadbalancer_l7policy":    config.IdentifierFromProvider,
-	"ovh_cloud_loadbalancer_listener":    config.IdentifierFromProvider,
-	"ovh_cloud_loadbalancer_pool":        config.IdentifierFromProvider,
-	"ovh_cloud_loadbalancer_pool_member": config.IdentifierFromProvider,
+	"ovh_cloud_floating_ip":              placeholderID(ipPlaceholder),
+	"ovh_cloud_gateway":                  placeholderID(uuidPlaceholder),
+	"ovh_cloud_instance":                 placeholderID(uuidPlaceholder),
+	"ovh_cloud_instance_group":           placeholderID(uuidPlaceholder),
+	"ovh_cloud_instance_snapshot":        placeholderID(uuidPlaceholder),
+	"ovh_cloud_loadbalancer":             placeholderID(uuidPlaceholder),
+	"ovh_cloud_loadbalancer_l7policy":    placeholderID(uuidPlaceholder),
+	"ovh_cloud_loadbalancer_listener":    placeholderID(uuidPlaceholder),
+	"ovh_cloud_loadbalancer_pool":        placeholderID(uuidPlaceholder),
+	"ovh_cloud_loadbalancer_pool_member": placeholderID(uuidPlaceholder),
 	"ovh_cloud_quota":                    config.IdentifierFromProvider,
-	"ovh_cloud_security_group":           config.IdentifierFromProvider,
+	"ovh_cloud_security_group":           placeholderID(uuidPlaceholder),
 
 	// Public Cloud vRack network Framework resources
-	"ovh_cloud_network_private_vrack":        config.IdentifierFromProvider,
-	"ovh_cloud_network_private_vrack_subnet": config.IdentifierFromProvider,
-	"ovh_cloud_private_endpoint":             config.IdentifierFromProvider,
+	"ovh_cloud_network_private_vrack":        placeholderID(uuidPlaceholder),
+	"ovh_cloud_network_private_vrack_subnet": placeholderID(uuidPlaceholder),
+	"ovh_cloud_private_endpoint":             placeholderID(uuidPlaceholder),
 
 	// Key Management Service (Key Manager) Framework resources
-	"ovh_cloud_key_manager_container":          config.IdentifierFromProvider,
+	"ovh_cloud_key_manager_container":          placeholderID(uuidPlaceholder),
 	"ovh_cloud_key_manager_container_consumer": config.IdentifierFromProvider,
-	"ovh_cloud_key_manager_secret":             config.IdentifierFromProvider,
+	"ovh_cloud_key_manager_secret":             placeholderID(uuidPlaceholder),
 	"ovh_cloud_key_manager_secret_consumer":    config.IdentifierFromProvider,
 
 	// Block and file storage Framework resources
-	"ovh_cloud_storage_block_volume":                                  config.IdentifierFromProvider,
-	"ovh_cloud_storage_block_volume_backup":                           config.IdentifierFromProvider,
-	"ovh_cloud_storage_block_volume_snapshot":                         config.IdentifierFromProvider,
-	"ovh_cloud_storage_file_share":                                    config.IdentifierFromProvider,
-	"ovh_cloud_storage_file_share_acl":                                config.IdentifierFromProvider,
-	"ovh_cloud_storage_file_share_network":                            config.IdentifierFromProvider,
-	"ovh_cloud_storage_file_share_snapshot":                           config.IdentifierFromProvider,
-	"ovh_cloud_storage_object_bucket":                                 config.IdentifierFromProvider,
+	"ovh_cloud_storage_block_volume":                                  placeholderID(uuidPlaceholder),
+	"ovh_cloud_storage_block_volume_backup":                           placeholderID(uuidPlaceholder),
+	"ovh_cloud_storage_block_volume_snapshot":                         placeholderID(uuidPlaceholder),
+	"ovh_cloud_storage_file_share":                                    placeholderID(uuidPlaceholder),
+	"ovh_cloud_storage_file_share_acl":                                placeholderID(uuidPlaceholder),
+	"ovh_cloud_storage_file_share_network":                            placeholderID(uuidPlaceholder),
+	"ovh_cloud_storage_file_share_snapshot":                           placeholderID(uuidPlaceholder),
+	"ovh_cloud_storage_object_bucket":                                 placeholderID(uuidPlaceholder),
 	"ovh_cloud_storage_object_bucket_lifecycle":                       config.IdentifierFromProvider,
 	"ovh_cloud_storage_object_bucket_replication":                     config.IdentifierFromProvider,
-	"ovh_cloud_storage_object_bucket_replication_job":                 config.IdentifierFromProvider,
-	"ovh_cloud_storage_swift_container":                               config.IdentifierFromProvider,
-	"ovh_cloud_project_file_storage_share":                            config.IdentifierFromProvider,
-	"ovh_cloud_project_file_storage_share_network":                    config.IdentifierFromProvider,
+	"ovh_cloud_storage_object_bucket_replication_job":                 placeholderID(uuidPlaceholder),
+	"ovh_cloud_storage_swift_container":                               placeholderID(swiftContainerPlaceholder),
+	"ovh_cloud_project_file_storage_share":                            placeholderID(uuidPlaceholder),
+	"ovh_cloud_project_file_storage_share_network":                    placeholderID(uuidPlaceholder),
 	"ovh_cloud_project_storage_object_bucket_lifecycle_configuration": config.IdentifierFromProvider,
 	"ovh_cloud_project_storage_replication_job":                       config.IdentifierFromProvider,
 	"ovh_storage_efs":                                                 config.IdentifierFromProvider,
@@ -631,7 +646,7 @@ var TerraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	"ovh_email_domain_account":     config.IdentifierFromProvider,
 	"ovh_email_domain_dkim":        config.IdentifierFromProvider,
 	"ovh_email_domain_filter":      config.IdentifierFromProvider,
-	"ovh_email_domain_redirection": config.IdentifierFromProvider,
+	"ovh_email_domain_redirection": placeholderID(uuidPlaceholder),
 
 	// Cloud Disk Array (dedicated Ceph) Framework resources
 	"ovh_dedicated_ceph_pool": config.IdentifierFromProvider,
@@ -642,26 +657,33 @@ var TerraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	"ovh_dedicated_cloud_user_object_right": config.IdentifierFromProvider,
 
 	// Cloud Databases API v2 Framework resources
-	"ovh_cloud_managed_analytics":                           config.IdentifierFromProvider,
-	"ovh_cloud_managed_analytics_clickhouse_database":       config.IdentifierFromProvider,
-	"ovh_cloud_managed_analytics_clickhouse_user":           config.IdentifierFromProvider,
-	"ovh_cloud_managed_analytics_opensearch_user":           config.IdentifierFromProvider,
-	"ovh_cloud_managed_analytics_user":                      config.IdentifierFromProvider,
-	"ovh_cloud_managed_database":                            config.IdentifierFromProvider,
-	"ovh_cloud_managed_database_database":                   config.IdentifierFromProvider,
-	"ovh_cloud_managed_database_mongodb_user":               config.IdentifierFromProvider,
-	"ovh_cloud_managed_database_postgresql_connection_pool": config.IdentifierFromProvider,
-	"ovh_cloud_managed_database_postgresql_user":            config.IdentifierFromProvider,
-	"ovh_cloud_managed_database_user":                       config.IdentifierFromProvider,
-	"ovh_cloud_managed_database_valkey_user":                config.IdentifierFromProvider,
+	"ovh_cloud_managed_analytics":                           placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_analytics_clickhouse_database":       placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_analytics_clickhouse_user":           placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_analytics_integration":               placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_analytics_log_subscription":          placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_analytics_opensearch_user":           placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_analytics_prometheus":                config.IdentifierFromProvider,
+	"ovh_cloud_managed_analytics_user":                      placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_database":                            placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_database_database":                   placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_database_integration":                placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_database_log_subscription":           placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_database_mongodb_prometheus":         config.IdentifierFromProvider,
+	"ovh_cloud_managed_database_mongodb_user":               placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_database_postgresql_connection_pool": placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_database_postgresql_user":            placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_database_prometheus":                 config.IdentifierFromProvider,
+	"ovh_cloud_managed_database_user":                       placeholderID(uuidPlaceholder),
+	"ovh_cloud_managed_database_valkey_user":                placeholderID(uuidPlaceholder),
 
 	// Web Cloud private database Framework resources
 	"ovh_hosting_privatedatabase_webhosting_network": config.IdentifierFromProvider,
 
 	// Account log subscription Framework resources
-	"ovh_iam_log_subscription":           config.IdentifierFromProvider,
-	"ovh_me_api_log_subscription":        config.IdentifierFromProvider,
-	"ovh_me_logs_audit_log_subscription": config.IdentifierFromProvider,
+	"ovh_iam_log_subscription":           placeholderID(uuidPlaceholder),
+	"ovh_me_api_log_subscription":        placeholderID(uuidPlaceholder),
+	"ovh_me_logs_audit_log_subscription": placeholderID(uuidPlaceholder),
 
 	// Framework resources whose schema exposes no "id" attribute; their
 	// Terraform identity is the user-supplied name.

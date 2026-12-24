@@ -53,7 +53,7 @@ type ProjectDatabasePrometheusObservation struct {
 
 	// List of all endpoint targets.
 	// List of all endpoint targets
-	Targets []TargetsObservation `json:"targets,omitempty" tf:"targets,omitempty"`
+	Targets []ProjectDatabasePrometheusTargetsObservation `json:"targets,omitempty" tf:"targets,omitempty"`
 
 	// name of the prometheus user.
 	// Name of the user
@@ -82,10 +82,10 @@ type ProjectDatabasePrometheusParameters struct {
 	ServiceName *string `json:"serviceName,omitempty" tf:"service_name,omitempty"`
 }
 
-type TargetsInitParameters struct {
+type ProjectDatabasePrometheusTargetsInitParameters struct {
 }
 
-type TargetsObservation struct {
+type ProjectDatabasePrometheusTargetsObservation struct {
 
 	// Host of the endpoint
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
@@ -94,7 +94,7 @@ type TargetsObservation struct {
 	Port *int64 `json:"port,omitempty" tf:"port,omitempty"`
 }
 
-type TargetsParameters struct {
+type ProjectDatabasePrometheusTargetsParameters struct {
 }
 
 // ProjectDatabasePrometheusSpec defines the desired state of ProjectDatabasePrometheus

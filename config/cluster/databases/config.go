@@ -150,6 +150,34 @@ func Configure(p *config.Provider) {
 			TerraformName: "ovh_cloud_managed_database_postgresql_user",
 		}
 	})
+	p.AddResourceConfigurator("ovh_cloud_managed_database_integration", func(r *config.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "ManagedDatabaseIntegration"
+		r.References["service_id"] = config.Reference{
+			TerraformName: "ovh_cloud_managed_database",
+		}
+	})
+	p.AddResourceConfigurator("ovh_cloud_managed_database_log_subscription", func(r *config.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "ManagedDatabaseLogSubscription"
+		r.References["service_id"] = config.Reference{
+			TerraformName: "ovh_cloud_managed_database",
+		}
+	})
+	p.AddResourceConfigurator("ovh_cloud_managed_database_prometheus", func(r *config.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "ManagedDatabasePrometheus"
+		r.References["service_id"] = config.Reference{
+			TerraformName: "ovh_cloud_managed_database",
+		}
+	})
+	p.AddResourceConfigurator("ovh_cloud_managed_database_mongodb_prometheus", func(r *config.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "ManagedDatabaseMongodbPrometheus"
+		r.References["service_id"] = config.Reference{
+			TerraformName: "ovh_cloud_managed_database",
+		}
+	})
 	p.AddResourceConfigurator("ovh_cloud_managed_analytics", func(r *config.Resource) {
 		r.ShortGroup = shortGroup
 		r.Kind = "ManagedAnalytics"
@@ -178,6 +206,27 @@ func Configure(p *config.Provider) {
 	p.AddResourceConfigurator("ovh_cloud_managed_analytics_user", func(r *config.Resource) {
 		r.ShortGroup = shortGroup
 		r.Kind = "ManagedAnalyticsUser"
+		r.References["service_id"] = config.Reference{
+			TerraformName: "ovh_cloud_managed_analytics",
+		}
+	})
+	p.AddResourceConfigurator("ovh_cloud_managed_analytics_integration", func(r *config.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "ManagedAnalyticsIntegration"
+		r.References["service_id"] = config.Reference{
+			TerraformName: "ovh_cloud_managed_analytics",
+		}
+	})
+	p.AddResourceConfigurator("ovh_cloud_managed_analytics_log_subscription", func(r *config.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "ManagedAnalyticsLogSubscription"
+		r.References["service_id"] = config.Reference{
+			TerraformName: "ovh_cloud_managed_analytics",
+		}
+	})
+	p.AddResourceConfigurator("ovh_cloud_managed_analytics_prometheus", func(r *config.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "ManagedAnalyticsPrometheus"
 		r.References["service_id"] = config.Reference{
 			TerraformName: "ovh_cloud_managed_analytics",
 		}
