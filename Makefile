@@ -37,7 +37,7 @@ NPROCS ?= 1
 # to half the number of CPU cores.
 GO_TEST_PARALLEL := $(shell echo $$(( $(NPROCS) / 2 )))
 
-GO_REQUIRED_VERSION ?= 1.27.4
+GO_REQUIRED_VERSION ?= 1.27.5
 GOLANGCILINT_VERSION ?= 2.15.0
 GO_STATIC_PACKAGES = $(GO_PROJECT)/cmd/provider $(GO_PROJECT)/cmd/generator
 GO_LDFLAGS += -X $(GO_PROJECT)/internal/version.Version=$(VERSION)
@@ -56,7 +56,7 @@ CRDDIFF_VERSION = v0.12.1
 # Default Crossplane chart version used by controlplane.mk. Set here so we don't
 # have to modify the build/ submodule files. This prevents passing an empty
 # value to `--version` in helm which causes the 'flag needs an argument' error.
-CROSSPLANE_VERSION ?= 2.4.4
+CROSSPLANE_VERSION ?= 2.5.0
 
 -include build/makelib/k8s_tools.mk
 
