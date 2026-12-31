@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+## v2.27.0 - 2026-12-31
 ### Added
 Twenty-seven new managed resources, each in both the cluster-scoped
 (`*.ovh.edixos.io`) and namespaced (`*.ovh.m.edixos.io`) API groups, wrapping
@@ -70,6 +71,10 @@ the resources upstream added between 2.24.0 and 2.27.0:
 
   Resources that already exist keep their external-name and are not
   affected.
+- Leftover debug prints no longer reach stdout on every observe, and the
+  standard library logs of the in-process OVH Terraform provider go through
+  the provider logger: `[TRACE]` and `[DEBUG]` lines only show with `--debug`
+  (#71).
 - Known vulnerabilities reachable from the provider are fixed: Go 1.27.5
   fixes GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049, GO-2026-7051
   and GO-2026-7052 in the standard library, `golang.org/x/net` v0.64.0 fixes
