@@ -4,6 +4,190 @@
 
 ## Unreleased
 
+### Added
+Twenty-seven new managed resources, each in both the cluster-scoped
+(`*.ovh.edixos.io`) and namespaced (`*.ovh.m.edixos.io`) API groups, wrapping
+the resources upstream added between 2.24.0 and 2.27.0:
+
+- `databases`: the Cloud Databases API v2 — `ManagedDatabase`
+  (`ovh_cloud_managed_database`, MongoDB, MySQL, PostgreSQL or Valkey) with
+  `ManagedDatabaseDatabase`, `ManagedDatabaseUser`,
+  `ManagedDatabaseMongodbUser`, `ManagedDatabasePostgresqlUser`,
+  `ManagedDatabaseValkeyUser`, `ManagedDatabasePostgresqlConnectionPool`,
+  `ManagedDatabaseIntegration`, `ManagedDatabaseLogSubscription`,
+  `ManagedDatabasePrometheus` and `ManagedDatabaseMongodbPrometheus`, and
+  `ManagedAnalytics` (`ovh_cloud_managed_analytics`, ClickHouse, Grafana,
+  Kafka, Kafka Connect, Kafka MirrorMaker or OpenSearch) with
+  `ManagedAnalyticsClickhouseDatabase`, `ManagedAnalyticsClickhouseUser`,
+  `ManagedAnalyticsOpensearchUser`, `ManagedAnalyticsUser`,
+  `ManagedAnalyticsIntegration`, `ManagedAnalyticsLogSubscription` and
+  `ManagedAnalyticsPrometheus`. The `*Prometheus` kinds turn on the
+  Prometheus endpoint of a service and write its password to the connection
+  secret. `serviceId`
+  resolves by reference or selector to the parent `ManagedDatabase` or
+  `ManagedAnalytics`; on `ManagedDatabasePostgresqlConnectionPool`,
+  `databaseId` and `userId` resolve to `ManagedDatabaseDatabase` and
+  `ManagedDatabasePostgresqlUser`.
+- `storage`: `ObjectBucketLifecycle`, `ObjectBucketReplication` and
+  `ObjectBucketReplicationJob` (`ovh_cloud_storage_object_bucket_lifecycle`,
+  `_replication`, `_replication_job`), whose `bucketId` resolves to an
+  `ObjectBucket`, and `SwiftContainer` (`ovh_cloud_storage_swift_container`).
+- `network`: `PrivateEndpoint` (`ovh_cloud_private_endpoint`); `networkId` and
+  `subnetId` resolve to a `PrivateVrackNetwork` and a `PrivateVrackSubnet`.
+- `dedicated`: `CloudUser` and `CloudUserObjectRight`
+  (`ovh_dedicated_cloud_user`, `ovh_dedicated_cloud_user_object_right`), for
+  Hosted Private Cloud users.
+- `email`: `DomainFilter` (`ovh_email_domain_filter`).
+
+### Fixed
+- New `Instance` resources are created instead of failing their first
+  observe with `cannot unmarshal array into Go value of type
+  ovh.CloudInstanceAPIResponse`. Before the instance exists its id is empty,
+  so the upstream Read fetched the whole collection (`.../compute/instance/`)
+  instead of one instance. Until the resource is created, the provider now
+  reads a placeholder id that OVH answers with a 404, so Create proceeds. The
+  same applies to every kind whose upstream Read builds its URL from the id:
+  - `databases`: every `ManagedDatabase*` and `ManagedAnalytics*` kind except
+    the `*Prometheus` ones.
+  - `cloud`: `Instance`, `InstanceGroup`, `InstanceSnapshot`, `FloatingIP`,
+    `SecurityGroup`, `Loadbalancer`, `LoadbalancerListener`,
+    `LoadbalancerL7Policy`, `LoadbalancerPool`, `LoadbalancerPoolMember`,
+    `ProjectInstanceSnapshot`, `ProjectRancher`, `ProjectSSHKey` and
+    `ProjectVolumeBackup`; `gateway` `CloudGateway`; `lb`
+    `ProjectLoadbalancer`.
+  - `network`: `PrivateEndpoint`, `PrivateVrackNetwork`,
+    `PrivateVrackSubnet` and `ProjectRegionNetwork`.
+  - `storage`: `BlockVolume`, `BlockVolumeBackup`, `BlockVolumeSnapshot`,
+    `FileShare`, `FileShareACL`, `FileShareNetwork`, `FileShareSnapshot`,
+    `ObjectBucket`, `ObjectBucketReplicationJob`, `SwiftContainer`,
+    `EFSShare`, `EFSShareACL`, `EFSShareSnapshot`, `ProjectFileStorageShare`
+    and `ProjectFileStorageShareNetwork`.
+  - `kms`: `KeyManagerContainer`, `KeyManagerSecret`, `Okms`, `Credential`
+    and `ServiceKey`; `okms` `ServiceKeyJwk`.
+  - `email` `DomainRedirection`, `vrack` `VrackServicesOrder`, `iam`
+    `IAMLogSubscription`, `me` `APILogSubscription` and
+    `AuditLogSubscription`.
+
+  Resources that already exist keep their external-name and are not
+  affected.
+- Known vulnerabilities reachable from the provider are fixed: Go 1.27.5
+  fixes GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049, GO-2026-7051
+  and GO-2026-7052 in the standard library, `golang.org/x/net` v0.64.0 fixes
+  GO-2026-7051 and GO-2026-7052, and `github.com/go-openapi/swag/yamlutils`
+  v0.29.3 fixes GO-2026-7138.
+- Deleting a managed resource no longer gets stuck when its external resource
+  is already gone. From 2.24.0 the OVH Terraform provider treats a 404 as
+  "deleted" for about 60 resources, among them `ovh_iam_resource_group` and
+  `ovh_cloud_project_user_s3_credential`
+  ([ovh/terraform-provider-ovh#1528](https://github.com/ovh/terraform-provider-ovh/pull/1528)).
+  On Crossplane 2.4.x, an `IAMResourceGroup` delete could stay stuck after a
+  finalizer-removal conflict, because the next reconcile read the deleted
+  group and 2.23.0 returned the 404 as an error.
+- A healthy managed resource whose observed state does not change no longer
+  gets a new `Synced` condition `lastTransitionTime` on every poll, so its
+  status update leaves the object unchanged and the API server makes no write
+  (no `resourceVersion` bump, no watch event). The provider still sends the
+  status update each poll. upjet sets `ReconcileSuccess` with
+  `observedGeneration` 0 in both async Observe paths, then the managed
+  reconciler sets it with the real generation. `Condition.Equal` in
+  `github.com/crossplane/crossplane/apis/v2` (`core/v2/condition.go`, pulled in
+  by crossplane-runtime v2.4.4, originally
+  [crossplane-runtime#906](https://github.com/crossplane/crossplane-runtime/pull/906))
+  now treats `observedGeneration` 0 as matching, so the two compare equal. The
+  upjet root cause is still open as
+  [upjet#591](https://github.com/crossplane/upjet/issues/591).
+- Resources whose `status.atProvider` changes between polls still write on
+  every poll. For example a `ProjectStorage` bucket with changing contents
+  updates `objects`, `objectsCount` and `objectsSize`; `hideObjects: true`
+  drops the `objects` list.
+
+### Changed (breaking)
+- crossplane-runtime moves from v2.1.0 to v2.5.1, upjet from v2.2.0 to
+  v2.5.1, controller-runtime from v0.22.0 to v0.25.2, controller-tools from
+  v0.18.0 to v0.23.0, the Kubernetes libraries from v0.35.0 to v0.37.2 and
+  apiextensions-apiserver from v0.34.0 to v0.37.2. The provider now depends on
+  `github.com/crossplane/crossplane/apis/v2` v2.5.0.
+- Go API: the `SchemeBuilder` of `apis/{cluster,namespaced}/{v1alpha1,v1beta1}`
+  is now a `k8s.io/apimachinery` `runtime.SchemeBuilder` instead of the
+  controller-runtime `scheme.Builder`, deprecated in controller-runtime
+  v0.25; each package also exports `AddToScheme`. In `databases/v1alpha1`,
+  the `Targets*` types of `ProjectDatabasePrometheus` are renamed
+  `ProjectDatabasePrometheusTargets*`, as the new `*Prometheus` kinds have
+  `targets` too. The CRDs are unchanged.
+- Go API: the core Crossplane types (`Reference`, `Selector`,
+  `SecretKeySelector`, `ManagedResourceSpec`, ...) now come from
+  `github.com/crossplane/crossplane/apis/v2/core/v2` instead of
+  `github.com/crossplane/crossplane-runtime/v2/apis/common/{v1,v2}`, which no
+  longer exists. The embedded fields are renamed too: `Status.ResourceStatus`
+  becomes `Status.ManagedResourceStatus` on every managed resource, and
+  `Spec.ResourceSpec` becomes `Spec.ClusterManagedResourceSpec` on
+  cluster-scoped ones. Only Go code importing `apis/{cluster,namespaced}/...`
+  directly needs to change.
+
+### Changed
+- Every managed resource CRD, in both API groups, gains the optional
+  `status.lastHandledReconcileAt` field, inherited from the Crossplane core
+  `ObservedStatus` type. crossplane-runtime records the last handled
+  `crossplane.io/reconcile-requested-at` token there only for resources that
+  implement `Get/SetLastHandledReconcileAt`, and the generated provider-ovh
+  types do not, so the provider leaves it empty. The change is additive:
+  existing manifests and stored objects are unaffected.
+- Go moves from 1.27.3 to 1.27.5, which fixes GO-2026-6859 in `net/http` and
+  the standard library vulnerabilities listed under Fixed.
+- Upgrade OVH Terraform provider from 2.23.0 to 2.27.0. See the upstream
+  release notes for
+  [2.24.0](https://github.com/ovh/terraform-provider-ovh/releases/tag/v2.24.0),
+  [2.25.0](https://github.com/ovh/terraform-provider-ovh/releases/tag/v2.25.0),
+  [2.26.0](https://github.com/ovh/terraform-provider-ovh/releases/tag/v2.26.0) and
+  [2.27.0](https://github.com/ovh/terraform-provider-ovh/releases/tag/v2.27.0).
+- `BlockVolume`: `size` is no longer required with `createFrom.backupId` or
+  `createFrom.snapshotId`; the volume then gets the size of the source.
+- `ManagedDatabase` and `ManagedAnalytics`: a change of `network.networkId` or
+  `network.subnetId` now fails instead of recreating the service, which lost
+  its data.
+- The end-to-end tests install Crossplane 2.5.0.
+- New optional fields on existing kinds: `Instance` `volumes` (each volume with
+  a `DATA` or `BOOT` role), `PrivateVrackSubnet` `hostRoutes`, `ObjectBucket`
+  `objectLock.status` and `objectLock.retentionYears`, `CephUser`
+  `discardKey` and `FileShareNetwork` `availabilityZone`; new status fields
+  on `ContainerRegistry` (`oidcCallbackUri`), `BlockVolumeBackup` and
+  `FileShare`.
+- `FileShareNetwork`: `networkId` is no longer required; the network of
+  `subnetId` is used when it is omitted.
+- `ServerReinstallTask` (`ovh_dedicated_server_reinstall_task`) moves to
+  state schema version 1: upstream upgrades states saved before
+  `storage.erase` existed with `erase = true`.
+
+### Deprecated
+- Upstream deprecates the `ovh_cloud_project_*` Public Cloud resources in
+  favor of the `ovh_cloud_*` ones, and
+  `ovh_cloud_project_storage_object_bucket_lifecycle_configuration` and
+  `ovh_cloud_project_storage_replication_job` in favor of
+  `ovh_cloud_storage_object_bucket_lifecycle` and
+  `ovh_cloud_storage_object_bucket_replication_job`. The matching kinds here
+  keep working unchanged. The
+  [Public Cloud resources migration guide](https://registry.terraform.io/providers/ovh/ovh/latest/docs/guides/public_cloud_resources_migration)
+  maps each of them to its replacement.
+
+### Upgrade notes
+- Requires Crossplane v2.0 or later. Verified with a fresh install on
+  Crossplane 2.0.2 and an in-place upgrade from v2.23.1 on Crossplane 2.1.3
+  and 2.4.2, where the new package is a drop-in replacement.
+- crossplane-runtime now adds the `finalizer.providerconfigusage.crossplane.io`
+  finalizer to the ProviderConfigUsage of each managed resource it reconciles,
+  so a ProviderConfig stays protected while its managed resources are being
+  deleted
+  ([crossplane-runtime#1113](https://github.com/crossplane/crossplane-runtime/pull/1113)).
+  Earlier provider-ovh releases do not know about this finalizer. After a
+  rollback to one of them, usages can stay stuck on it and block ProviderConfig
+  and namespace deletion. To clean up, remove the finalizer from
+  `providerconfigusages.ovh.edixos.io` and
+  `providerconfigusages.ovh.m.edixos.io` (the latter are namespaced).
+  Rolling forward again to this release also releases them, as an
+  alternative to the manual cleanup.
+- controller-runtime v0.23 turns on its priority queue for all controllers by
+  default. The provider does not override this.
+
 ## v2.23.1 - 2026-10-26
 ### Fixed
 - `ProjectDatabasePostgresqlUser`: refresh no longer fails with

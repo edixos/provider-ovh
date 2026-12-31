@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type KeyManagerSecretConsumerInitParameters struct {
@@ -27,11 +27,11 @@ type KeyManagerSecretConsumerInitParameters struct {
 
 	// Reference to a KeyManagerSecret in kms to populate secretId.
 	// +kubebuilder:validation:Optional
-	SecretIDRef *v1.Reference `json:"secretIdRef,omitempty" tf:"-"`
+	SecretIDRef *v2.Reference `json:"secretIdRef,omitempty" tf:"-"`
 
 	// Selector for a KeyManagerSecret in kms to populate secretId.
 	// +kubebuilder:validation:Optional
-	SecretIDSelector *v1.Selector `json:"secretIdSelector,omitempty" tf:"-"`
+	SecretIDSelector *v2.Selector `json:"secretIdSelector,omitempty" tf:"-"`
 
 	// OpenStack service type of the consumer (`COMPUTE`, `IMAGE`, `LOADBALANCER`, `NETWORK`)
 	Service *string `json:"service,omitempty" tf:"service,omitempty"`
@@ -76,11 +76,11 @@ type KeyManagerSecretConsumerParameters struct {
 
 	// Reference to a KeyManagerSecret in kms to populate secretId.
 	// +kubebuilder:validation:Optional
-	SecretIDRef *v1.Reference `json:"secretIdRef,omitempty" tf:"-"`
+	SecretIDRef *v2.Reference `json:"secretIdRef,omitempty" tf:"-"`
 
 	// Selector for a KeyManagerSecret in kms to populate secretId.
 	// +kubebuilder:validation:Optional
-	SecretIDSelector *v1.Selector `json:"secretIdSelector,omitempty" tf:"-"`
+	SecretIDSelector *v2.Selector `json:"secretIdSelector,omitempty" tf:"-"`
 
 	// OpenStack service type of the consumer (`COMPUTE`, `IMAGE`, `LOADBALANCER`, `NETWORK`)
 	// +kubebuilder:validation:Optional
@@ -93,8 +93,8 @@ type KeyManagerSecretConsumerParameters struct {
 
 // KeyManagerSecretConsumerSpec defines the desired state of KeyManagerSecretConsumer
 type KeyManagerSecretConsumerSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     KeyManagerSecretConsumerParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   KeyManagerSecretConsumerParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -110,8 +110,8 @@ type KeyManagerSecretConsumerSpec struct {
 
 // KeyManagerSecretConsumerStatus defines the observed state of KeyManagerSecretConsumer.
 type KeyManagerSecretConsumerStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        KeyManagerSecretConsumerObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               KeyManagerSecretConsumerObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AssociatedResourceInitParameters struct {
@@ -184,8 +184,8 @@ type NetworkParameters struct {
 
 // FloatingIPSpec defines the desired state of FloatingIP
 type FloatingIPSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     FloatingIPParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   FloatingIPParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -201,8 +201,8 @@ type FloatingIPSpec struct {
 
 // FloatingIPStatus defines the observed state of FloatingIP.
 type FloatingIPStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        FloatingIPObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               FloatingIPObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

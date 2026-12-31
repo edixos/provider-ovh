@@ -12,6 +12,822 @@ import (
 	client "sigs.k8s.io/controller-runtime/pkg/client"
 )
 
+// ResolveReferences of this ManagedAnalyticsClickhouseDatabase.
+func (mg *ManagedAnalyticsClickhouseDatabase) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedAnalyticsList{},
+			Managed: &ManagedAnalytics{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedAnalyticsList{},
+			Managed: &ManagedAnalytics{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedAnalyticsClickhouseUser.
+func (mg *ManagedAnalyticsClickhouseUser) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedAnalyticsList{},
+			Managed: &ManagedAnalytics{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedAnalyticsList{},
+			Managed: &ManagedAnalytics{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedAnalyticsIntegration.
+func (mg *ManagedAnalyticsIntegration) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedAnalyticsList{},
+			Managed: &ManagedAnalytics{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedAnalyticsList{},
+			Managed: &ManagedAnalytics{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedAnalyticsLogSubscription.
+func (mg *ManagedAnalyticsLogSubscription) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedAnalyticsList{},
+			Managed: &ManagedAnalytics{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedAnalyticsList{},
+			Managed: &ManagedAnalytics{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedAnalyticsOpensearchUser.
+func (mg *ManagedAnalyticsOpensearchUser) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedAnalyticsList{},
+			Managed: &ManagedAnalytics{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedAnalyticsList{},
+			Managed: &ManagedAnalytics{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedAnalyticsPrometheus.
+func (mg *ManagedAnalyticsPrometheus) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedAnalyticsList{},
+			Managed: &ManagedAnalytics{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedAnalyticsList{},
+			Managed: &ManagedAnalytics{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedAnalyticsUser.
+func (mg *ManagedAnalyticsUser) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedAnalyticsList{},
+			Managed: &ManagedAnalytics{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedAnalyticsList{},
+			Managed: &ManagedAnalytics{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedDatabaseDatabase.
+func (mg *ManagedDatabaseDatabase) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedDatabaseIntegration.
+func (mg *ManagedDatabaseIntegration) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedDatabaseLogSubscription.
+func (mg *ManagedDatabaseLogSubscription) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedDatabaseMongodbPrometheus.
+func (mg *ManagedDatabaseMongodbPrometheus) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedDatabaseMongodbUser.
+func (mg *ManagedDatabaseMongodbUser) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedDatabasePostgresqlConnectionPool.
+func (mg *ManagedDatabasePostgresqlConnectionPool) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.DatabaseID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.DatabaseIDRef,
+		Selector:     mg.Spec.ForProvider.DatabaseIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseDatabaseList{},
+			Managed: &ManagedDatabaseDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.DatabaseID")
+	}
+	mg.Spec.ForProvider.DatabaseID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.DatabaseIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.UserID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.UserIDRef,
+		Selector:     mg.Spec.ForProvider.UserIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabasePostgresqlUserList{},
+			Managed: &ManagedDatabasePostgresqlUser{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.UserID")
+	}
+	mg.Spec.ForProvider.UserID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.UserIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.DatabaseID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.DatabaseIDRef,
+		Selector:     mg.Spec.InitProvider.DatabaseIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseDatabaseList{},
+			Managed: &ManagedDatabaseDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.DatabaseID")
+	}
+	mg.Spec.InitProvider.DatabaseID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.DatabaseIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.UserID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.UserIDRef,
+		Selector:     mg.Spec.InitProvider.UserIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabasePostgresqlUserList{},
+			Managed: &ManagedDatabasePostgresqlUser{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.UserID")
+	}
+	mg.Spec.InitProvider.UserID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.UserIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedDatabasePostgresqlUser.
+func (mg *ManagedDatabasePostgresqlUser) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedDatabasePrometheus.
+func (mg *ManagedDatabasePrometheus) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedDatabaseUser.
+func (mg *ManagedDatabaseUser) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ManagedDatabaseValkeyUser.
+func (mg *ManagedDatabaseValkeyUser) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ServiceIDRef,
+		Selector:     mg.Spec.ForProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ServiceID")
+	}
+	mg.Spec.ForProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ServiceIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ServiceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.ServiceIDRef,
+		Selector:     mg.Spec.InitProvider.ServiceIDSelector,
+		To: reference.To{
+			List:    &ManagedDatabaseList{},
+			Managed: &ManagedDatabase{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.ServiceID")
+	}
+	mg.Spec.InitProvider.ServiceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ServiceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
 // ResolveReferences of this ProjectDatabaseClickhouseUser.
 func (mg *ProjectDatabaseClickhouseUser) ResolveReferences(ctx context.Context, c client.Reader) error {
 	r := reference.NewAPINamespacedResolver(c, mg)

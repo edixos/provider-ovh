@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.18.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: instances.cloud.ovh.m.edixos.io
 spec:
   group: cloud.ovh.m.edixos.io
@@ -185,8 +185,8 @@ spec:
                       type: object
                     type: array
                   powerState:
-                    description: 'Desired power state: `ACTIVE`, `SHUTOFF` or `SHELVED`
-                      (defaults to `ACTIVE`)'
+                    description: 'Desired power state: `ACTIVE`, `SHUTOFF`, `SHELVED`,
+                      `PAUSED` or `SUSPENDED` (defaults to `ACTIVE`)'
                     type: string
                   region:
                     description: Region where the instance is created
@@ -321,9 +321,26 @@ spec:
                     - name
                     type: object
                   volumeIds:
-                    description: IDs of block-storage volumes attached to the instance
+                    description: 'IDs of block-storage volumes attached to the instance.
+                      DEPRECATED: use volumes, which carries the role of each volume.
+                      Cannot be combined with volumes. Without image_id, the first
+                      volume is the boot volume. Removing the attribute keeps the
+                      volumes attached: set volumes = [] to detach every data volume'
                     items:
                       type: string
+                    type: array
+                  volumes:
+                    items:
+                      properties:
+                        id:
+                          description: ID of the block-storage volume
+                          type: string
+                        role:
+                          description: 'Role of the volume: DATA (default) or BOOT.
+                            At most one volume can be BOOT, only when image_id is
+                            omitted. Changing which volume is BOOT replaces the instance'
+                          type: string
+                      type: object
                     type: array
                 type: object
               initProvider:
@@ -466,8 +483,8 @@ spec:
                       type: object
                     type: array
                   powerState:
-                    description: 'Desired power state: `ACTIVE`, `SHUTOFF` or `SHELVED`
-                      (defaults to `ACTIVE`)'
+                    description: 'Desired power state: `ACTIVE`, `SHUTOFF`, `SHELVED`,
+                      `PAUSED` or `SUSPENDED` (defaults to `ACTIVE`)'
                     type: string
                   region:
                     description: Region where the instance is created
@@ -602,9 +619,26 @@ spec:
                     - name
                     type: object
                   volumeIds:
-                    description: IDs of block-storage volumes attached to the instance
+                    description: 'IDs of block-storage volumes attached to the instance.
+                      DEPRECATED: use volumes, which carries the role of each volume.
+                      Cannot be combined with volumes. Without image_id, the first
+                      volume is the boot volume. Removing the attribute keeps the
+                      volumes attached: set volumes = [] to detach every data volume'
                     items:
                       type: string
+                    type: array
+                  volumes:
+                    items:
+                      properties:
+                        id:
+                          description: ID of the block-storage volume
+                          type: string
+                        role:
+                          description: 'Role of the volume: DATA (default) or BOOT.
+                            At most one volume can be BOOT, only when image_id is
+                            omitted. Changing which volume is BOOT replaces the instance'
+                          type: string
+                      type: object
                     type: array
                 type: object
               managementPolicies:
@@ -884,6 +918,11 @@ spec:
                             name:
                               description: Display name of the attached volume
                               type: string
+                            role:
+                              description: 'Role of the volume for the instance: BOOT
+                                for the root volume of an instance booted from a volume,
+                                DATA for any other volume'
+                              type: string
                             size:
                               description: Size of the attached volume, in GB
                               type: number
@@ -933,8 +972,8 @@ spec:
                       type: object
                     type: array
                   powerState:
-                    description: 'Desired power state: `ACTIVE`, `SHUTOFF` or `SHELVED`
-                      (defaults to `ACTIVE`)'
+                    description: 'Desired power state: `ACTIVE`, `SHUTOFF`, `SHELVED`,
+                      `PAUSED` or `SUSPENDED` (defaults to `ACTIVE`)'
                     type: string
                   region:
                     description: Region where the instance is created
@@ -980,9 +1019,26 @@ spec:
                       3339 timestamp
                     type: string
                   volumeIds:
-                    description: IDs of block-storage volumes attached to the instance
+                    description: 'IDs of block-storage volumes attached to the instance.
+                      DEPRECATED: use volumes, which carries the role of each volume.
+                      Cannot be combined with volumes. Without image_id, the first
+                      volume is the boot volume. Removing the attribute keeps the
+                      volumes attached: set volumes = [] to detach every data volume'
                     items:
                       type: string
+                    type: array
+                  volumes:
+                    items:
+                      properties:
+                        id:
+                          description: ID of the block-storage volume
+                          type: string
+                        role:
+                          description: 'Role of the volume: DATA (default) or BOOT.
+                            At most one volume can be BOOT, only when image_id is
+                            omitted. Changing which volume is BOOT replaces the instance'
+                          type: string
+                      type: object
                     type: array
                 type: object
               conditions:
@@ -1031,6 +1087,13 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
               observedGeneration:
                 description: |-
                   ObservedGeneration is the latest metadata.generation

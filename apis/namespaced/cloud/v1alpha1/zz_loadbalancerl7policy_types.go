@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type LoadbalancerL7PolicyCurrentStateInitParameters struct {
@@ -69,11 +68,11 @@ type LoadbalancerL7PolicyInitParameters struct {
 
 	// Reference to a LoadbalancerListener in cloud to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDRef *v1.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
+	ListenerIDRef *v2.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
 
 	// Selector for a LoadbalancerListener in cloud to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDSelector *v1.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
+	ListenerIDSelector *v2.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
 
 	// ID of the load balancer
 	// +crossplane:generate:reference:type=github.com/edixos/provider-ovh/apis/namespaced/cloud/v1alpha1.Loadbalancer
@@ -81,11 +80,11 @@ type LoadbalancerL7PolicyInitParameters struct {
 
 	// Reference to a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDRef *v1.NamespacedReference `json:"loadbalancerIdRef,omitempty" tf:"-"`
+	LoadbalancerIDRef *v2.NamespacedReference `json:"loadbalancerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDSelector *v1.NamespacedSelector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
+	LoadbalancerIDSelector *v2.NamespacedSelector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
 
 	// Name of the L7 policy
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -102,11 +101,11 @@ type LoadbalancerL7PolicyInitParameters struct {
 
 	// Reference to a LoadbalancerPool in cloud to populate redirectPoolId.
 	// +kubebuilder:validation:Optional
-	RedirectPoolIDRef *v1.NamespacedReference `json:"redirectPoolIdRef,omitempty" tf:"-"`
+	RedirectPoolIDRef *v2.NamespacedReference `json:"redirectPoolIdRef,omitempty" tf:"-"`
 
 	// Selector for a LoadbalancerPool in cloud to populate redirectPoolId.
 	// +kubebuilder:validation:Optional
-	RedirectPoolIDSelector *v1.NamespacedSelector `json:"redirectPoolIdSelector,omitempty" tf:"-"`
+	RedirectPoolIDSelector *v2.NamespacedSelector `json:"redirectPoolIdSelector,omitempty" tf:"-"`
 
 	// Redirect prefix for `REDIRECT_PREFIX` action
 	RedirectPrefix *string `json:"redirectPrefix,omitempty" tf:"redirect_prefix,omitempty"`
@@ -191,11 +190,11 @@ type LoadbalancerL7PolicyParameters struct {
 
 	// Reference to a LoadbalancerListener in cloud to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDRef *v1.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
+	ListenerIDRef *v2.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
 
 	// Selector for a LoadbalancerListener in cloud to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDSelector *v1.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
+	ListenerIDSelector *v2.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
 
 	// ID of the load balancer
 	// +crossplane:generate:reference:type=github.com/edixos/provider-ovh/apis/namespaced/cloud/v1alpha1.Loadbalancer
@@ -204,11 +203,11 @@ type LoadbalancerL7PolicyParameters struct {
 
 	// Reference to a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDRef *v1.NamespacedReference `json:"loadbalancerIdRef,omitempty" tf:"-"`
+	LoadbalancerIDRef *v2.NamespacedReference `json:"loadbalancerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDSelector *v1.NamespacedSelector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
+	LoadbalancerIDSelector *v2.NamespacedSelector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
 
 	// Name of the L7 policy
 	// +kubebuilder:validation:Optional
@@ -229,11 +228,11 @@ type LoadbalancerL7PolicyParameters struct {
 
 	// Reference to a LoadbalancerPool in cloud to populate redirectPoolId.
 	// +kubebuilder:validation:Optional
-	RedirectPoolIDRef *v1.NamespacedReference `json:"redirectPoolIdRef,omitempty" tf:"-"`
+	RedirectPoolIDRef *v2.NamespacedReference `json:"redirectPoolIdRef,omitempty" tf:"-"`
 
 	// Selector for a LoadbalancerPool in cloud to populate redirectPoolId.
 	// +kubebuilder:validation:Optional
-	RedirectPoolIDSelector *v1.NamespacedSelector `json:"redirectPoolIdSelector,omitempty" tf:"-"`
+	RedirectPoolIDSelector *v2.NamespacedSelector `json:"redirectPoolIdSelector,omitempty" tf:"-"`
 
 	// Redirect prefix for `REDIRECT_PREFIX` action
 	// +kubebuilder:validation:Optional
@@ -362,8 +361,8 @@ type LoadbalancerL7PolicySpec struct {
 
 // LoadbalancerL7PolicyStatus defines the observed state of LoadbalancerL7Policy.
 type LoadbalancerL7PolicyStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LoadbalancerL7PolicyObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LoadbalancerL7PolicyObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

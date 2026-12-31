@@ -394,3 +394,53 @@ func assertGetID(t *testing.T, got string, err error, want, wantErr string) {
 		t.Errorf("got %q, want %q", got, want)
 	}
 }
+
+func TestPlaceholderID(t *testing.T) {
+	cases := map[string]struct {
+		resource     string
+		externalName string
+		state        map[string]any
+		wantID       string
+	}{
+		"NewInstanceReadsPlaceholder": {
+			resource: "ovh_cloud_instance",
+			state:    map[string]any{},
+			wantID:   uuidPlaceholder,
+		},
+		"AdoptedInstanceReadsExternalName": {
+			resource:     "ovh_cloud_instance",
+			externalName: "11111111-2222-3333-4444-555555555555",
+			state:        map[string]any{},
+			wantID:       "11111111-2222-3333-4444-555555555555",
+		},
+		"KnownInstanceKeepsStateID": {
+			resource:     "ovh_cloud_instance",
+			externalName: "11111111-2222-3333-4444-555555555555",
+			state:        map[string]any{"id": "11111111-2222-3333-4444-555555555555"},
+			wantID:       "11111111-2222-3333-4444-555555555555",
+		},
+		"NewFloatingIPReadsIPPlaceholder": {
+			resource: "ovh_cloud_floating_ip",
+			state:    map[string]any{},
+			wantID:   ipPlaceholder,
+		},
+		"NewSwiftContainerReadsRegionPlaceholder": {
+			resource: "ovh_cloud_storage_swift_container",
+			state:    map[string]any{},
+			wantID:   swiftContainerPlaceholder,
+		},
+	}
+
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			en := TerraformPluginFrameworkExternalNameConfigs[tc.resource]
+			en.SetIdentifierArgumentFn(tc.state, tc.externalName)
+			if got := tc.state["id"]; got != tc.wantID {
+				t.Fatalf("id = %v, want %q", got, tc.wantID)
+			}
+			if _, err := en.GetExternalNameFn(map[string]any{"id": tc.wantID}); (err == nil) == (tc.wantID != tc.externalName) {
+				t.Fatalf("GetExternalNameFn(%q) err = %v", tc.wantID, err)
+			}
+		})
+	}
+}

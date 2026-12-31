@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type FileShareNetworkCurrentStateInitParameters struct {
@@ -54,13 +53,16 @@ type FileShareNetworkCurrentStateParameters struct {
 
 type FileShareNetworkInitParameters struct {
 
+	// The availability zone where the share network will be created
+	AvailabilityZone *string `json:"availabilityZone,omitempty" tf:"availability_zone,omitempty"`
+
 	// Share network description
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// Share network name
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// ID of the network backing the share network
+	// ID of the network backing the share network. When omitted, the network of subnet_id is used
 	NetworkID *string `json:"networkId,omitempty" tf:"network_id,omitempty"`
 
 	// Region where the share network will be created
@@ -74,6 +76,9 @@ type FileShareNetworkInitParameters struct {
 }
 
 type FileShareNetworkObservation struct {
+
+	// The availability zone where the share network will be created
+	AvailabilityZone *string `json:"availabilityZone,omitempty" tf:"availability_zone,omitempty"`
 
 	// Computed hash representing the current target specification value
 	Checksum *string `json:"checksum,omitempty" tf:"checksum,omitempty"`
@@ -91,7 +96,7 @@ type FileShareNetworkObservation struct {
 	// Share network name
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// ID of the network backing the share network
+	// ID of the network backing the share network. When omitted, the network of subnet_id is used
 	NetworkID *string `json:"networkId,omitempty" tf:"network_id,omitempty"`
 
 	// Region where the share network will be created
@@ -112,6 +117,10 @@ type FileShareNetworkObservation struct {
 
 type FileShareNetworkParameters struct {
 
+	// The availability zone where the share network will be created
+	// +kubebuilder:validation:Optional
+	AvailabilityZone *string `json:"availabilityZone,omitempty" tf:"availability_zone,omitempty"`
+
 	// Share network description
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
@@ -120,7 +129,7 @@ type FileShareNetworkParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// ID of the network backing the share network
+	// ID of the network backing the share network. When omitted, the network of subnet_id is used
 	// +kubebuilder:validation:Optional
 	NetworkID *string `json:"networkId,omitempty" tf:"network_id,omitempty"`
 
@@ -156,8 +165,8 @@ type FileShareNetworkSpec struct {
 
 // FileShareNetworkStatus defines the observed state of FileShareNetwork.
 type FileShareNetworkStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        FileShareNetworkObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               FileShareNetworkObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
@@ -174,7 +183,6 @@ type FileShareNetwork struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.name) || (has(self.initProvider) && has(self.initProvider.name))",message="spec.forProvider.name is a required parameter"
-	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.networkId) || (has(self.initProvider) && has(self.initProvider.networkId))",message="spec.forProvider.networkId is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.region) || (has(self.initProvider) && has(self.initProvider.region))",message="spec.forProvider.region is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.serviceName) || (has(self.initProvider) && has(self.initProvider.serviceName))",message="spec.forProvider.serviceName is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.subnetId) || (has(self.initProvider) && has(self.initProvider.subnetId))",message="spec.forProvider.subnetId is a required parameter"

@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.18.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: fileshares.storage.ovh.edixos.io
 spec:
   group: storage.ovh.edixos.io
@@ -470,6 +470,18 @@ spec:
                     type: string
                   currentState:
                     properties:
+                      attachments:
+                        items:
+                          properties:
+                            accessLevel:
+                              description: Access level the instance declares for
+                                the file share (`READ_WRITE`, `READ_ONLY`)
+                              type: string
+                            id:
+                              description: Instance ID
+                              type: string
+                          type: object
+                        type: array
                       capabilities:
                         items:
                           properties:
@@ -530,6 +542,10 @@ spec:
                       size:
                         description: Size of the file share in GB
                         type: number
+                      status:
+                        description: File share status as reported by the infrastructure
+                          (`AVAILABLE`, `CREATING`, `EXTENDING`, `ERROR`, ...)
+                        type: string
                     type: object
                   description:
                     description: File share description
@@ -626,6 +642,13 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
               observedGeneration:
                 description: |-
                   ObservedGeneration is the latest metadata.generation

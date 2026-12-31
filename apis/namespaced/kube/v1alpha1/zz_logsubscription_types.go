@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type LogSubscriptionInitParameters struct {
@@ -25,11 +24,11 @@ type LogSubscriptionInitParameters struct {
 
 	// Reference to a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDRef *v1.NamespacedReference `json:"kubeIdRef,omitempty" tf:"-"`
+	KubeIDRef *v2.NamespacedReference `json:"kubeIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDSelector *v1.NamespacedSelector `json:"kubeIdSelector,omitempty" tf:"-"`
+	KubeIDSelector *v2.NamespacedSelector `json:"kubeIdSelector,omitempty" tf:"-"`
 
 	// Service name of the resource representing the id of the cloud project.
 	ServiceName *string `json:"serviceName,omitempty" tf:"service_name,omitempty"`
@@ -80,11 +79,11 @@ type LogSubscriptionParameters struct {
 
 	// Reference to a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDRef *v1.NamespacedReference `json:"kubeIdRef,omitempty" tf:"-"`
+	KubeIDRef *v2.NamespacedReference `json:"kubeIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in kube to populate kubeId.
 	// +kubebuilder:validation:Optional
-	KubeIDSelector *v1.NamespacedSelector `json:"kubeIdSelector,omitempty" tf:"-"`
+	KubeIDSelector *v2.NamespacedSelector `json:"kubeIdSelector,omitempty" tf:"-"`
 
 	// Service name of the resource representing the id of the cloud project.
 	// +kubebuilder:validation:Optional
@@ -129,8 +128,8 @@ type LogSubscriptionSpec struct {
 
 // LogSubscriptionStatus defines the observed state of LogSubscription.
 type LogSubscriptionStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LogSubscriptionObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LogSubscriptionObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

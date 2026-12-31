@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type IPPoolsInitParameters struct {
@@ -37,7 +37,7 @@ type IPPoolsObservation struct {
 type IPPoolsParameters struct {
 }
 
-type SubnetInitParameters struct {
+type SubnetInitParameters_2 struct {
 
 	// Enable DHCP. Changing this forces a new resource to be created. Defaults to false.
 	DHCP *bool `json:"dhcp,omitempty" tf:"dhcp,omitempty"`
@@ -54,11 +54,11 @@ type SubnetInitParameters struct {
 
 	// Reference to a PrivateNetwork in network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.Reference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.Reference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a PrivateNetwork in network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.Selector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.Selector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// Set to true if you don't want to set a default gateway IP. Changing this value recreates the resource. Defaults to false.
 	NoGateway *bool `json:"noGateway,omitempty" tf:"no_gateway,omitempty"`
@@ -74,7 +74,7 @@ type SubnetInitParameters struct {
 	Start *string `json:"start,omitempty" tf:"start,omitempty"`
 }
 
-type SubnetObservation struct {
+type SubnetObservation_2 struct {
 
 	// Ip Block representing the subnet cidr.
 	Cidr *string `json:"cidr,omitempty" tf:"cidr,omitempty"`
@@ -113,7 +113,7 @@ type SubnetObservation struct {
 	Start *string `json:"start,omitempty" tf:"start,omitempty"`
 }
 
-type SubnetParameters struct {
+type SubnetParameters_2 struct {
 
 	// Enable DHCP. Changing this forces a new resource to be created. Defaults to false.
 	// +kubebuilder:validation:Optional
@@ -134,11 +134,11 @@ type SubnetParameters struct {
 
 	// Reference to a PrivateNetwork in network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.Reference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.Reference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a PrivateNetwork in network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.Selector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.Selector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// Set to true if you don't want to set a default gateway IP. Changing this value recreates the resource. Defaults to false.
 	// +kubebuilder:validation:Optional
@@ -160,8 +160,8 @@ type SubnetParameters struct {
 
 // SubnetSpec defines the desired state of Subnet
 type SubnetSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     SubnetParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   SubnetParameters_2 `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -172,13 +172,13 @@ type SubnetSpec struct {
 	// required on creation, but we do not desire to update them after creation,
 	// for example because of an external controller is managing them, like an
 	// autoscaler.
-	InitProvider SubnetInitParameters `json:"initProvider,omitempty"`
+	InitProvider SubnetInitParameters_2 `json:"initProvider,omitempty"`
 }
 
 // SubnetStatus defines the observed state of Subnet.
 type SubnetStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SubnetObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SubnetObservation_2 `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

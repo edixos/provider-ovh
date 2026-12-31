@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type Oauth2ClientInitParameters struct {
@@ -93,8 +93,8 @@ type Oauth2ClientParameters struct {
 
 // Oauth2ClientSpec defines the desired state of Oauth2Client
 type Oauth2ClientSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     Oauth2ClientParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   Oauth2ClientParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -110,8 +110,8 @@ type Oauth2ClientSpec struct {
 
 // Oauth2ClientStatus defines the observed state of Oauth2Client.
 type Oauth2ClientStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        Oauth2ClientObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               Oauth2ClientObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

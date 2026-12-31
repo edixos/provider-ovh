@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ProjectDatabaseKafkaTopicInitParameters struct {
@@ -22,11 +22,11 @@ type ProjectDatabaseKafkaTopicInitParameters struct {
 
 	// Reference to a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// Minimum insync replica accepted for this topic. Should be superior to 0
 	// Minimum insync replica accepted for this topic
@@ -103,11 +103,11 @@ type ProjectDatabaseKafkaTopicParameters struct {
 
 	// Reference to a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// Minimum insync replica accepted for this topic. Should be superior to 0
 	// Minimum insync replica accepted for this topic
@@ -146,8 +146,8 @@ type ProjectDatabaseKafkaTopicParameters struct {
 
 // ProjectDatabaseKafkaTopicSpec defines the desired state of ProjectDatabaseKafkaTopic
 type ProjectDatabaseKafkaTopicSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ProjectDatabaseKafkaTopicParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ProjectDatabaseKafkaTopicParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -163,8 +163,8 @@ type ProjectDatabaseKafkaTopicSpec struct {
 
 // ProjectDatabaseKafkaTopicStatus defines the observed state of ProjectDatabaseKafkaTopic.
 type ProjectDatabaseKafkaTopicStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ProjectDatabaseKafkaTopicObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ProjectDatabaseKafkaTopicObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -232,6 +232,138 @@ func (mg *FileShareSnapshot) ResolveReferences(ctx context.Context, c client.Rea
 	return nil
 }
 
+// ResolveReferences of this ObjectBucketLifecycle.
+func (mg *ObjectBucketLifecycle) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPIResolver(c, mg)
+
+	var rsp reference.ResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.BucketID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.BucketIDRef,
+		Selector:     mg.Spec.ForProvider.BucketIDSelector,
+		To: reference.To{
+			List:    &ObjectBucketList{},
+			Managed: &ObjectBucket{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.BucketID")
+	}
+	mg.Spec.ForProvider.BucketID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.BucketIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.BucketID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.BucketIDRef,
+		Selector:     mg.Spec.InitProvider.BucketIDSelector,
+		To: reference.To{
+			List:    &ObjectBucketList{},
+			Managed: &ObjectBucket{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.BucketID")
+	}
+	mg.Spec.InitProvider.BucketID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.BucketIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ObjectBucketReplication.
+func (mg *ObjectBucketReplication) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPIResolver(c, mg)
+
+	var rsp reference.ResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.BucketID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.BucketIDRef,
+		Selector:     mg.Spec.ForProvider.BucketIDSelector,
+		To: reference.To{
+			List:    &ObjectBucketList{},
+			Managed: &ObjectBucket{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.BucketID")
+	}
+	mg.Spec.ForProvider.BucketID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.BucketIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.BucketID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.BucketIDRef,
+		Selector:     mg.Spec.InitProvider.BucketIDSelector,
+		To: reference.To{
+			List:    &ObjectBucketList{},
+			Managed: &ObjectBucket{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.BucketID")
+	}
+	mg.Spec.InitProvider.BucketID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.BucketIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ObjectBucketReplicationJob.
+func (mg *ObjectBucketReplicationJob) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPIResolver(c, mg)
+
+	var rsp reference.ResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.BucketID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.BucketIDRef,
+		Selector:     mg.Spec.ForProvider.BucketIDSelector,
+		To: reference.To{
+			List:    &ObjectBucketList{},
+			Managed: &ObjectBucket{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.BucketID")
+	}
+	mg.Spec.ForProvider.BucketID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.BucketIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.BucketID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.BucketIDRef,
+		Selector:     mg.Spec.InitProvider.BucketIDSelector,
+		To: reference.To{
+			List:    &ObjectBucketList{},
+			Managed: &ObjectBucket{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.BucketID")
+	}
+	mg.Spec.InitProvider.BucketID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.BucketIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
 // ResolveReferences of this ProjectFileStorageShare.
 func (mg *ProjectFileStorageShare) ResolveReferences(ctx context.Context, c client.Reader) error {
 	r := reference.NewAPIResolver(c, mg)

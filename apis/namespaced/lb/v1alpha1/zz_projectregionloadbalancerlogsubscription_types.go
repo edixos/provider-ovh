@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ProjectRegionLoadbalancerLogSubscriptionInitParameters struct {
@@ -137,8 +136,8 @@ type ProjectRegionLoadbalancerLogSubscriptionSpec struct {
 
 // ProjectRegionLoadbalancerLogSubscriptionStatus defines the observed state of ProjectRegionLoadbalancerLogSubscription.
 type ProjectRegionLoadbalancerLogSubscriptionStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ProjectRegionLoadbalancerLogSubscriptionObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ProjectRegionLoadbalancerLogSubscriptionObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

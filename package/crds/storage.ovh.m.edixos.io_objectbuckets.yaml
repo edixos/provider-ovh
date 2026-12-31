@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.18.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: objectbuckets.storage.ovh.m.edixos.io
 spec:
   group: storage.ovh.m.edixos.io
@@ -70,14 +70,26 @@ spec:
                   objectLock:
                     properties:
                       mode:
-                        description: Object lock retention mode (`COMPLIANCE`, `GOVERNANCE`)
+                        description: Default retention mode (`COMPLIANCE`, `GOVERNANCE`);
+                          requires `retention_days` or `retention_years`, and `status
+                          = "ENABLED"`
                         type: string
                       retentionDays:
-                        description: Number of days to retain objects
+                        description: Number of days the default retention rule locks
+                          new objects for; requires `mode`, exclusive with `retention_years`
                         type: number
+                      retentionYears:
+                        description: Number of years the default retention rule locks
+                          new objects for; requires `mode`, exclusive with `retention_days`
+                        type: number
+                      status:
+                        description: Whether object lock is armed on the bucket (`ENABLED`,
+                          `DISABLED`), with or without a default retention rule. Defaults
+                          to `ENABLED`
+                        type: string
                     type: object
                   ownerUserId:
-                    description: Owner user identifier
+                    description: Container owner user ID.
                     type: string
                   region:
                     description: Upper-case region identifier where the bucket will
@@ -126,14 +138,26 @@ spec:
                   objectLock:
                     properties:
                       mode:
-                        description: Object lock retention mode (`COMPLIANCE`, `GOVERNANCE`)
+                        description: Default retention mode (`COMPLIANCE`, `GOVERNANCE`);
+                          requires `retention_days` or `retention_years`, and `status
+                          = "ENABLED"`
                         type: string
                       retentionDays:
-                        description: Number of days to retain objects
+                        description: Number of days the default retention rule locks
+                          new objects for; requires `mode`, exclusive with `retention_years`
                         type: number
+                      retentionYears:
+                        description: Number of years the default retention rule locks
+                          new objects for; requires `mode`, exclusive with `retention_days`
+                        type: number
+                      status:
+                        description: Whether object lock is armed on the bucket (`ENABLED`,
+                          `DISABLED`), with or without a default retention rule. Defaults
+                          to `ENABLED`
+                        type: string
                     type: object
                   ownerUserId:
-                    description: Owner user identifier
+                    description: Container owner user ID.
                     type: string
                   region:
                     description: Upper-case region identifier where the bucket will
@@ -264,6 +288,10 @@ spec:
                           retentionYears:
                             description: Number of years to retain objects
                             type: number
+                          status:
+                            description: Whether object lock is armed on the bucket
+                              (ENABLED, DISABLED)
+                            type: string
                         type: object
                       objectsCount:
                         description: Bucket total objects count. Only returned on
@@ -304,14 +332,26 @@ spec:
                   objectLock:
                     properties:
                       mode:
-                        description: Object lock retention mode (`COMPLIANCE`, `GOVERNANCE`)
+                        description: Default retention mode (`COMPLIANCE`, `GOVERNANCE`);
+                          requires `retention_days` or `retention_years`, and `status
+                          = "ENABLED"`
                         type: string
                       retentionDays:
-                        description: Number of days to retain objects
+                        description: Number of days the default retention rule locks
+                          new objects for; requires `mode`, exclusive with `retention_years`
                         type: number
+                      retentionYears:
+                        description: Number of years the default retention rule locks
+                          new objects for; requires `mode`, exclusive with `retention_days`
+                        type: number
+                      status:
+                        description: Whether object lock is armed on the bucket (`ENABLED`,
+                          `DISABLED`), with or without a default retention rule. Defaults
+                          to `ENABLED`
+                        type: string
                     type: object
                   ownerUserId:
-                    description: Owner user identifier
+                    description: Container owner user ID.
                     type: string
                   region:
                     description: Upper-case region identifier where the bucket will
@@ -388,6 +428,13 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
               observedGeneration:
                 description: |-
                   ObservedGeneration is the latest metadata.generation

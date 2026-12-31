@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type IPv6RoutedSubrangeInitParameters struct {
@@ -78,8 +78,8 @@ type IPv6RoutedSubrangeParameters struct {
 
 // IPv6RoutedSubrangeSpec defines the desired state of IPv6RoutedSubrange
 type IPv6RoutedSubrangeSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     IPv6RoutedSubrangeParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   IPv6RoutedSubrangeParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -95,8 +95,8 @@ type IPv6RoutedSubrangeSpec struct {
 
 // IPv6RoutedSubrangeStatus defines the observed state of IPv6RoutedSubrange.
 type IPv6RoutedSubrangeStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        IPv6RoutedSubrangeObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               IPv6RoutedSubrangeObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

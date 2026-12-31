@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type CurrentStateFlavorInitParameters struct {
@@ -98,7 +97,7 @@ type LoadbalancerInitParameters struct {
 
 type LoadbalancerNetworkInitParameters struct {
 
-	// ID of the network for the VIP
+	// ID of the network for the VIP. When omitted, the network of subnet_id is used
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// IP of the VIP. Inside the subnet CIDR it pins the fixed VIP address, outside it must be an existing floating IP to associate. Left empty, the address is picked automatically
@@ -110,7 +109,7 @@ type LoadbalancerNetworkInitParameters struct {
 
 type LoadbalancerNetworkObservation struct {
 
-	// ID of the network for the VIP
+	// ID of the network for the VIP. When omitted, the network of subnet_id is used
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// IP of the VIP. Inside the subnet CIDR it pins the fixed VIP address, outside it must be an existing floating IP to associate. Left empty, the address is picked automatically
@@ -122,9 +121,9 @@ type LoadbalancerNetworkObservation struct {
 
 type LoadbalancerNetworkParameters struct {
 
-	// ID of the network for the VIP
+	// ID of the network for the VIP. When omitted, the network of subnet_id is used
 	// +kubebuilder:validation:Optional
-	ID *string `json:"id" tf:"id,omitempty"`
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// IP of the VIP. Inside the subnet CIDR it pins the fixed VIP address, outside it must be an existing floating IP to associate. Left empty, the address is picked automatically
 	// +kubebuilder:validation:Optional
@@ -238,8 +237,8 @@ type LoadbalancerSpec struct {
 
 // LoadbalancerStatus defines the observed state of Loadbalancer.
 type LoadbalancerStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LoadbalancerObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LoadbalancerObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

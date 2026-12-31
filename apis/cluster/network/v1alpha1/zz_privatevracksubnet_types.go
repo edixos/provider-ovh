@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AllocationPoolsInitParameters struct {
@@ -153,6 +153,35 @@ type PrivateVrackSubnetCurrentStateObservation struct {
 type PrivateVrackSubnetCurrentStateParameters struct {
 }
 
+type PrivateVrackSubnetHostRoutesInitParameters struct {
+
+	// CIDR reached through the next hop
+	Destination *string `json:"destination,omitempty" tf:"destination,omitempty"`
+
+	// IP address, inside the subnet, that traffic to the destination is sent to
+	NextHop *string `json:"nextHop,omitempty" tf:"next_hop,omitempty"`
+}
+
+type PrivateVrackSubnetHostRoutesObservation struct {
+
+	// CIDR reached through the next hop
+	Destination *string `json:"destination,omitempty" tf:"destination,omitempty"`
+
+	// IP address, inside the subnet, that traffic to the destination is sent to
+	NextHop *string `json:"nextHop,omitempty" tf:"next_hop,omitempty"`
+}
+
+type PrivateVrackSubnetHostRoutesParameters struct {
+
+	// CIDR reached through the next hop
+	// +kubebuilder:validation:Optional
+	Destination *string `json:"destination,omitempty" tf:"destination,omitempty"`
+
+	// IP address, inside the subnet, that traffic to the destination is sent to
+	// +kubebuilder:validation:Optional
+	NextHop *string `json:"nextHop,omitempty" tf:"next_hop,omitempty"`
+}
+
 type PrivateVrackSubnetInitParameters struct {
 	AllocationPools []AllocationPoolsInitParameters `json:"allocationPools,omitempty" tf:"allocation_pools,omitempty"`
 
@@ -174,6 +203,8 @@ type PrivateVrackSubnetInitParameters struct {
 	// Default gateway IP address
 	GatewayIP *string `json:"gatewayIp,omitempty" tf:"gateway_ip,omitempty"`
 
+	HostRoutes []PrivateVrackSubnetHostRoutesInitParameters `json:"hostRoutes,omitempty" tf:"host_routes,omitempty"`
+
 	// Subnet name
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
@@ -183,11 +214,11 @@ type PrivateVrackSubnetInitParameters struct {
 
 	// Reference to a PrivateVrackNetwork in network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.Reference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.Reference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a PrivateVrackNetwork in network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.Selector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.Selector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// Region code
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
@@ -226,6 +257,8 @@ type PrivateVrackSubnetObservation struct {
 
 	// Default gateway IP address
 	GatewayIP *string `json:"gatewayIp,omitempty" tf:"gateway_ip,omitempty"`
+
+	HostRoutes []PrivateVrackSubnetHostRoutesObservation `json:"hostRoutes,omitempty" tf:"host_routes,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
@@ -277,6 +310,9 @@ type PrivateVrackSubnetParameters struct {
 	// +kubebuilder:validation:Optional
 	GatewayIP *string `json:"gatewayIp,omitempty" tf:"gateway_ip,omitempty"`
 
+	// +kubebuilder:validation:Optional
+	HostRoutes []PrivateVrackSubnetHostRoutesParameters `json:"hostRoutes,omitempty" tf:"host_routes,omitempty"`
+
 	// Subnet name
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -288,11 +324,11 @@ type PrivateVrackSubnetParameters struct {
 
 	// Reference to a PrivateVrackNetwork in network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.Reference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.Reference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a PrivateVrackNetwork in network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.Selector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.Selector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// Region code
 	// +kubebuilder:validation:Optional
@@ -305,8 +341,8 @@ type PrivateVrackSubnetParameters struct {
 
 // PrivateVrackSubnetSpec defines the desired state of PrivateVrackSubnet
 type PrivateVrackSubnetSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     PrivateVrackSubnetParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   PrivateVrackSubnetParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -322,8 +358,8 @@ type PrivateVrackSubnetSpec struct {
 
 // PrivateVrackSubnetStatus defines the observed state of PrivateVrackSubnet.
 type PrivateVrackSubnetStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        PrivateVrackSubnetObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               PrivateVrackSubnetObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

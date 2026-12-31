@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type HealthMonitorInitParameters struct {
@@ -230,11 +230,11 @@ type LoadbalancerPoolInitParameters struct {
 
 	// Reference to a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDRef *v1.Reference `json:"loadbalancerIdRef,omitempty" tf:"-"`
+	LoadbalancerIDRef *v2.Reference `json:"loadbalancerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDSelector *v1.Selector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
+	LoadbalancerIDSelector *v2.Selector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
 
 	// Pool name
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -309,11 +309,11 @@ type LoadbalancerPoolParameters struct {
 
 	// Reference to a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDRef *v1.Reference `json:"loadbalancerIdRef,omitempty" tf:"-"`
+	LoadbalancerIDRef *v2.Reference `json:"loadbalancerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDSelector *v1.Selector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
+	LoadbalancerIDSelector *v2.Selector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
 
 	// Pool name
 	// +kubebuilder:validation:Optional
@@ -377,8 +377,8 @@ type PersistenceParameters struct {
 
 // LoadbalancerPoolSpec defines the desired state of LoadbalancerPool
 type LoadbalancerPoolSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     LoadbalancerPoolParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   LoadbalancerPoolParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -394,8 +394,8 @@ type LoadbalancerPoolSpec struct {
 
 // LoadbalancerPoolStatus defines the observed state of LoadbalancerPool.
 type LoadbalancerPoolStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LoadbalancerPoolObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LoadbalancerPoolObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

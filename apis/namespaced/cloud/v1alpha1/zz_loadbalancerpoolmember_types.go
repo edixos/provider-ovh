@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type LoadbalancerPoolMemberCurrentStateInitParameters struct {
@@ -63,11 +62,11 @@ type LoadbalancerPoolMemberInitParameters struct {
 
 	// Reference to a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDRef *v1.NamespacedReference `json:"loadbalancerIdRef,omitempty" tf:"-"`
+	LoadbalancerIDRef *v2.NamespacedReference `json:"loadbalancerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDSelector *v1.NamespacedSelector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
+	LoadbalancerIDSelector *v2.NamespacedSelector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
 
 	Monitor *LoadbalancerPoolMemberMonitorInitParameters `json:"monitor,omitempty" tf:"monitor,omitempty"`
 
@@ -80,11 +79,11 @@ type LoadbalancerPoolMemberInitParameters struct {
 
 	// Reference to a LoadbalancerPool in cloud to populate poolId.
 	// +kubebuilder:validation:Optional
-	PoolIDRef *v1.NamespacedReference `json:"poolIdRef,omitempty" tf:"-"`
+	PoolIDRef *v2.NamespacedReference `json:"poolIdRef,omitempty" tf:"-"`
 
 	// Selector for a LoadbalancerPool in cloud to populate poolId.
 	// +kubebuilder:validation:Optional
-	PoolIDSelector *v1.NamespacedSelector `json:"poolIdSelector,omitempty" tf:"-"`
+	PoolIDSelector *v2.NamespacedSelector `json:"poolIdSelector,omitempty" tf:"-"`
 
 	// Port used by the member to receive traffic
 	ProtocolPort *float64 `json:"protocolPort,omitempty" tf:"protocol_port,omitempty"`
@@ -193,11 +192,11 @@ type LoadbalancerPoolMemberParameters struct {
 
 	// Reference to a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDRef *v1.NamespacedReference `json:"loadbalancerIdRef,omitempty" tf:"-"`
+	LoadbalancerIDRef *v2.NamespacedReference `json:"loadbalancerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Loadbalancer in cloud to populate loadbalancerId.
 	// +kubebuilder:validation:Optional
-	LoadbalancerIDSelector *v1.NamespacedSelector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
+	LoadbalancerIDSelector *v2.NamespacedSelector `json:"loadbalancerIdSelector,omitempty" tf:"-"`
 
 	// +kubebuilder:validation:Optional
 	Monitor *LoadbalancerPoolMemberMonitorParameters `json:"monitor,omitempty" tf:"monitor,omitempty"`
@@ -213,11 +212,11 @@ type LoadbalancerPoolMemberParameters struct {
 
 	// Reference to a LoadbalancerPool in cloud to populate poolId.
 	// +kubebuilder:validation:Optional
-	PoolIDRef *v1.NamespacedReference `json:"poolIdRef,omitempty" tf:"-"`
+	PoolIDRef *v2.NamespacedReference `json:"poolIdRef,omitempty" tf:"-"`
 
 	// Selector for a LoadbalancerPool in cloud to populate poolId.
 	// +kubebuilder:validation:Optional
-	PoolIDSelector *v1.NamespacedSelector `json:"poolIdSelector,omitempty" tf:"-"`
+	PoolIDSelector *v2.NamespacedSelector `json:"poolIdSelector,omitempty" tf:"-"`
 
 	// Port used by the member to receive traffic
 	// +kubebuilder:validation:Optional
@@ -270,8 +269,8 @@ type LoadbalancerPoolMemberSpec struct {
 
 // LoadbalancerPoolMemberStatus defines the observed state of LoadbalancerPoolMember.
 type LoadbalancerPoolMemberStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LoadbalancerPoolMemberObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LoadbalancerPoolMemberObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

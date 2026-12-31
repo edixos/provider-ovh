@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AuditLogSubscriptionInitParameters struct {
@@ -61,8 +61,8 @@ type AuditLogSubscriptionParameters struct {
 
 // AuditLogSubscriptionSpec defines the desired state of AuditLogSubscription
 type AuditLogSubscriptionSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     AuditLogSubscriptionParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   AuditLogSubscriptionParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -78,8 +78,8 @@ type AuditLogSubscriptionSpec struct {
 
 // AuditLogSubscriptionStatus defines the observed state of AuditLogSubscription.
 type AuditLogSubscriptionStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        AuditLogSubscriptionObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               AuditLogSubscriptionObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
