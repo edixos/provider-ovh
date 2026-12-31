@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type DedicatedCloudDatacenterInitParameters struct {
@@ -59,8 +59,8 @@ type DedicatedCloudDatacenterParameters struct {
 
 // DedicatedCloudDatacenterSpec defines the desired state of DedicatedCloudDatacenter
 type DedicatedCloudDatacenterSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     DedicatedCloudDatacenterParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   DedicatedCloudDatacenterParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -76,8 +76,8 @@ type DedicatedCloudDatacenterSpec struct {
 
 // DedicatedCloudDatacenterStatus defines the observed state of DedicatedCloudDatacenter.
 type DedicatedCloudDatacenterStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        DedicatedCloudDatacenterObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               DedicatedCloudDatacenterObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ProjectDatabasePostgresqlConnectionPoolInitParameters struct {
@@ -23,11 +22,11 @@ type ProjectDatabasePostgresqlConnectionPoolInitParameters struct {
 
 	// Reference to a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// Database ID for a database that belongs to the Database cluster given above.
 	// Database used for the connection pool
@@ -107,11 +106,11 @@ type ProjectDatabasePostgresqlConnectionPoolParameters struct {
 
 	// Reference to a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// Database ID for a database that belongs to the Database cluster given above.
 	// Database used for the connection pool
@@ -162,8 +161,8 @@ type ProjectDatabasePostgresqlConnectionPoolSpec struct {
 
 // ProjectDatabasePostgresqlConnectionPoolStatus defines the observed state of ProjectDatabasePostgresqlConnectionPool.
 type ProjectDatabasePostgresqlConnectionPoolStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ProjectDatabasePostgresqlConnectionPoolObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ProjectDatabasePostgresqlConnectionPoolObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

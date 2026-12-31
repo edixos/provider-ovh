@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type PrivateNetworkInitParameters struct {
@@ -132,8 +132,8 @@ type RegionsStatusParameters struct {
 
 // PrivateNetworkSpec defines the desired state of PrivateNetwork
 type PrivateNetworkSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     PrivateNetworkParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   PrivateNetworkParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -149,8 +149,8 @@ type PrivateNetworkSpec struct {
 
 // PrivateNetworkStatus defines the observed state of PrivateNetwork.
 type PrivateNetworkStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        PrivateNetworkObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               PrivateNetworkObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

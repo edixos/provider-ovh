@@ -10,8 +10,23 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
+
+type AttachmentsInitParameters struct {
+}
+
+type AttachmentsObservation struct {
+
+	// Access level the instance declares for the file share (`READ_WRITE`, `READ_ONLY`)
+	AccessLevel *string `json:"accessLevel,omitempty" tf:"access_level,omitempty"`
+
+	// Instance ID
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+}
+
+type AttachmentsParameters struct {
+}
 
 type CapabilitiesInitParameters struct {
 }
@@ -96,6 +111,8 @@ type FileShareCurrentStateLocationParameters struct {
 }
 
 type FileShareCurrentStateObservation struct {
+	Attachments []AttachmentsObservation `json:"attachments,omitempty" tf:"attachments,omitempty"`
+
 	Capabilities []CapabilitiesObservation `json:"capabilities,omitempty" tf:"capabilities,omitempty"`
 
 	// File share description
@@ -121,6 +138,9 @@ type FileShareCurrentStateObservation struct {
 
 	// Size of the file share in GB
 	Size *float64 `json:"size,omitempty" tf:"size,omitempty"`
+
+	// File share status as reported by the infrastructure (`AVAILABLE`, `CREATING`, `EXTENDING`, `ERROR`, ...)
+	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }
 
 type FileShareCurrentStateParameters struct {
@@ -175,11 +195,11 @@ type FileShareInitParameters struct {
 
 	// Reference to a FileShareNetwork in storage to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDRef *v1.Reference `json:"shareNetworkIdRef,omitempty" tf:"-"`
+	ShareNetworkIDRef *v2.Reference `json:"shareNetworkIdRef,omitempty" tf:"-"`
 
 	// Selector for a FileShareNetwork in storage to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDSelector *v1.Selector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
+	ShareNetworkIDSelector *v2.Selector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
 
 	// File share type (e.g. `STANDARD_1AZ`). Required unless `create_from` is set; with `create_from`, the type of the snapshot's source file share is used
 	ShareType *string `json:"shareType,omitempty" tf:"share_type,omitempty"`
@@ -277,11 +297,11 @@ type FileShareParameters struct {
 
 	// Reference to a FileShareNetwork in storage to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDRef *v1.Reference `json:"shareNetworkIdRef,omitempty" tf:"-"`
+	ShareNetworkIDRef *v2.Reference `json:"shareNetworkIdRef,omitempty" tf:"-"`
 
 	// Selector for a FileShareNetwork in storage to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDSelector *v1.Selector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
+	ShareNetworkIDSelector *v2.Selector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
 
 	// File share type (e.g. `STANDARD_1AZ`). Required unless `create_from` is set; with `create_from`, the type of the snapshot's source file share is used
 	// +kubebuilder:validation:Optional
@@ -294,8 +314,8 @@ type FileShareParameters struct {
 
 // FileShareSpec defines the desired state of FileShare
 type FileShareSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     FileShareParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   FileShareParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -311,8 +331,8 @@ type FileShareSpec struct {
 
 // FileShareStatus defines the observed state of FileShare.
 type FileShareStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        FileShareObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               FileShareObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

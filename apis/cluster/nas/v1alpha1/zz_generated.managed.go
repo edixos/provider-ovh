@@ -5,154 +5,154 @@ Copyright 2022 Upbound Inc.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this NashaPartition.
-func (mg *NashaPartition) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *NashaPartition) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this NashaPartition.
-func (mg *NashaPartition) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *NashaPartition) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this NashaPartition.
-func (mg *NashaPartition) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *NashaPartition) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this NashaPartition.
-func (mg *NashaPartition) GetProviderConfigReference() *xpv1.Reference {
+func (mg *NashaPartition) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this NashaPartition.
-func (mg *NashaPartition) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *NashaPartition) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this NashaPartition.
-func (mg *NashaPartition) SetConditions(c ...xpv1.Condition) {
+func (mg *NashaPartition) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this NashaPartition.
-func (mg *NashaPartition) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *NashaPartition) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this NashaPartition.
-func (mg *NashaPartition) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *NashaPartition) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this NashaPartition.
-func (mg *NashaPartition) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *NashaPartition) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this NashaPartition.
-func (mg *NashaPartition) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *NashaPartition) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this NashaPartitionAccess.
-func (mg *NashaPartitionAccess) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *NashaPartitionAccess) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this NashaPartitionAccess.
-func (mg *NashaPartitionAccess) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *NashaPartitionAccess) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this NashaPartitionAccess.
-func (mg *NashaPartitionAccess) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *NashaPartitionAccess) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this NashaPartitionAccess.
-func (mg *NashaPartitionAccess) GetProviderConfigReference() *xpv1.Reference {
+func (mg *NashaPartitionAccess) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this NashaPartitionAccess.
-func (mg *NashaPartitionAccess) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *NashaPartitionAccess) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this NashaPartitionAccess.
-func (mg *NashaPartitionAccess) SetConditions(c ...xpv1.Condition) {
+func (mg *NashaPartitionAccess) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this NashaPartitionAccess.
-func (mg *NashaPartitionAccess) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *NashaPartitionAccess) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this NashaPartitionAccess.
-func (mg *NashaPartitionAccess) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *NashaPartitionAccess) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this NashaPartitionAccess.
-func (mg *NashaPartitionAccess) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *NashaPartitionAccess) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this NashaPartitionAccess.
-func (mg *NashaPartitionAccess) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *NashaPartitionAccess) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this NashaPartitionSnapshot.
-func (mg *NashaPartitionSnapshot) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *NashaPartitionSnapshot) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this NashaPartitionSnapshot.
-func (mg *NashaPartitionSnapshot) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *NashaPartitionSnapshot) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this NashaPartitionSnapshot.
-func (mg *NashaPartitionSnapshot) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *NashaPartitionSnapshot) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this NashaPartitionSnapshot.
-func (mg *NashaPartitionSnapshot) GetProviderConfigReference() *xpv1.Reference {
+func (mg *NashaPartitionSnapshot) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this NashaPartitionSnapshot.
-func (mg *NashaPartitionSnapshot) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *NashaPartitionSnapshot) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this NashaPartitionSnapshot.
-func (mg *NashaPartitionSnapshot) SetConditions(c ...xpv1.Condition) {
+func (mg *NashaPartitionSnapshot) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this NashaPartitionSnapshot.
-func (mg *NashaPartitionSnapshot) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *NashaPartitionSnapshot) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this NashaPartitionSnapshot.
-func (mg *NashaPartitionSnapshot) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *NashaPartitionSnapshot) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this NashaPartitionSnapshot.
-func (mg *NashaPartitionSnapshot) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *NashaPartitionSnapshot) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this NashaPartitionSnapshot.
-func (mg *NashaPartitionSnapshot) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *NashaPartitionSnapshot) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

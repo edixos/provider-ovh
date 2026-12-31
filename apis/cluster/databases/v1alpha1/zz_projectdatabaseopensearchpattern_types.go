@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ProjectDatabaseOpensearchPatternInitParameters struct {
@@ -22,11 +22,11 @@ type ProjectDatabaseOpensearchPatternInitParameters struct {
 
 	// Reference to a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// Maximum number of index for this pattern.
 	// Maximum number of index for this pattern
@@ -71,11 +71,11 @@ type ProjectDatabaseOpensearchPatternParameters struct {
 
 	// Reference to a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectDatabase in databases to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// Maximum number of index for this pattern.
 	// Maximum number of index for this pattern
@@ -94,8 +94,8 @@ type ProjectDatabaseOpensearchPatternParameters struct {
 
 // ProjectDatabaseOpensearchPatternSpec defines the desired state of ProjectDatabaseOpensearchPattern
 type ProjectDatabaseOpensearchPatternSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ProjectDatabaseOpensearchPatternParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ProjectDatabaseOpensearchPatternParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -111,8 +111,8 @@ type ProjectDatabaseOpensearchPatternSpec struct {
 
 // ProjectDatabaseOpensearchPatternStatus defines the observed state of ProjectDatabaseOpensearchPattern.
 type ProjectDatabaseOpensearchPatternStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ProjectDatabaseOpensearchPatternObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ProjectDatabaseOpensearchPatternObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

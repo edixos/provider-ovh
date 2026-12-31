@@ -106,8 +106,35 @@ func (l *FileShareSnapshotList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this ObjectBucketLifecycleList.
+func (l *ObjectBucketLifecycleList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this ObjectBucketList.
 func (l *ObjectBucketList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this ObjectBucketReplicationJobList.
+func (l *ObjectBucketReplicationJobList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this ObjectBucketReplicationList.
+func (l *ObjectBucketReplicationList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -153,6 +180,15 @@ func (l *ProjectStorageLifecycleConfigurationList) GetItems() []resource.Managed
 
 // GetItems of this ProjectStorageReplicationJobList.
 func (l *ProjectStorageReplicationJobList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this SwiftContainerList.
+func (l *SwiftContainerList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]

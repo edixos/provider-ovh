@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type MetadataInitParameters struct {
@@ -204,7 +203,7 @@ type SecretParameters struct {
 type VersionInitParameters struct {
 
 	// performs an API PUT that creates a new version; the previous version remains (subject to max_versions).
-	DataSecretRef v1.LocalSecretKeySelector `json:"dataSecretRef" tf:"-"`
+	DataSecretRef v2.LocalSecretKeySelector `json:"dataSecretRef" tf:"-"`
 }
 
 type VersionObservation struct {
@@ -230,7 +229,7 @@ type VersionParameters struct {
 
 	// performs an API PUT that creates a new version; the previous version remains (subject to max_versions).
 	// +kubebuilder:validation:Optional
-	DataSecretRef v1.LocalSecretKeySelector `json:"dataSecretRef" tf:"-"`
+	DataSecretRef v2.LocalSecretKeySelector `json:"dataSecretRef" tf:"-"`
 }
 
 // SecretSpec defines the desired state of Secret
@@ -252,8 +251,8 @@ type SecretSpec struct {
 
 // SecretStatus defines the observed state of Secret.
 type SecretStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SecretObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SecretObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

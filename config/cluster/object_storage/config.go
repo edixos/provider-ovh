@@ -81,4 +81,29 @@ func Configure(p *config.Provider) {
 		r.ShortGroup = shortGroup
 		r.Kind = "ObjectBucket"
 	})
+	p.AddResourceConfigurator("ovh_cloud_storage_object_bucket_lifecycle", func(r *config.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "ObjectBucketLifecycle"
+		r.References["bucket_id"] = config.Reference{
+			TerraformName: "ovh_cloud_storage_object_bucket",
+		}
+	})
+	p.AddResourceConfigurator("ovh_cloud_storage_object_bucket_replication", func(r *config.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "ObjectBucketReplication"
+		r.References["bucket_id"] = config.Reference{
+			TerraformName: "ovh_cloud_storage_object_bucket",
+		}
+	})
+	p.AddResourceConfigurator("ovh_cloud_storage_object_bucket_replication_job", func(r *config.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "ObjectBucketReplicationJob"
+		r.References["bucket_id"] = config.Reference{
+			TerraformName: "ovh_cloud_storage_object_bucket",
+		}
+	})
+	p.AddResourceConfigurator("ovh_cloud_storage_swift_container", func(r *config.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "SwiftContainer"
+	})
 }

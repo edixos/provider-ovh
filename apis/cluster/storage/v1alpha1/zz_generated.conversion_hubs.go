@@ -43,6 +43,15 @@ func (tr *FileShareSnapshot) Hub() {}
 func (tr *ObjectBucket) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *ObjectBucketLifecycle) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ObjectBucketReplication) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ObjectBucketReplicationJob) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *ProjectFileStorageShare) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -56,3 +65,6 @@ func (tr *ProjectStorageLifecycleConfiguration) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *ProjectStorageReplicationJob) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SwiftContainer) Hub() {}

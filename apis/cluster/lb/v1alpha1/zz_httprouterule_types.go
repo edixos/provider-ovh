@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type HTTPRouteRuleInitParameters struct {
@@ -106,8 +106,8 @@ type HTTPRouteRuleParameters struct {
 
 // HTTPRouteRuleSpec defines the desired state of HTTPRouteRule
 type HTTPRouteRuleSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     HTTPRouteRuleParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   HTTPRouteRuleParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -123,8 +123,8 @@ type HTTPRouteRuleSpec struct {
 
 // HTTPRouteRuleStatus defines the observed state of HTTPRouteRule.
 type HTTPRouteRuleStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        HTTPRouteRuleObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               HTTPRouteRuleObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

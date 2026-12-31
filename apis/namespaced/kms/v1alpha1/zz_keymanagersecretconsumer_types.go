@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type KeyManagerSecretConsumerInitParameters struct {
@@ -28,11 +27,11 @@ type KeyManagerSecretConsumerInitParameters struct {
 
 	// Reference to a KeyManagerSecret in kms to populate secretId.
 	// +kubebuilder:validation:Optional
-	SecretIDRef *v1.NamespacedReference `json:"secretIdRef,omitempty" tf:"-"`
+	SecretIDRef *v2.NamespacedReference `json:"secretIdRef,omitempty" tf:"-"`
 
 	// Selector for a KeyManagerSecret in kms to populate secretId.
 	// +kubebuilder:validation:Optional
-	SecretIDSelector *v1.NamespacedSelector `json:"secretIdSelector,omitempty" tf:"-"`
+	SecretIDSelector *v2.NamespacedSelector `json:"secretIdSelector,omitempty" tf:"-"`
 
 	// OpenStack service type of the consumer (`COMPUTE`, `IMAGE`, `LOADBALANCER`, `NETWORK`)
 	Service *string `json:"service,omitempty" tf:"service,omitempty"`
@@ -77,11 +76,11 @@ type KeyManagerSecretConsumerParameters struct {
 
 	// Reference to a KeyManagerSecret in kms to populate secretId.
 	// +kubebuilder:validation:Optional
-	SecretIDRef *v1.NamespacedReference `json:"secretIdRef,omitempty" tf:"-"`
+	SecretIDRef *v2.NamespacedReference `json:"secretIdRef,omitempty" tf:"-"`
 
 	// Selector for a KeyManagerSecret in kms to populate secretId.
 	// +kubebuilder:validation:Optional
-	SecretIDSelector *v1.NamespacedSelector `json:"secretIdSelector,omitempty" tf:"-"`
+	SecretIDSelector *v2.NamespacedSelector `json:"secretIdSelector,omitempty" tf:"-"`
 
 	// OpenStack service type of the consumer (`COMPUTE`, `IMAGE`, `LOADBALANCER`, `NETWORK`)
 	// +kubebuilder:validation:Optional
@@ -111,8 +110,8 @@ type KeyManagerSecretConsumerSpec struct {
 
 // KeyManagerSecretConsumerStatus defines the observed state of KeyManagerSecretConsumer.
 type KeyManagerSecretConsumerStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        KeyManagerSecretConsumerObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               KeyManagerSecretConsumerObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

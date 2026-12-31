@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type FileShareSnapshotCurrentStateInitParameters struct {
@@ -69,11 +68,11 @@ type FileShareSnapshotInitParameters struct {
 
 	// Reference to a FileShare in storage to populate shareId.
 	// +kubebuilder:validation:Optional
-	ShareIDRef *v1.NamespacedReference `json:"shareIdRef,omitempty" tf:"-"`
+	ShareIDRef *v2.NamespacedReference `json:"shareIdRef,omitempty" tf:"-"`
 
 	// Selector for a FileShare in storage to populate shareId.
 	// +kubebuilder:validation:Optional
-	ShareIDSelector *v1.NamespacedSelector `json:"shareIdSelector,omitempty" tf:"-"`
+	ShareIDSelector *v2.NamespacedSelector `json:"shareIdSelector,omitempty" tf:"-"`
 }
 
 type FileShareSnapshotObservation struct {
@@ -128,11 +127,11 @@ type FileShareSnapshotParameters struct {
 
 	// Reference to a FileShare in storage to populate shareId.
 	// +kubebuilder:validation:Optional
-	ShareIDRef *v1.NamespacedReference `json:"shareIdRef,omitempty" tf:"-"`
+	ShareIDRef *v2.NamespacedReference `json:"shareIdRef,omitempty" tf:"-"`
 
 	// Selector for a FileShare in storage to populate shareId.
 	// +kubebuilder:validation:Optional
-	ShareIDSelector *v1.NamespacedSelector `json:"shareIdSelector,omitempty" tf:"-"`
+	ShareIDSelector *v2.NamespacedSelector `json:"shareIdSelector,omitempty" tf:"-"`
 }
 
 // FileShareSnapshotSpec defines the desired state of FileShareSnapshot
@@ -154,8 +153,8 @@ type FileShareSnapshotSpec struct {
 
 // FileShareSnapshotStatus defines the observed state of FileShareSnapshot.
 type FileShareSnapshotStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        FileShareSnapshotObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               FileShareSnapshotObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

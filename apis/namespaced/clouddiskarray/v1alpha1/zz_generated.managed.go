@@ -5,124 +5,124 @@ Copyright 2022 Upbound Inc.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this CephACL.
-func (mg *CephACL) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *CephACL) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this CephACL.
-func (mg *CephACL) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *CephACL) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this CephACL.
-func (mg *CephACL) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *CephACL) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this CephACL.
-func (mg *CephACL) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *CephACL) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this CephACL.
-func (mg *CephACL) SetConditions(c ...xpv1.Condition) {
+func (mg *CephACL) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this CephACL.
-func (mg *CephACL) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *CephACL) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this CephACL.
-func (mg *CephACL) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *CephACL) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this CephACL.
-func (mg *CephACL) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *CephACL) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this CephPool.
-func (mg *CephPool) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *CephPool) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this CephPool.
-func (mg *CephPool) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *CephPool) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this CephPool.
-func (mg *CephPool) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *CephPool) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this CephPool.
-func (mg *CephPool) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *CephPool) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this CephPool.
-func (mg *CephPool) SetConditions(c ...xpv1.Condition) {
+func (mg *CephPool) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this CephPool.
-func (mg *CephPool) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *CephPool) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this CephPool.
-func (mg *CephPool) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *CephPool) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this CephPool.
-func (mg *CephPool) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *CephPool) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this CephUser.
-func (mg *CephUser) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *CephUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this CephUser.
-func (mg *CephUser) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *CephUser) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this CephUser.
-func (mg *CephUser) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *CephUser) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this CephUser.
-func (mg *CephUser) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *CephUser) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this CephUser.
-func (mg *CephUser) SetConditions(c ...xpv1.Condition) {
+func (mg *CephUser) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this CephUser.
-func (mg *CephUser) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *CephUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this CephUser.
-func (mg *CephUser) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *CephUser) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this CephUser.
-func (mg *CephUser) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *CephUser) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

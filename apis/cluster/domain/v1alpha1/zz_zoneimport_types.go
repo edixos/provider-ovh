@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ZoneImportInitParameters struct {
@@ -56,8 +56,8 @@ type ZoneImportParameters struct {
 
 // ZoneImportSpec defines the desired state of ZoneImport
 type ZoneImportSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ZoneImportParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ZoneImportParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -73,8 +73,8 @@ type ZoneImportSpec struct {
 
 // ZoneImportStatus defines the observed state of ZoneImport.
 type ZoneImportStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ZoneImportObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ZoneImportObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type IAMInitParameters struct {
@@ -51,15 +51,15 @@ type KeysInitParameters struct {
 
 	// (String, Sensitive) The RSA or EC private exponent
 	// The RSA or EC private exponent
-	DSecretRef *v1.SecretKeySelector `json:"dSecretRef,omitempty" tf:"-"`
+	DSecretRef *v2.SecretKeySelector `json:"dSecretRef,omitempty" tf:"-"`
 
 	// (String, Sensitive) The RSA private key's first factor CRT exponent
 	// The RSA private key's first factor CRT exponent
-	DpSecretRef *v1.SecretKeySelector `json:"dpSecretRef,omitempty" tf:"-"`
+	DpSecretRef *v2.SecretKeySelector `json:"dpSecretRef,omitempty" tf:"-"`
 
 	// (String, Sensitive) The RSA private key's second factor CRT exponent
 	// The RSA private key's second factor CRT exponent
-	DqSecretRef *v1.SecretKeySelector `json:"dqSecretRef,omitempty" tf:"-"`
+	DqSecretRef *v2.SecretKeySelector `json:"dqSecretRef,omitempty" tf:"-"`
 
 	// (String) The exponent value for the RSA public key
 	// The exponent value for the RSA public key
@@ -67,7 +67,7 @@ type KeysInitParameters struct {
 
 	// valued) key
 	// The value of the symmetric (or other single-valued) key
-	KSecretRef *v1.SecretKeySelector `json:"kSecretRef,omitempty" tf:"-"`
+	KSecretRef *v2.SecretKeySelector `json:"kSecretRef,omitempty" tf:"-"`
 
 	// (List of String) The operation for which the key is intended to be used
 	// The operation for which the key is intended to be used
@@ -83,15 +83,15 @@ type KeysInitParameters struct {
 
 	// (String, Sensitive) The first prime factor of the RSA private key
 	// The first prime factor of the RSA private key
-	PSecretRef *v1.SecretKeySelector `json:"pSecretRef,omitempty" tf:"-"`
+	PSecretRef *v2.SecretKeySelector `json:"pSecretRef,omitempty" tf:"-"`
 
 	// (String, Sensitive) The second prime factor of the RSA private key
 	// The second prime factor of the RSA private key
-	QSecretRef *v1.SecretKeySelector `json:"qSecretRef,omitempty" tf:"-"`
+	QSecretRef *v2.SecretKeySelector `json:"qSecretRef,omitempty" tf:"-"`
 
 	// (String, Sensitive) The CRT coefficient of the second factor of the RSA private key
 	// The CRT coefficient of the second factor of the RSA private key
-	QiSecretRef *v1.SecretKeySelector `json:"qiSecretRef,omitempty" tf:"-"`
+	QiSecretRef *v2.SecretKeySelector `json:"qiSecretRef,omitempty" tf:"-"`
 
 	// (String) The intended use of the public key
 	// The intended use of the public key
@@ -164,17 +164,17 @@ type KeysParameters struct {
 	// (String, Sensitive) The RSA or EC private exponent
 	// The RSA or EC private exponent
 	// +kubebuilder:validation:Optional
-	DSecretRef *v1.SecretKeySelector `json:"dSecretRef,omitempty" tf:"-"`
+	DSecretRef *v2.SecretKeySelector `json:"dSecretRef,omitempty" tf:"-"`
 
 	// (String, Sensitive) The RSA private key's first factor CRT exponent
 	// The RSA private key's first factor CRT exponent
 	// +kubebuilder:validation:Optional
-	DpSecretRef *v1.SecretKeySelector `json:"dpSecretRef,omitempty" tf:"-"`
+	DpSecretRef *v2.SecretKeySelector `json:"dpSecretRef,omitempty" tf:"-"`
 
 	// (String, Sensitive) The RSA private key's second factor CRT exponent
 	// The RSA private key's second factor CRT exponent
 	// +kubebuilder:validation:Optional
-	DqSecretRef *v1.SecretKeySelector `json:"dqSecretRef,omitempty" tf:"-"`
+	DqSecretRef *v2.SecretKeySelector `json:"dqSecretRef,omitempty" tf:"-"`
 
 	// (String) The exponent value for the RSA public key
 	// The exponent value for the RSA public key
@@ -184,7 +184,7 @@ type KeysParameters struct {
 	// valued) key
 	// The value of the symmetric (or other single-valued) key
 	// +kubebuilder:validation:Optional
-	KSecretRef *v1.SecretKeySelector `json:"kSecretRef,omitempty" tf:"-"`
+	KSecretRef *v2.SecretKeySelector `json:"kSecretRef,omitempty" tf:"-"`
 
 	// (List of String) The operation for which the key is intended to be used
 	// The operation for which the key is intended to be used
@@ -204,17 +204,17 @@ type KeysParameters struct {
 	// (String, Sensitive) The first prime factor of the RSA private key
 	// The first prime factor of the RSA private key
 	// +kubebuilder:validation:Optional
-	PSecretRef *v1.SecretKeySelector `json:"pSecretRef,omitempty" tf:"-"`
+	PSecretRef *v2.SecretKeySelector `json:"pSecretRef,omitempty" tf:"-"`
 
 	// (String, Sensitive) The second prime factor of the RSA private key
 	// The second prime factor of the RSA private key
 	// +kubebuilder:validation:Optional
-	QSecretRef *v1.SecretKeySelector `json:"qSecretRef,omitempty" tf:"-"`
+	QSecretRef *v2.SecretKeySelector `json:"qSecretRef,omitempty" tf:"-"`
 
 	// (String, Sensitive) The CRT coefficient of the second factor of the RSA private key
 	// The CRT coefficient of the second factor of the RSA private key
 	// +kubebuilder:validation:Optional
-	QiSecretRef *v1.SecretKeySelector `json:"qiSecretRef,omitempty" tf:"-"`
+	QiSecretRef *v2.SecretKeySelector `json:"qiSecretRef,omitempty" tf:"-"`
 
 	// (String) The intended use of the public key
 	// The intended use of the public key
@@ -318,8 +318,8 @@ type ServiceKeyJwkParameters struct {
 
 // ServiceKeyJwkSpec defines the desired state of ServiceKeyJwk
 type ServiceKeyJwkSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ServiceKeyJwkParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ServiceKeyJwkParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -335,8 +335,8 @@ type ServiceKeyJwkSpec struct {
 
 // ServiceKeyJwkStatus defines the observed state of ServiceKeyJwk.
 type ServiceKeyJwkStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ServiceKeyJwkObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ServiceKeyJwkObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

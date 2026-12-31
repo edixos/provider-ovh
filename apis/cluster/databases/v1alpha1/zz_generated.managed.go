@@ -5,854 +5,1804 @@ Copyright 2022 Upbound Inc.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
+
+// GetCondition of this ManagedAnalytics.
+func (mg *ManagedAnalytics) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedAnalytics.
+func (mg *ManagedAnalytics) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedAnalytics.
+func (mg *ManagedAnalytics) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedAnalytics.
+func (mg *ManagedAnalytics) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedAnalytics.
+func (mg *ManagedAnalytics) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedAnalytics.
+func (mg *ManagedAnalytics) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedAnalytics.
+func (mg *ManagedAnalytics) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedAnalytics.
+func (mg *ManagedAnalytics) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedAnalytics.
+func (mg *ManagedAnalytics) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedAnalytics.
+func (mg *ManagedAnalytics) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedAnalyticsClickhouseDatabase.
+func (mg *ManagedAnalyticsClickhouseDatabase) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedAnalyticsClickhouseDatabase.
+func (mg *ManagedAnalyticsClickhouseDatabase) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedAnalyticsClickhouseDatabase.
+func (mg *ManagedAnalyticsClickhouseDatabase) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedAnalyticsClickhouseDatabase.
+func (mg *ManagedAnalyticsClickhouseDatabase) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedAnalyticsClickhouseDatabase.
+func (mg *ManagedAnalyticsClickhouseDatabase) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedAnalyticsClickhouseDatabase.
+func (mg *ManagedAnalyticsClickhouseDatabase) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedAnalyticsClickhouseDatabase.
+func (mg *ManagedAnalyticsClickhouseDatabase) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedAnalyticsClickhouseDatabase.
+func (mg *ManagedAnalyticsClickhouseDatabase) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedAnalyticsClickhouseDatabase.
+func (mg *ManagedAnalyticsClickhouseDatabase) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedAnalyticsClickhouseDatabase.
+func (mg *ManagedAnalyticsClickhouseDatabase) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedAnalyticsClickhouseUser.
+func (mg *ManagedAnalyticsClickhouseUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedAnalyticsClickhouseUser.
+func (mg *ManagedAnalyticsClickhouseUser) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedAnalyticsClickhouseUser.
+func (mg *ManagedAnalyticsClickhouseUser) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedAnalyticsClickhouseUser.
+func (mg *ManagedAnalyticsClickhouseUser) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedAnalyticsClickhouseUser.
+func (mg *ManagedAnalyticsClickhouseUser) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedAnalyticsClickhouseUser.
+func (mg *ManagedAnalyticsClickhouseUser) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedAnalyticsClickhouseUser.
+func (mg *ManagedAnalyticsClickhouseUser) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedAnalyticsClickhouseUser.
+func (mg *ManagedAnalyticsClickhouseUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedAnalyticsClickhouseUser.
+func (mg *ManagedAnalyticsClickhouseUser) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedAnalyticsClickhouseUser.
+func (mg *ManagedAnalyticsClickhouseUser) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedAnalyticsIntegration.
+func (mg *ManagedAnalyticsIntegration) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedAnalyticsIntegration.
+func (mg *ManagedAnalyticsIntegration) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedAnalyticsIntegration.
+func (mg *ManagedAnalyticsIntegration) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedAnalyticsIntegration.
+func (mg *ManagedAnalyticsIntegration) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedAnalyticsIntegration.
+func (mg *ManagedAnalyticsIntegration) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedAnalyticsIntegration.
+func (mg *ManagedAnalyticsIntegration) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedAnalyticsIntegration.
+func (mg *ManagedAnalyticsIntegration) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedAnalyticsIntegration.
+func (mg *ManagedAnalyticsIntegration) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedAnalyticsIntegration.
+func (mg *ManagedAnalyticsIntegration) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedAnalyticsIntegration.
+func (mg *ManagedAnalyticsIntegration) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedAnalyticsLogSubscription.
+func (mg *ManagedAnalyticsLogSubscription) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedAnalyticsLogSubscription.
+func (mg *ManagedAnalyticsLogSubscription) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedAnalyticsLogSubscription.
+func (mg *ManagedAnalyticsLogSubscription) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedAnalyticsLogSubscription.
+func (mg *ManagedAnalyticsLogSubscription) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedAnalyticsLogSubscription.
+func (mg *ManagedAnalyticsLogSubscription) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedAnalyticsLogSubscription.
+func (mg *ManagedAnalyticsLogSubscription) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedAnalyticsLogSubscription.
+func (mg *ManagedAnalyticsLogSubscription) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedAnalyticsLogSubscription.
+func (mg *ManagedAnalyticsLogSubscription) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedAnalyticsLogSubscription.
+func (mg *ManagedAnalyticsLogSubscription) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedAnalyticsLogSubscription.
+func (mg *ManagedAnalyticsLogSubscription) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedAnalyticsOpensearchUser.
+func (mg *ManagedAnalyticsOpensearchUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedAnalyticsOpensearchUser.
+func (mg *ManagedAnalyticsOpensearchUser) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedAnalyticsOpensearchUser.
+func (mg *ManagedAnalyticsOpensearchUser) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedAnalyticsOpensearchUser.
+func (mg *ManagedAnalyticsOpensearchUser) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedAnalyticsOpensearchUser.
+func (mg *ManagedAnalyticsOpensearchUser) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedAnalyticsOpensearchUser.
+func (mg *ManagedAnalyticsOpensearchUser) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedAnalyticsOpensearchUser.
+func (mg *ManagedAnalyticsOpensearchUser) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedAnalyticsOpensearchUser.
+func (mg *ManagedAnalyticsOpensearchUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedAnalyticsOpensearchUser.
+func (mg *ManagedAnalyticsOpensearchUser) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedAnalyticsOpensearchUser.
+func (mg *ManagedAnalyticsOpensearchUser) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedAnalyticsPrometheus.
+func (mg *ManagedAnalyticsPrometheus) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedAnalyticsPrometheus.
+func (mg *ManagedAnalyticsPrometheus) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedAnalyticsPrometheus.
+func (mg *ManagedAnalyticsPrometheus) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedAnalyticsPrometheus.
+func (mg *ManagedAnalyticsPrometheus) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedAnalyticsPrometheus.
+func (mg *ManagedAnalyticsPrometheus) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedAnalyticsPrometheus.
+func (mg *ManagedAnalyticsPrometheus) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedAnalyticsPrometheus.
+func (mg *ManagedAnalyticsPrometheus) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedAnalyticsPrometheus.
+func (mg *ManagedAnalyticsPrometheus) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedAnalyticsPrometheus.
+func (mg *ManagedAnalyticsPrometheus) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedAnalyticsPrometheus.
+func (mg *ManagedAnalyticsPrometheus) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedAnalyticsUser.
+func (mg *ManagedAnalyticsUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedAnalyticsUser.
+func (mg *ManagedAnalyticsUser) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedAnalyticsUser.
+func (mg *ManagedAnalyticsUser) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedAnalyticsUser.
+func (mg *ManagedAnalyticsUser) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedAnalyticsUser.
+func (mg *ManagedAnalyticsUser) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedAnalyticsUser.
+func (mg *ManagedAnalyticsUser) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedAnalyticsUser.
+func (mg *ManagedAnalyticsUser) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedAnalyticsUser.
+func (mg *ManagedAnalyticsUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedAnalyticsUser.
+func (mg *ManagedAnalyticsUser) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedAnalyticsUser.
+func (mg *ManagedAnalyticsUser) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedDatabase.
+func (mg *ManagedDatabase) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedDatabase.
+func (mg *ManagedDatabase) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedDatabase.
+func (mg *ManagedDatabase) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedDatabase.
+func (mg *ManagedDatabase) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedDatabase.
+func (mg *ManagedDatabase) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedDatabase.
+func (mg *ManagedDatabase) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedDatabase.
+func (mg *ManagedDatabase) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedDatabase.
+func (mg *ManagedDatabase) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedDatabase.
+func (mg *ManagedDatabase) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedDatabase.
+func (mg *ManagedDatabase) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedDatabaseDatabase.
+func (mg *ManagedDatabaseDatabase) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedDatabaseDatabase.
+func (mg *ManagedDatabaseDatabase) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedDatabaseDatabase.
+func (mg *ManagedDatabaseDatabase) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedDatabaseDatabase.
+func (mg *ManagedDatabaseDatabase) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedDatabaseDatabase.
+func (mg *ManagedDatabaseDatabase) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedDatabaseDatabase.
+func (mg *ManagedDatabaseDatabase) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedDatabaseDatabase.
+func (mg *ManagedDatabaseDatabase) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedDatabaseDatabase.
+func (mg *ManagedDatabaseDatabase) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedDatabaseDatabase.
+func (mg *ManagedDatabaseDatabase) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedDatabaseDatabase.
+func (mg *ManagedDatabaseDatabase) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedDatabaseIntegration.
+func (mg *ManagedDatabaseIntegration) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedDatabaseIntegration.
+func (mg *ManagedDatabaseIntegration) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedDatabaseIntegration.
+func (mg *ManagedDatabaseIntegration) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedDatabaseIntegration.
+func (mg *ManagedDatabaseIntegration) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedDatabaseIntegration.
+func (mg *ManagedDatabaseIntegration) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedDatabaseIntegration.
+func (mg *ManagedDatabaseIntegration) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedDatabaseIntegration.
+func (mg *ManagedDatabaseIntegration) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedDatabaseIntegration.
+func (mg *ManagedDatabaseIntegration) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedDatabaseIntegration.
+func (mg *ManagedDatabaseIntegration) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedDatabaseIntegration.
+func (mg *ManagedDatabaseIntegration) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedDatabaseLogSubscription.
+func (mg *ManagedDatabaseLogSubscription) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedDatabaseLogSubscription.
+func (mg *ManagedDatabaseLogSubscription) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedDatabaseLogSubscription.
+func (mg *ManagedDatabaseLogSubscription) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedDatabaseLogSubscription.
+func (mg *ManagedDatabaseLogSubscription) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedDatabaseLogSubscription.
+func (mg *ManagedDatabaseLogSubscription) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedDatabaseLogSubscription.
+func (mg *ManagedDatabaseLogSubscription) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedDatabaseLogSubscription.
+func (mg *ManagedDatabaseLogSubscription) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedDatabaseLogSubscription.
+func (mg *ManagedDatabaseLogSubscription) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedDatabaseLogSubscription.
+func (mg *ManagedDatabaseLogSubscription) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedDatabaseLogSubscription.
+func (mg *ManagedDatabaseLogSubscription) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedDatabaseMongodbPrometheus.
+func (mg *ManagedDatabaseMongodbPrometheus) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedDatabaseMongodbPrometheus.
+func (mg *ManagedDatabaseMongodbPrometheus) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedDatabaseMongodbPrometheus.
+func (mg *ManagedDatabaseMongodbPrometheus) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedDatabaseMongodbPrometheus.
+func (mg *ManagedDatabaseMongodbPrometheus) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedDatabaseMongodbPrometheus.
+func (mg *ManagedDatabaseMongodbPrometheus) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedDatabaseMongodbPrometheus.
+func (mg *ManagedDatabaseMongodbPrometheus) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedDatabaseMongodbPrometheus.
+func (mg *ManagedDatabaseMongodbPrometheus) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedDatabaseMongodbPrometheus.
+func (mg *ManagedDatabaseMongodbPrometheus) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedDatabaseMongodbPrometheus.
+func (mg *ManagedDatabaseMongodbPrometheus) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedDatabaseMongodbPrometheus.
+func (mg *ManagedDatabaseMongodbPrometheus) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedDatabaseMongodbUser.
+func (mg *ManagedDatabaseMongodbUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedDatabaseMongodbUser.
+func (mg *ManagedDatabaseMongodbUser) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedDatabaseMongodbUser.
+func (mg *ManagedDatabaseMongodbUser) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedDatabaseMongodbUser.
+func (mg *ManagedDatabaseMongodbUser) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedDatabaseMongodbUser.
+func (mg *ManagedDatabaseMongodbUser) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedDatabaseMongodbUser.
+func (mg *ManagedDatabaseMongodbUser) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedDatabaseMongodbUser.
+func (mg *ManagedDatabaseMongodbUser) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedDatabaseMongodbUser.
+func (mg *ManagedDatabaseMongodbUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedDatabaseMongodbUser.
+func (mg *ManagedDatabaseMongodbUser) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedDatabaseMongodbUser.
+func (mg *ManagedDatabaseMongodbUser) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedDatabasePostgresqlConnectionPool.
+func (mg *ManagedDatabasePostgresqlConnectionPool) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedDatabasePostgresqlConnectionPool.
+func (mg *ManagedDatabasePostgresqlConnectionPool) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedDatabasePostgresqlConnectionPool.
+func (mg *ManagedDatabasePostgresqlConnectionPool) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedDatabasePostgresqlConnectionPool.
+func (mg *ManagedDatabasePostgresqlConnectionPool) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedDatabasePostgresqlConnectionPool.
+func (mg *ManagedDatabasePostgresqlConnectionPool) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedDatabasePostgresqlConnectionPool.
+func (mg *ManagedDatabasePostgresqlConnectionPool) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedDatabasePostgresqlConnectionPool.
+func (mg *ManagedDatabasePostgresqlConnectionPool) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedDatabasePostgresqlConnectionPool.
+func (mg *ManagedDatabasePostgresqlConnectionPool) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedDatabasePostgresqlConnectionPool.
+func (mg *ManagedDatabasePostgresqlConnectionPool) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedDatabasePostgresqlConnectionPool.
+func (mg *ManagedDatabasePostgresqlConnectionPool) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedDatabasePostgresqlUser.
+func (mg *ManagedDatabasePostgresqlUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedDatabasePostgresqlUser.
+func (mg *ManagedDatabasePostgresqlUser) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedDatabasePostgresqlUser.
+func (mg *ManagedDatabasePostgresqlUser) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedDatabasePostgresqlUser.
+func (mg *ManagedDatabasePostgresqlUser) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedDatabasePostgresqlUser.
+func (mg *ManagedDatabasePostgresqlUser) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedDatabasePostgresqlUser.
+func (mg *ManagedDatabasePostgresqlUser) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedDatabasePostgresqlUser.
+func (mg *ManagedDatabasePostgresqlUser) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedDatabasePostgresqlUser.
+func (mg *ManagedDatabasePostgresqlUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedDatabasePostgresqlUser.
+func (mg *ManagedDatabasePostgresqlUser) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedDatabasePostgresqlUser.
+func (mg *ManagedDatabasePostgresqlUser) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedDatabasePrometheus.
+func (mg *ManagedDatabasePrometheus) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedDatabasePrometheus.
+func (mg *ManagedDatabasePrometheus) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedDatabasePrometheus.
+func (mg *ManagedDatabasePrometheus) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedDatabasePrometheus.
+func (mg *ManagedDatabasePrometheus) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedDatabasePrometheus.
+func (mg *ManagedDatabasePrometheus) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedDatabasePrometheus.
+func (mg *ManagedDatabasePrometheus) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedDatabasePrometheus.
+func (mg *ManagedDatabasePrometheus) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedDatabasePrometheus.
+func (mg *ManagedDatabasePrometheus) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedDatabasePrometheus.
+func (mg *ManagedDatabasePrometheus) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedDatabasePrometheus.
+func (mg *ManagedDatabasePrometheus) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedDatabaseUser.
+func (mg *ManagedDatabaseUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedDatabaseUser.
+func (mg *ManagedDatabaseUser) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedDatabaseUser.
+func (mg *ManagedDatabaseUser) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedDatabaseUser.
+func (mg *ManagedDatabaseUser) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedDatabaseUser.
+func (mg *ManagedDatabaseUser) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedDatabaseUser.
+func (mg *ManagedDatabaseUser) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedDatabaseUser.
+func (mg *ManagedDatabaseUser) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedDatabaseUser.
+func (mg *ManagedDatabaseUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedDatabaseUser.
+func (mg *ManagedDatabaseUser) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedDatabaseUser.
+func (mg *ManagedDatabaseUser) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedDatabaseValkeyUser.
+func (mg *ManagedDatabaseValkeyUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedDatabaseValkeyUser.
+func (mg *ManagedDatabaseValkeyUser) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedDatabaseValkeyUser.
+func (mg *ManagedDatabaseValkeyUser) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedDatabaseValkeyUser.
+func (mg *ManagedDatabaseValkeyUser) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedDatabaseValkeyUser.
+func (mg *ManagedDatabaseValkeyUser) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedDatabaseValkeyUser.
+func (mg *ManagedDatabaseValkeyUser) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedDatabaseValkeyUser.
+func (mg *ManagedDatabaseValkeyUser) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedDatabaseValkeyUser.
+func (mg *ManagedDatabaseValkeyUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedDatabaseValkeyUser.
+func (mg *ManagedDatabaseValkeyUser) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedDatabaseValkeyUser.
+func (mg *ManagedDatabaseValkeyUser) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
 
 // GetCondition of this ProjectDatabase.
-func (mg *ProjectDatabase) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabase) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabase.
-func (mg *ProjectDatabase) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabase) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabase.
-func (mg *ProjectDatabase) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabase) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabase.
-func (mg *ProjectDatabase) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabase) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabase.
-func (mg *ProjectDatabase) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabase) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabase.
-func (mg *ProjectDatabase) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabase) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabase.
-func (mg *ProjectDatabase) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabase) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabase.
-func (mg *ProjectDatabase) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabase) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabase.
-func (mg *ProjectDatabase) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabase) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabase.
-func (mg *ProjectDatabase) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabase) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabaseClickhouseUser.
-func (mg *ProjectDatabaseClickhouseUser) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabaseClickhouseUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabaseClickhouseUser.
-func (mg *ProjectDatabaseClickhouseUser) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabaseClickhouseUser) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabaseClickhouseUser.
-func (mg *ProjectDatabaseClickhouseUser) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabaseClickhouseUser) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabaseClickhouseUser.
-func (mg *ProjectDatabaseClickhouseUser) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabaseClickhouseUser) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabaseClickhouseUser.
-func (mg *ProjectDatabaseClickhouseUser) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabaseClickhouseUser) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabaseClickhouseUser.
-func (mg *ProjectDatabaseClickhouseUser) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabaseClickhouseUser) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabaseClickhouseUser.
-func (mg *ProjectDatabaseClickhouseUser) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabaseClickhouseUser) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabaseClickhouseUser.
-func (mg *ProjectDatabaseClickhouseUser) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabaseClickhouseUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabaseClickhouseUser.
-func (mg *ProjectDatabaseClickhouseUser) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabaseClickhouseUser) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabaseClickhouseUser.
-func (mg *ProjectDatabaseClickhouseUser) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabaseClickhouseUser) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabaseDatabase.
-func (mg *ProjectDatabaseDatabase) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabaseDatabase) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabaseDatabase.
-func (mg *ProjectDatabaseDatabase) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabaseDatabase) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabaseDatabase.
-func (mg *ProjectDatabaseDatabase) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabaseDatabase) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabaseDatabase.
-func (mg *ProjectDatabaseDatabase) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabaseDatabase) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabaseDatabase.
-func (mg *ProjectDatabaseDatabase) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabaseDatabase) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabaseDatabase.
-func (mg *ProjectDatabaseDatabase) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabaseDatabase) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabaseDatabase.
-func (mg *ProjectDatabaseDatabase) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabaseDatabase) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabaseDatabase.
-func (mg *ProjectDatabaseDatabase) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabaseDatabase) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabaseDatabase.
-func (mg *ProjectDatabaseDatabase) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabaseDatabase) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabaseDatabase.
-func (mg *ProjectDatabaseDatabase) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabaseDatabase) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabaseIntegration.
-func (mg *ProjectDatabaseIntegration) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabaseIntegration) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabaseIntegration.
-func (mg *ProjectDatabaseIntegration) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabaseIntegration) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabaseIntegration.
-func (mg *ProjectDatabaseIntegration) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabaseIntegration) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabaseIntegration.
-func (mg *ProjectDatabaseIntegration) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabaseIntegration) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabaseIntegration.
-func (mg *ProjectDatabaseIntegration) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabaseIntegration) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabaseIntegration.
-func (mg *ProjectDatabaseIntegration) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabaseIntegration) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabaseIntegration.
-func (mg *ProjectDatabaseIntegration) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabaseIntegration) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabaseIntegration.
-func (mg *ProjectDatabaseIntegration) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabaseIntegration) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabaseIntegration.
-func (mg *ProjectDatabaseIntegration) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabaseIntegration) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabaseIntegration.
-func (mg *ProjectDatabaseIntegration) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabaseIntegration) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabaseKafkaACL.
-func (mg *ProjectDatabaseKafkaACL) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabaseKafkaACL) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabaseKafkaACL.
-func (mg *ProjectDatabaseKafkaACL) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabaseKafkaACL) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabaseKafkaACL.
-func (mg *ProjectDatabaseKafkaACL) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabaseKafkaACL) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabaseKafkaACL.
-func (mg *ProjectDatabaseKafkaACL) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabaseKafkaACL) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabaseKafkaACL.
-func (mg *ProjectDatabaseKafkaACL) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabaseKafkaACL) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabaseKafkaACL.
-func (mg *ProjectDatabaseKafkaACL) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabaseKafkaACL) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabaseKafkaACL.
-func (mg *ProjectDatabaseKafkaACL) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabaseKafkaACL) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabaseKafkaACL.
-func (mg *ProjectDatabaseKafkaACL) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabaseKafkaACL) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabaseKafkaACL.
-func (mg *ProjectDatabaseKafkaACL) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabaseKafkaACL) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabaseKafkaACL.
-func (mg *ProjectDatabaseKafkaACL) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabaseKafkaACL) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabaseKafkaSchemaregistryacl.
-func (mg *ProjectDatabaseKafkaSchemaregistryacl) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabaseKafkaSchemaregistryacl) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabaseKafkaSchemaregistryacl.
-func (mg *ProjectDatabaseKafkaSchemaregistryacl) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabaseKafkaSchemaregistryacl) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabaseKafkaSchemaregistryacl.
-func (mg *ProjectDatabaseKafkaSchemaregistryacl) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabaseKafkaSchemaregistryacl) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabaseKafkaSchemaregistryacl.
-func (mg *ProjectDatabaseKafkaSchemaregistryacl) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabaseKafkaSchemaregistryacl) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabaseKafkaSchemaregistryacl.
-func (mg *ProjectDatabaseKafkaSchemaregistryacl) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabaseKafkaSchemaregistryacl) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabaseKafkaSchemaregistryacl.
-func (mg *ProjectDatabaseKafkaSchemaregistryacl) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabaseKafkaSchemaregistryacl) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabaseKafkaSchemaregistryacl.
-func (mg *ProjectDatabaseKafkaSchemaregistryacl) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabaseKafkaSchemaregistryacl) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabaseKafkaSchemaregistryacl.
-func (mg *ProjectDatabaseKafkaSchemaregistryacl) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabaseKafkaSchemaregistryacl) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabaseKafkaSchemaregistryacl.
-func (mg *ProjectDatabaseKafkaSchemaregistryacl) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabaseKafkaSchemaregistryacl) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabaseKafkaSchemaregistryacl.
-func (mg *ProjectDatabaseKafkaSchemaregistryacl) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabaseKafkaSchemaregistryacl) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabaseKafkaTopic.
-func (mg *ProjectDatabaseKafkaTopic) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabaseKafkaTopic) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabaseKafkaTopic.
-func (mg *ProjectDatabaseKafkaTopic) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabaseKafkaTopic) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabaseKafkaTopic.
-func (mg *ProjectDatabaseKafkaTopic) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabaseKafkaTopic) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabaseKafkaTopic.
-func (mg *ProjectDatabaseKafkaTopic) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabaseKafkaTopic) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabaseKafkaTopic.
-func (mg *ProjectDatabaseKafkaTopic) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabaseKafkaTopic) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabaseKafkaTopic.
-func (mg *ProjectDatabaseKafkaTopic) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabaseKafkaTopic) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabaseKafkaTopic.
-func (mg *ProjectDatabaseKafkaTopic) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabaseKafkaTopic) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabaseKafkaTopic.
-func (mg *ProjectDatabaseKafkaTopic) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabaseKafkaTopic) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabaseKafkaTopic.
-func (mg *ProjectDatabaseKafkaTopic) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabaseKafkaTopic) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabaseKafkaTopic.
-func (mg *ProjectDatabaseKafkaTopic) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabaseKafkaTopic) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabaseLogSubscription.
-func (mg *ProjectDatabaseLogSubscription) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabaseLogSubscription) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabaseLogSubscription.
-func (mg *ProjectDatabaseLogSubscription) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabaseLogSubscription) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabaseLogSubscription.
-func (mg *ProjectDatabaseLogSubscription) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabaseLogSubscription) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabaseLogSubscription.
-func (mg *ProjectDatabaseLogSubscription) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabaseLogSubscription) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabaseLogSubscription.
-func (mg *ProjectDatabaseLogSubscription) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabaseLogSubscription) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabaseLogSubscription.
-func (mg *ProjectDatabaseLogSubscription) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabaseLogSubscription) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabaseLogSubscription.
-func (mg *ProjectDatabaseLogSubscription) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabaseLogSubscription) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabaseLogSubscription.
-func (mg *ProjectDatabaseLogSubscription) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabaseLogSubscription) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabaseLogSubscription.
-func (mg *ProjectDatabaseLogSubscription) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabaseLogSubscription) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabaseLogSubscription.
-func (mg *ProjectDatabaseLogSubscription) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabaseLogSubscription) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabaseMongodbPrometheus.
-func (mg *ProjectDatabaseMongodbPrometheus) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabaseMongodbPrometheus) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabaseMongodbPrometheus.
-func (mg *ProjectDatabaseMongodbPrometheus) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabaseMongodbPrometheus) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabaseMongodbPrometheus.
-func (mg *ProjectDatabaseMongodbPrometheus) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabaseMongodbPrometheus) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabaseMongodbPrometheus.
-func (mg *ProjectDatabaseMongodbPrometheus) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabaseMongodbPrometheus) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabaseMongodbPrometheus.
-func (mg *ProjectDatabaseMongodbPrometheus) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabaseMongodbPrometheus) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabaseMongodbPrometheus.
-func (mg *ProjectDatabaseMongodbPrometheus) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabaseMongodbPrometheus) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabaseMongodbPrometheus.
-func (mg *ProjectDatabaseMongodbPrometheus) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabaseMongodbPrometheus) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabaseMongodbPrometheus.
-func (mg *ProjectDatabaseMongodbPrometheus) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabaseMongodbPrometheus) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabaseMongodbPrometheus.
-func (mg *ProjectDatabaseMongodbPrometheus) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabaseMongodbPrometheus) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabaseMongodbPrometheus.
-func (mg *ProjectDatabaseMongodbPrometheus) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabaseMongodbPrometheus) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabaseMongodbUser.
-func (mg *ProjectDatabaseMongodbUser) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabaseMongodbUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabaseMongodbUser.
-func (mg *ProjectDatabaseMongodbUser) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabaseMongodbUser) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabaseMongodbUser.
-func (mg *ProjectDatabaseMongodbUser) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabaseMongodbUser) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabaseMongodbUser.
-func (mg *ProjectDatabaseMongodbUser) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabaseMongodbUser) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabaseMongodbUser.
-func (mg *ProjectDatabaseMongodbUser) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabaseMongodbUser) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabaseMongodbUser.
-func (mg *ProjectDatabaseMongodbUser) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabaseMongodbUser) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabaseMongodbUser.
-func (mg *ProjectDatabaseMongodbUser) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabaseMongodbUser) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabaseMongodbUser.
-func (mg *ProjectDatabaseMongodbUser) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabaseMongodbUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabaseMongodbUser.
-func (mg *ProjectDatabaseMongodbUser) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabaseMongodbUser) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabaseMongodbUser.
-func (mg *ProjectDatabaseMongodbUser) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabaseMongodbUser) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabaseOpensearchPattern.
-func (mg *ProjectDatabaseOpensearchPattern) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabaseOpensearchPattern) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabaseOpensearchPattern.
-func (mg *ProjectDatabaseOpensearchPattern) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabaseOpensearchPattern) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabaseOpensearchPattern.
-func (mg *ProjectDatabaseOpensearchPattern) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabaseOpensearchPattern) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabaseOpensearchPattern.
-func (mg *ProjectDatabaseOpensearchPattern) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabaseOpensearchPattern) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabaseOpensearchPattern.
-func (mg *ProjectDatabaseOpensearchPattern) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabaseOpensearchPattern) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabaseOpensearchPattern.
-func (mg *ProjectDatabaseOpensearchPattern) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabaseOpensearchPattern) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabaseOpensearchPattern.
-func (mg *ProjectDatabaseOpensearchPattern) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabaseOpensearchPattern) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabaseOpensearchPattern.
-func (mg *ProjectDatabaseOpensearchPattern) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabaseOpensearchPattern) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabaseOpensearchPattern.
-func (mg *ProjectDatabaseOpensearchPattern) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabaseOpensearchPattern) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabaseOpensearchPattern.
-func (mg *ProjectDatabaseOpensearchPattern) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabaseOpensearchPattern) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabaseOpensearchUser.
-func (mg *ProjectDatabaseOpensearchUser) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabaseOpensearchUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabaseOpensearchUser.
-func (mg *ProjectDatabaseOpensearchUser) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabaseOpensearchUser) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabaseOpensearchUser.
-func (mg *ProjectDatabaseOpensearchUser) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabaseOpensearchUser) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabaseOpensearchUser.
-func (mg *ProjectDatabaseOpensearchUser) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabaseOpensearchUser) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabaseOpensearchUser.
-func (mg *ProjectDatabaseOpensearchUser) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabaseOpensearchUser) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabaseOpensearchUser.
-func (mg *ProjectDatabaseOpensearchUser) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabaseOpensearchUser) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabaseOpensearchUser.
-func (mg *ProjectDatabaseOpensearchUser) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabaseOpensearchUser) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabaseOpensearchUser.
-func (mg *ProjectDatabaseOpensearchUser) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabaseOpensearchUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabaseOpensearchUser.
-func (mg *ProjectDatabaseOpensearchUser) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabaseOpensearchUser) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabaseOpensearchUser.
-func (mg *ProjectDatabaseOpensearchUser) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabaseOpensearchUser) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabasePostgresqlConnectionPool.
-func (mg *ProjectDatabasePostgresqlConnectionPool) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabasePostgresqlConnectionPool) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabasePostgresqlConnectionPool.
-func (mg *ProjectDatabasePostgresqlConnectionPool) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabasePostgresqlConnectionPool) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabasePostgresqlConnectionPool.
-func (mg *ProjectDatabasePostgresqlConnectionPool) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabasePostgresqlConnectionPool) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabasePostgresqlConnectionPool.
-func (mg *ProjectDatabasePostgresqlConnectionPool) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabasePostgresqlConnectionPool) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabasePostgresqlConnectionPool.
-func (mg *ProjectDatabasePostgresqlConnectionPool) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabasePostgresqlConnectionPool) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabasePostgresqlConnectionPool.
-func (mg *ProjectDatabasePostgresqlConnectionPool) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabasePostgresqlConnectionPool) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabasePostgresqlConnectionPool.
-func (mg *ProjectDatabasePostgresqlConnectionPool) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabasePostgresqlConnectionPool) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabasePostgresqlConnectionPool.
-func (mg *ProjectDatabasePostgresqlConnectionPool) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabasePostgresqlConnectionPool) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabasePostgresqlConnectionPool.
-func (mg *ProjectDatabasePostgresqlConnectionPool) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabasePostgresqlConnectionPool) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabasePostgresqlConnectionPool.
-func (mg *ProjectDatabasePostgresqlConnectionPool) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabasePostgresqlConnectionPool) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabasePostgresqlUser.
-func (mg *ProjectDatabasePostgresqlUser) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabasePostgresqlUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabasePostgresqlUser.
-func (mg *ProjectDatabasePostgresqlUser) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabasePostgresqlUser) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabasePostgresqlUser.
-func (mg *ProjectDatabasePostgresqlUser) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabasePostgresqlUser) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabasePostgresqlUser.
-func (mg *ProjectDatabasePostgresqlUser) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabasePostgresqlUser) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabasePostgresqlUser.
-func (mg *ProjectDatabasePostgresqlUser) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabasePostgresqlUser) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabasePostgresqlUser.
-func (mg *ProjectDatabasePostgresqlUser) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabasePostgresqlUser) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabasePostgresqlUser.
-func (mg *ProjectDatabasePostgresqlUser) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabasePostgresqlUser) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabasePostgresqlUser.
-func (mg *ProjectDatabasePostgresqlUser) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabasePostgresqlUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabasePostgresqlUser.
-func (mg *ProjectDatabasePostgresqlUser) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabasePostgresqlUser) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabasePostgresqlUser.
-func (mg *ProjectDatabasePostgresqlUser) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabasePostgresqlUser) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabasePrometheus.
-func (mg *ProjectDatabasePrometheus) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabasePrometheus) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabasePrometheus.
-func (mg *ProjectDatabasePrometheus) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabasePrometheus) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabasePrometheus.
-func (mg *ProjectDatabasePrometheus) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabasePrometheus) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabasePrometheus.
-func (mg *ProjectDatabasePrometheus) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabasePrometheus) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabasePrometheus.
-func (mg *ProjectDatabasePrometheus) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabasePrometheus) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabasePrometheus.
-func (mg *ProjectDatabasePrometheus) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabasePrometheus) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabasePrometheus.
-func (mg *ProjectDatabasePrometheus) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabasePrometheus) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabasePrometheus.
-func (mg *ProjectDatabasePrometheus) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabasePrometheus) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabasePrometheus.
-func (mg *ProjectDatabasePrometheus) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabasePrometheus) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabasePrometheus.
-func (mg *ProjectDatabasePrometheus) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabasePrometheus) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabaseUser.
-func (mg *ProjectDatabaseUser) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabaseUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabaseUser.
-func (mg *ProjectDatabaseUser) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabaseUser) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabaseUser.
-func (mg *ProjectDatabaseUser) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabaseUser) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabaseUser.
-func (mg *ProjectDatabaseUser) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabaseUser) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabaseUser.
-func (mg *ProjectDatabaseUser) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabaseUser) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabaseUser.
-func (mg *ProjectDatabaseUser) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabaseUser) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabaseUser.
-func (mg *ProjectDatabaseUser) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabaseUser) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabaseUser.
-func (mg *ProjectDatabaseUser) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabaseUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabaseUser.
-func (mg *ProjectDatabaseUser) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabaseUser) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabaseUser.
-func (mg *ProjectDatabaseUser) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabaseUser) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectDatabaseValkeyUser.
-func (mg *ProjectDatabaseValkeyUser) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectDatabaseValkeyUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectDatabaseValkeyUser.
-func (mg *ProjectDatabaseValkeyUser) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectDatabaseValkeyUser) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectDatabaseValkeyUser.
-func (mg *ProjectDatabaseValkeyUser) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectDatabaseValkeyUser) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectDatabaseValkeyUser.
-func (mg *ProjectDatabaseValkeyUser) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectDatabaseValkeyUser) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectDatabaseValkeyUser.
-func (mg *ProjectDatabaseValkeyUser) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectDatabaseValkeyUser) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectDatabaseValkeyUser.
-func (mg *ProjectDatabaseValkeyUser) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectDatabaseValkeyUser) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectDatabaseValkeyUser.
-func (mg *ProjectDatabaseValkeyUser) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectDatabaseValkeyUser) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectDatabaseValkeyUser.
-func (mg *ProjectDatabaseValkeyUser) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectDatabaseValkeyUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectDatabaseValkeyUser.
-func (mg *ProjectDatabaseValkeyUser) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectDatabaseValkeyUser) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectDatabaseValkeyUser.
-func (mg *ProjectDatabaseValkeyUser) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectDatabaseValkeyUser) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

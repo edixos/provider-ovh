@@ -55,7 +55,7 @@ UPTEST_EXAMPLE_LIST="examples/cluster/kubernetes/cluster.yaml" make uptest
 make e2e                 # local-deploy + uptest
 ```
 
-Go toolchain is pinned by `GO_REQUIRED_VERSION` in the `Makefile` (currently 1.25.6).
+Go toolchain is pinned by `GO_REQUIRED_VERSION` in the `Makefile` (currently 1.27.5).
 
 ## Architecture
 

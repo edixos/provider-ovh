@@ -5,54 +5,54 @@ Copyright 2022 Upbound Inc.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this ZoneImport.
-func (mg *ZoneImport) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ZoneImport) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ZoneImport.
-func (mg *ZoneImport) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ZoneImport) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ZoneImport.
-func (mg *ZoneImport) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ZoneImport) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ZoneImport.
-func (mg *ZoneImport) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ZoneImport) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ZoneImport.
-func (mg *ZoneImport) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ZoneImport) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ZoneImport.
-func (mg *ZoneImport) SetConditions(c ...xpv1.Condition) {
+func (mg *ZoneImport) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ZoneImport.
-func (mg *ZoneImport) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ZoneImport) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ZoneImport.
-func (mg *ZoneImport) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ZoneImport) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ZoneImport.
-func (mg *ZoneImport) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ZoneImport) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ZoneImport.
-func (mg *ZoneImport) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ZoneImport) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

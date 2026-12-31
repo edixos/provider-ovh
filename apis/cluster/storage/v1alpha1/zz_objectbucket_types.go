@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ObjectBucketCurrentStateEncryptionInitParameters struct {
@@ -96,7 +96,7 @@ type ObjectBucketInitParameters struct {
 
 	ObjectLock *ObjectBucketObjectLockInitParameters `json:"objectLock,omitempty" tf:"object_lock,omitempty"`
 
-	// Owner user identifier
+	// Container owner user ID.
 	OwnerUserID *string `json:"ownerUserId,omitempty" tf:"owner_user_id,omitempty"`
 
 	// Upper-case region identifier where the bucket will be created (e.g. `GRA`, `SBG`, `BHS`)
@@ -114,31 +114,51 @@ type ObjectBucketInitParameters struct {
 
 type ObjectBucketObjectLockInitParameters struct {
 
-	// Object lock retention mode (`COMPLIANCE`, `GOVERNANCE`)
+	// Default retention mode (`COMPLIANCE`, `GOVERNANCE`); requires `retention_days` or `retention_years`, and `status = "ENABLED"`
 	Mode *string `json:"mode,omitempty" tf:"mode,omitempty"`
 
-	// Number of days to retain objects
+	// Number of days the default retention rule locks new objects for; requires `mode`, exclusive with `retention_years`
 	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
+
+	// Number of years the default retention rule locks new objects for; requires `mode`, exclusive with `retention_days`
+	RetentionYears *float64 `json:"retentionYears,omitempty" tf:"retention_years,omitempty"`
+
+	// Whether object lock is armed on the bucket (`ENABLED`, `DISABLED`), with or without a default retention rule. Defaults to `ENABLED`
+	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }
 
 type ObjectBucketObjectLockObservation struct {
 
-	// Object lock retention mode (`COMPLIANCE`, `GOVERNANCE`)
+	// Default retention mode (`COMPLIANCE`, `GOVERNANCE`); requires `retention_days` or `retention_years`, and `status = "ENABLED"`
 	Mode *string `json:"mode,omitempty" tf:"mode,omitempty"`
 
-	// Number of days to retain objects
+	// Number of days the default retention rule locks new objects for; requires `mode`, exclusive with `retention_years`
 	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
+
+	// Number of years the default retention rule locks new objects for; requires `mode`, exclusive with `retention_days`
+	RetentionYears *float64 `json:"retentionYears,omitempty" tf:"retention_years,omitempty"`
+
+	// Whether object lock is armed on the bucket (`ENABLED`, `DISABLED`), with or without a default retention rule. Defaults to `ENABLED`
+	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }
 
 type ObjectBucketObjectLockParameters struct {
 
-	// Object lock retention mode (`COMPLIANCE`, `GOVERNANCE`)
+	// Default retention mode (`COMPLIANCE`, `GOVERNANCE`); requires `retention_days` or `retention_years`, and `status = "ENABLED"`
 	// +kubebuilder:validation:Optional
-	Mode *string `json:"mode" tf:"mode,omitempty"`
+	Mode *string `json:"mode,omitempty" tf:"mode,omitempty"`
 
-	// Number of days to retain objects
+	// Number of days the default retention rule locks new objects for; requires `mode`, exclusive with `retention_years`
 	// +kubebuilder:validation:Optional
-	RetentionDays *float64 `json:"retentionDays" tf:"retention_days,omitempty"`
+	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
+
+	// Number of years the default retention rule locks new objects for; requires `mode`, exclusive with `retention_days`
+	// +kubebuilder:validation:Optional
+	RetentionYears *float64 `json:"retentionYears,omitempty" tf:"retention_years,omitempty"`
+
+	// Whether object lock is armed on the bucket (`ENABLED`, `DISABLED`), with or without a default retention rule. Defaults to `ENABLED`
+	// +kubebuilder:validation:Optional
+	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }
 
 type ObjectBucketObservation struct {
@@ -160,7 +180,7 @@ type ObjectBucketObservation struct {
 
 	ObjectLock *ObjectBucketObjectLockObservation `json:"objectLock,omitempty" tf:"object_lock,omitempty"`
 
-	// Owner user identifier
+	// Container owner user ID.
 	OwnerUserID *string `json:"ownerUserId,omitempty" tf:"owner_user_id,omitempty"`
 
 	// Upper-case region identifier where the bucket will be created (e.g. `GRA`, `SBG`, `BHS`)
@@ -194,7 +214,7 @@ type ObjectBucketParameters struct {
 	// +kubebuilder:validation:Optional
 	ObjectLock *ObjectBucketObjectLockParameters `json:"objectLock,omitempty" tf:"object_lock,omitempty"`
 
-	// Owner user identifier
+	// Container owner user ID.
 	// +kubebuilder:validation:Optional
 	OwnerUserID *string `json:"ownerUserId,omitempty" tf:"owner_user_id,omitempty"`
 
@@ -247,6 +267,9 @@ type ObjectLockObservation struct {
 
 	// Number of years to retain objects
 	RetentionYears *float64 `json:"retentionYears,omitempty" tf:"retention_years,omitempty"`
+
+	// Whether object lock is armed on the bucket (ENABLED, DISABLED)
+	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }
 
 type ObjectLockParameters struct {
@@ -266,8 +289,8 @@ type VersioningParameters struct {
 
 // ObjectBucketSpec defines the desired state of ObjectBucket
 type ObjectBucketSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ObjectBucketParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ObjectBucketParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -283,8 +306,8 @@ type ObjectBucketSpec struct {
 
 // ObjectBucketStatus defines the observed state of ObjectBucket.
 type ObjectBucketStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ObjectBucketObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ObjectBucketObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

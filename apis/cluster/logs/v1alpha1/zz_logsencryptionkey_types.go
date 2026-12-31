@@ -10,13 +10,13 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type LogsEncryptionKeyInitParameters struct {
 
 	// PGP public key content
-	ContentSecretRef v1.SecretKeySelector `json:"contentSecretRef" tf:"-"`
+	ContentSecretRef v2.SecretKeySelector `json:"contentSecretRef" tf:"-"`
 
 	// PGP key fingerprint
 	Fingerprint *string `json:"fingerprint,omitempty" tf:"fingerprint,omitempty"`
@@ -55,7 +55,7 @@ type LogsEncryptionKeyParameters struct {
 
 	// PGP public key content
 	// +kubebuilder:validation:Optional
-	ContentSecretRef v1.SecretKeySelector `json:"contentSecretRef" tf:"-"`
+	ContentSecretRef v2.SecretKeySelector `json:"contentSecretRef" tf:"-"`
 
 	// PGP key fingerprint
 	// +kubebuilder:validation:Optional
@@ -72,8 +72,8 @@ type LogsEncryptionKeyParameters struct {
 
 // LogsEncryptionKeySpec defines the desired state of LogsEncryptionKey
 type LogsEncryptionKeySpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     LogsEncryptionKeyParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   LogsEncryptionKeyParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -89,8 +89,8 @@ type LogsEncryptionKeySpec struct {
 
 // LogsEncryptionKeyStatus defines the observed state of LogsEncryptionKey.
 type LogsEncryptionKeyStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LogsEncryptionKeyObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LogsEncryptionKeyObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -5,854 +5,1054 @@ Copyright 2022 Upbound Inc.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this BlockVolume.
-func (mg *BlockVolume) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BlockVolume) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this BlockVolume.
-func (mg *BlockVolume) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *BlockVolume) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this BlockVolume.
-func (mg *BlockVolume) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BlockVolume) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BlockVolume.
-func (mg *BlockVolume) GetProviderConfigReference() *xpv1.Reference {
+func (mg *BlockVolume) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BlockVolume.
-func (mg *BlockVolume) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *BlockVolume) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BlockVolume.
-func (mg *BlockVolume) SetConditions(c ...xpv1.Condition) {
+func (mg *BlockVolume) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this BlockVolume.
-func (mg *BlockVolume) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *BlockVolume) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this BlockVolume.
-func (mg *BlockVolume) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BlockVolume) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BlockVolume.
-func (mg *BlockVolume) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *BlockVolume) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BlockVolume.
-func (mg *BlockVolume) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *BlockVolume) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BlockVolumeBackup.
-func (mg *BlockVolumeBackup) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BlockVolumeBackup) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this BlockVolumeBackup.
-func (mg *BlockVolumeBackup) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *BlockVolumeBackup) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this BlockVolumeBackup.
-func (mg *BlockVolumeBackup) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BlockVolumeBackup) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BlockVolumeBackup.
-func (mg *BlockVolumeBackup) GetProviderConfigReference() *xpv1.Reference {
+func (mg *BlockVolumeBackup) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BlockVolumeBackup.
-func (mg *BlockVolumeBackup) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *BlockVolumeBackup) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BlockVolumeBackup.
-func (mg *BlockVolumeBackup) SetConditions(c ...xpv1.Condition) {
+func (mg *BlockVolumeBackup) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this BlockVolumeBackup.
-func (mg *BlockVolumeBackup) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *BlockVolumeBackup) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this BlockVolumeBackup.
-func (mg *BlockVolumeBackup) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BlockVolumeBackup) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BlockVolumeBackup.
-func (mg *BlockVolumeBackup) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *BlockVolumeBackup) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BlockVolumeBackup.
-func (mg *BlockVolumeBackup) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *BlockVolumeBackup) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BlockVolumeSnapshot.
-func (mg *BlockVolumeSnapshot) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BlockVolumeSnapshot) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this BlockVolumeSnapshot.
-func (mg *BlockVolumeSnapshot) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *BlockVolumeSnapshot) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this BlockVolumeSnapshot.
-func (mg *BlockVolumeSnapshot) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BlockVolumeSnapshot) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BlockVolumeSnapshot.
-func (mg *BlockVolumeSnapshot) GetProviderConfigReference() *xpv1.Reference {
+func (mg *BlockVolumeSnapshot) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BlockVolumeSnapshot.
-func (mg *BlockVolumeSnapshot) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *BlockVolumeSnapshot) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BlockVolumeSnapshot.
-func (mg *BlockVolumeSnapshot) SetConditions(c ...xpv1.Condition) {
+func (mg *BlockVolumeSnapshot) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this BlockVolumeSnapshot.
-func (mg *BlockVolumeSnapshot) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *BlockVolumeSnapshot) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this BlockVolumeSnapshot.
-func (mg *BlockVolumeSnapshot) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BlockVolumeSnapshot) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BlockVolumeSnapshot.
-func (mg *BlockVolumeSnapshot) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *BlockVolumeSnapshot) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BlockVolumeSnapshot.
-func (mg *BlockVolumeSnapshot) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *BlockVolumeSnapshot) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this EFS.
-func (mg *EFS) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *EFS) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this EFS.
-func (mg *EFS) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *EFS) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this EFS.
-func (mg *EFS) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *EFS) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this EFS.
-func (mg *EFS) GetProviderConfigReference() *xpv1.Reference {
+func (mg *EFS) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this EFS.
-func (mg *EFS) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *EFS) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this EFS.
-func (mg *EFS) SetConditions(c ...xpv1.Condition) {
+func (mg *EFS) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this EFS.
-func (mg *EFS) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *EFS) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this EFS.
-func (mg *EFS) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *EFS) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this EFS.
-func (mg *EFS) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *EFS) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this EFS.
-func (mg *EFS) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *EFS) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this EFSShare.
-func (mg *EFSShare) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *EFSShare) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this EFSShare.
-func (mg *EFSShare) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *EFSShare) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this EFSShare.
-func (mg *EFSShare) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *EFSShare) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this EFSShare.
-func (mg *EFSShare) GetProviderConfigReference() *xpv1.Reference {
+func (mg *EFSShare) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this EFSShare.
-func (mg *EFSShare) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *EFSShare) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this EFSShare.
-func (mg *EFSShare) SetConditions(c ...xpv1.Condition) {
+func (mg *EFSShare) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this EFSShare.
-func (mg *EFSShare) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *EFSShare) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this EFSShare.
-func (mg *EFSShare) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *EFSShare) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this EFSShare.
-func (mg *EFSShare) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *EFSShare) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this EFSShare.
-func (mg *EFSShare) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *EFSShare) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this EFSShareACL.
-func (mg *EFSShareACL) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *EFSShareACL) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this EFSShareACL.
-func (mg *EFSShareACL) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *EFSShareACL) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this EFSShareACL.
-func (mg *EFSShareACL) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *EFSShareACL) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this EFSShareACL.
-func (mg *EFSShareACL) GetProviderConfigReference() *xpv1.Reference {
+func (mg *EFSShareACL) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this EFSShareACL.
-func (mg *EFSShareACL) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *EFSShareACL) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this EFSShareACL.
-func (mg *EFSShareACL) SetConditions(c ...xpv1.Condition) {
+func (mg *EFSShareACL) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this EFSShareACL.
-func (mg *EFSShareACL) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *EFSShareACL) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this EFSShareACL.
-func (mg *EFSShareACL) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *EFSShareACL) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this EFSShareACL.
-func (mg *EFSShareACL) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *EFSShareACL) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this EFSShareACL.
-func (mg *EFSShareACL) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *EFSShareACL) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this EFSShareSnapshot.
-func (mg *EFSShareSnapshot) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *EFSShareSnapshot) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this EFSShareSnapshot.
-func (mg *EFSShareSnapshot) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *EFSShareSnapshot) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this EFSShareSnapshot.
-func (mg *EFSShareSnapshot) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *EFSShareSnapshot) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this EFSShareSnapshot.
-func (mg *EFSShareSnapshot) GetProviderConfigReference() *xpv1.Reference {
+func (mg *EFSShareSnapshot) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this EFSShareSnapshot.
-func (mg *EFSShareSnapshot) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *EFSShareSnapshot) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this EFSShareSnapshot.
-func (mg *EFSShareSnapshot) SetConditions(c ...xpv1.Condition) {
+func (mg *EFSShareSnapshot) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this EFSShareSnapshot.
-func (mg *EFSShareSnapshot) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *EFSShareSnapshot) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this EFSShareSnapshot.
-func (mg *EFSShareSnapshot) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *EFSShareSnapshot) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this EFSShareSnapshot.
-func (mg *EFSShareSnapshot) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *EFSShareSnapshot) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this EFSShareSnapshot.
-func (mg *EFSShareSnapshot) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *EFSShareSnapshot) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this FileShare.
-func (mg *FileShare) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *FileShare) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this FileShare.
-func (mg *FileShare) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *FileShare) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this FileShare.
-func (mg *FileShare) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *FileShare) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this FileShare.
-func (mg *FileShare) GetProviderConfigReference() *xpv1.Reference {
+func (mg *FileShare) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this FileShare.
-func (mg *FileShare) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *FileShare) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this FileShare.
-func (mg *FileShare) SetConditions(c ...xpv1.Condition) {
+func (mg *FileShare) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this FileShare.
-func (mg *FileShare) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *FileShare) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this FileShare.
-func (mg *FileShare) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *FileShare) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this FileShare.
-func (mg *FileShare) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *FileShare) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this FileShare.
-func (mg *FileShare) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *FileShare) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this FileShareACL.
-func (mg *FileShareACL) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *FileShareACL) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this FileShareACL.
-func (mg *FileShareACL) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *FileShareACL) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this FileShareACL.
-func (mg *FileShareACL) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *FileShareACL) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this FileShareACL.
-func (mg *FileShareACL) GetProviderConfigReference() *xpv1.Reference {
+func (mg *FileShareACL) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this FileShareACL.
-func (mg *FileShareACL) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *FileShareACL) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this FileShareACL.
-func (mg *FileShareACL) SetConditions(c ...xpv1.Condition) {
+func (mg *FileShareACL) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this FileShareACL.
-func (mg *FileShareACL) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *FileShareACL) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this FileShareACL.
-func (mg *FileShareACL) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *FileShareACL) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this FileShareACL.
-func (mg *FileShareACL) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *FileShareACL) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this FileShareACL.
-func (mg *FileShareACL) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *FileShareACL) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this FileShareNetwork.
-func (mg *FileShareNetwork) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *FileShareNetwork) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this FileShareNetwork.
-func (mg *FileShareNetwork) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *FileShareNetwork) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this FileShareNetwork.
-func (mg *FileShareNetwork) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *FileShareNetwork) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this FileShareNetwork.
-func (mg *FileShareNetwork) GetProviderConfigReference() *xpv1.Reference {
+func (mg *FileShareNetwork) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this FileShareNetwork.
-func (mg *FileShareNetwork) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *FileShareNetwork) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this FileShareNetwork.
-func (mg *FileShareNetwork) SetConditions(c ...xpv1.Condition) {
+func (mg *FileShareNetwork) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this FileShareNetwork.
-func (mg *FileShareNetwork) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *FileShareNetwork) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this FileShareNetwork.
-func (mg *FileShareNetwork) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *FileShareNetwork) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this FileShareNetwork.
-func (mg *FileShareNetwork) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *FileShareNetwork) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this FileShareNetwork.
-func (mg *FileShareNetwork) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *FileShareNetwork) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this FileShareSnapshot.
-func (mg *FileShareSnapshot) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *FileShareSnapshot) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this FileShareSnapshot.
-func (mg *FileShareSnapshot) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *FileShareSnapshot) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this FileShareSnapshot.
-func (mg *FileShareSnapshot) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *FileShareSnapshot) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this FileShareSnapshot.
-func (mg *FileShareSnapshot) GetProviderConfigReference() *xpv1.Reference {
+func (mg *FileShareSnapshot) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this FileShareSnapshot.
-func (mg *FileShareSnapshot) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *FileShareSnapshot) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this FileShareSnapshot.
-func (mg *FileShareSnapshot) SetConditions(c ...xpv1.Condition) {
+func (mg *FileShareSnapshot) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this FileShareSnapshot.
-func (mg *FileShareSnapshot) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *FileShareSnapshot) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this FileShareSnapshot.
-func (mg *FileShareSnapshot) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *FileShareSnapshot) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this FileShareSnapshot.
-func (mg *FileShareSnapshot) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *FileShareSnapshot) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this FileShareSnapshot.
-func (mg *FileShareSnapshot) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *FileShareSnapshot) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ObjectBucket.
-func (mg *ObjectBucket) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ObjectBucket) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ObjectBucket.
-func (mg *ObjectBucket) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ObjectBucket) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ObjectBucket.
-func (mg *ObjectBucket) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ObjectBucket) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ObjectBucket.
-func (mg *ObjectBucket) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ObjectBucket) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ObjectBucket.
-func (mg *ObjectBucket) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ObjectBucket) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ObjectBucket.
-func (mg *ObjectBucket) SetConditions(c ...xpv1.Condition) {
+func (mg *ObjectBucket) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ObjectBucket.
-func (mg *ObjectBucket) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ObjectBucket) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ObjectBucket.
-func (mg *ObjectBucket) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ObjectBucket) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ObjectBucket.
-func (mg *ObjectBucket) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ObjectBucket) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ObjectBucket.
-func (mg *ObjectBucket) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ObjectBucket) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ObjectBucketLifecycle.
+func (mg *ObjectBucketLifecycle) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ObjectBucketLifecycle.
+func (mg *ObjectBucketLifecycle) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ObjectBucketLifecycle.
+func (mg *ObjectBucketLifecycle) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ObjectBucketLifecycle.
+func (mg *ObjectBucketLifecycle) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ObjectBucketLifecycle.
+func (mg *ObjectBucketLifecycle) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ObjectBucketLifecycle.
+func (mg *ObjectBucketLifecycle) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ObjectBucketLifecycle.
+func (mg *ObjectBucketLifecycle) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ObjectBucketLifecycle.
+func (mg *ObjectBucketLifecycle) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ObjectBucketLifecycle.
+func (mg *ObjectBucketLifecycle) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ObjectBucketLifecycle.
+func (mg *ObjectBucketLifecycle) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ObjectBucketReplication.
+func (mg *ObjectBucketReplication) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ObjectBucketReplication.
+func (mg *ObjectBucketReplication) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ObjectBucketReplication.
+func (mg *ObjectBucketReplication) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ObjectBucketReplication.
+func (mg *ObjectBucketReplication) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ObjectBucketReplication.
+func (mg *ObjectBucketReplication) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ObjectBucketReplication.
+func (mg *ObjectBucketReplication) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ObjectBucketReplication.
+func (mg *ObjectBucketReplication) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ObjectBucketReplication.
+func (mg *ObjectBucketReplication) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ObjectBucketReplication.
+func (mg *ObjectBucketReplication) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ObjectBucketReplication.
+func (mg *ObjectBucketReplication) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ObjectBucketReplicationJob.
+func (mg *ObjectBucketReplicationJob) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ObjectBucketReplicationJob.
+func (mg *ObjectBucketReplicationJob) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ObjectBucketReplicationJob.
+func (mg *ObjectBucketReplicationJob) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ObjectBucketReplicationJob.
+func (mg *ObjectBucketReplicationJob) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ObjectBucketReplicationJob.
+func (mg *ObjectBucketReplicationJob) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ObjectBucketReplicationJob.
+func (mg *ObjectBucketReplicationJob) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ObjectBucketReplicationJob.
+func (mg *ObjectBucketReplicationJob) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ObjectBucketReplicationJob.
+func (mg *ObjectBucketReplicationJob) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ObjectBucketReplicationJob.
+func (mg *ObjectBucketReplicationJob) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ObjectBucketReplicationJob.
+func (mg *ObjectBucketReplicationJob) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectFileStorageShare.
-func (mg *ProjectFileStorageShare) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectFileStorageShare) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectFileStorageShare.
-func (mg *ProjectFileStorageShare) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectFileStorageShare) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectFileStorageShare.
-func (mg *ProjectFileStorageShare) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectFileStorageShare) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectFileStorageShare.
-func (mg *ProjectFileStorageShare) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectFileStorageShare) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectFileStorageShare.
-func (mg *ProjectFileStorageShare) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectFileStorageShare) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectFileStorageShare.
-func (mg *ProjectFileStorageShare) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectFileStorageShare) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectFileStorageShare.
-func (mg *ProjectFileStorageShare) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectFileStorageShare) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectFileStorageShare.
-func (mg *ProjectFileStorageShare) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectFileStorageShare) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectFileStorageShare.
-func (mg *ProjectFileStorageShare) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectFileStorageShare) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectFileStorageShare.
-func (mg *ProjectFileStorageShare) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectFileStorageShare) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectFileStorageShareNetwork.
-func (mg *ProjectFileStorageShareNetwork) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectFileStorageShareNetwork) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectFileStorageShareNetwork.
-func (mg *ProjectFileStorageShareNetwork) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectFileStorageShareNetwork) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectFileStorageShareNetwork.
-func (mg *ProjectFileStorageShareNetwork) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectFileStorageShareNetwork) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectFileStorageShareNetwork.
-func (mg *ProjectFileStorageShareNetwork) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectFileStorageShareNetwork) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectFileStorageShareNetwork.
-func (mg *ProjectFileStorageShareNetwork) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectFileStorageShareNetwork) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectFileStorageShareNetwork.
-func (mg *ProjectFileStorageShareNetwork) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectFileStorageShareNetwork) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectFileStorageShareNetwork.
-func (mg *ProjectFileStorageShareNetwork) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectFileStorageShareNetwork) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectFileStorageShareNetwork.
-func (mg *ProjectFileStorageShareNetwork) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectFileStorageShareNetwork) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectFileStorageShareNetwork.
-func (mg *ProjectFileStorageShareNetwork) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectFileStorageShareNetwork) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectFileStorageShareNetwork.
-func (mg *ProjectFileStorageShareNetwork) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectFileStorageShareNetwork) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectRegionStoragePresign.
-func (mg *ProjectRegionStoragePresign) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectRegionStoragePresign) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectRegionStoragePresign.
-func (mg *ProjectRegionStoragePresign) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectRegionStoragePresign) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectRegionStoragePresign.
-func (mg *ProjectRegionStoragePresign) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectRegionStoragePresign) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectRegionStoragePresign.
-func (mg *ProjectRegionStoragePresign) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectRegionStoragePresign) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectRegionStoragePresign.
-func (mg *ProjectRegionStoragePresign) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectRegionStoragePresign) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectRegionStoragePresign.
-func (mg *ProjectRegionStoragePresign) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectRegionStoragePresign) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectRegionStoragePresign.
-func (mg *ProjectRegionStoragePresign) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectRegionStoragePresign) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectRegionStoragePresign.
-func (mg *ProjectRegionStoragePresign) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectRegionStoragePresign) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectRegionStoragePresign.
-func (mg *ProjectRegionStoragePresign) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectRegionStoragePresign) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectRegionStoragePresign.
-func (mg *ProjectRegionStoragePresign) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectRegionStoragePresign) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectStorageLifecycleConfiguration.
-func (mg *ProjectStorageLifecycleConfiguration) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectStorageLifecycleConfiguration) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectStorageLifecycleConfiguration.
-func (mg *ProjectStorageLifecycleConfiguration) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectStorageLifecycleConfiguration) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectStorageLifecycleConfiguration.
-func (mg *ProjectStorageLifecycleConfiguration) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectStorageLifecycleConfiguration) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectStorageLifecycleConfiguration.
-func (mg *ProjectStorageLifecycleConfiguration) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectStorageLifecycleConfiguration) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectStorageLifecycleConfiguration.
-func (mg *ProjectStorageLifecycleConfiguration) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectStorageLifecycleConfiguration) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectStorageLifecycleConfiguration.
-func (mg *ProjectStorageLifecycleConfiguration) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectStorageLifecycleConfiguration) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectStorageLifecycleConfiguration.
-func (mg *ProjectStorageLifecycleConfiguration) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectStorageLifecycleConfiguration) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectStorageLifecycleConfiguration.
-func (mg *ProjectStorageLifecycleConfiguration) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectStorageLifecycleConfiguration) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectStorageLifecycleConfiguration.
-func (mg *ProjectStorageLifecycleConfiguration) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectStorageLifecycleConfiguration) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectStorageLifecycleConfiguration.
-func (mg *ProjectStorageLifecycleConfiguration) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectStorageLifecycleConfiguration) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectStorageReplicationJob.
-func (mg *ProjectStorageReplicationJob) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectStorageReplicationJob) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ProjectStorageReplicationJob.
-func (mg *ProjectStorageReplicationJob) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ProjectStorageReplicationJob) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ProjectStorageReplicationJob.
-func (mg *ProjectStorageReplicationJob) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectStorageReplicationJob) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectStorageReplicationJob.
-func (mg *ProjectStorageReplicationJob) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ProjectStorageReplicationJob) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectStorageReplicationJob.
-func (mg *ProjectStorageReplicationJob) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ProjectStorageReplicationJob) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectStorageReplicationJob.
-func (mg *ProjectStorageReplicationJob) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectStorageReplicationJob) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ProjectStorageReplicationJob.
-func (mg *ProjectStorageReplicationJob) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ProjectStorageReplicationJob) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ProjectStorageReplicationJob.
-func (mg *ProjectStorageReplicationJob) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectStorageReplicationJob) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectStorageReplicationJob.
-func (mg *ProjectStorageReplicationJob) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ProjectStorageReplicationJob) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectStorageReplicationJob.
-func (mg *ProjectStorageReplicationJob) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ProjectStorageReplicationJob) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this SwiftContainer.
+func (mg *SwiftContainer) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this SwiftContainer.
+func (mg *SwiftContainer) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this SwiftContainer.
+func (mg *SwiftContainer) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this SwiftContainer.
+func (mg *SwiftContainer) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this SwiftContainer.
+func (mg *SwiftContainer) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this SwiftContainer.
+func (mg *SwiftContainer) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this SwiftContainer.
+func (mg *SwiftContainer) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this SwiftContainer.
+func (mg *SwiftContainer) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this SwiftContainer.
+func (mg *SwiftContainer) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this SwiftContainer.
+func (mg *SwiftContainer) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

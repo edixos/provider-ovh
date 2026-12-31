@@ -18,7 +18,7 @@ We follow the project-wide Code of Conduct in `CODE_OF_CONDUCT.md`. Please adher
 
 ## 2. Getting Set Up
 Prerequisites:
-- Go (version defined in CI/env `GO_VERSION` – currently 1.24).
+- Go (version defined in CI/env `GO_VERSION` – currently 1.27.5).
 - Docker (for image builds) and optional Kubernetes cluster for live testing.
 - `up` CLI (>= v0.39.0) for provider install and marketplace operations.
 

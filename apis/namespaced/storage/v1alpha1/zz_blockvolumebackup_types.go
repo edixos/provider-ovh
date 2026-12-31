@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type BlockVolumeBackupCurrentStateInitParameters struct {
@@ -29,6 +28,9 @@ type BlockVolumeBackupCurrentStateObservation struct {
 
 	// Size of the backup in GB
 	Size *float64 `json:"size,omitempty" tf:"size,omitempty"`
+
+	// Backup status (`AVAILABLE`, `CREATING`, `DELETED`, `DELETING`, `ERROR`, `ERROR_DELETING`, `ERROR_RESTORING`, `RESTORING`, `UNMANAGING`)
+	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
 	// ID of the backed-up volume
 	VolumeID *string `json:"volumeId,omitempty" tf:"volume_id,omitempty"`
@@ -57,11 +59,11 @@ type BlockVolumeBackupInitParameters struct {
 
 	// Reference to a BlockVolume in storage to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDRef *v1.NamespacedReference `json:"volumeIdRef,omitempty" tf:"-"`
+	VolumeIDRef *v2.NamespacedReference `json:"volumeIdRef,omitempty" tf:"-"`
 
 	// Selector for a BlockVolume in storage to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDSelector *v1.NamespacedSelector `json:"volumeIdSelector,omitempty" tf:"-"`
+	VolumeIDSelector *v2.NamespacedSelector `json:"volumeIdSelector,omitempty" tf:"-"`
 }
 
 type BlockVolumeBackupObservation struct {
@@ -123,11 +125,11 @@ type BlockVolumeBackupParameters struct {
 
 	// Reference to a BlockVolume in storage to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDRef *v1.NamespacedReference `json:"volumeIdRef,omitempty" tf:"-"`
+	VolumeIDRef *v2.NamespacedReference `json:"volumeIdRef,omitempty" tf:"-"`
 
 	// Selector for a BlockVolume in storage to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDSelector *v1.NamespacedSelector `json:"volumeIdSelector,omitempty" tf:"-"`
+	VolumeIDSelector *v2.NamespacedSelector `json:"volumeIdSelector,omitempty" tf:"-"`
 }
 
 type CurrentStateLocationInitParameters struct {
@@ -161,8 +163,8 @@ type BlockVolumeBackupSpec struct {
 
 // BlockVolumeBackupStatus defines the observed state of BlockVolumeBackup.
 type BlockVolumeBackupStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BlockVolumeBackupObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BlockVolumeBackupObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

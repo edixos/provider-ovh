@@ -5,454 +5,454 @@ Copyright 2022 Upbound Inc.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this DsRecords.
-func (mg *DsRecords) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *DsRecords) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this DsRecords.
-func (mg *DsRecords) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *DsRecords) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this DsRecords.
-func (mg *DsRecords) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *DsRecords) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this DsRecords.
-func (mg *DsRecords) GetProviderConfigReference() *xpv1.Reference {
+func (mg *DsRecords) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this DsRecords.
-func (mg *DsRecords) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *DsRecords) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this DsRecords.
-func (mg *DsRecords) SetConditions(c ...xpv1.Condition) {
+func (mg *DsRecords) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this DsRecords.
-func (mg *DsRecords) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *DsRecords) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this DsRecords.
-func (mg *DsRecords) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *DsRecords) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this DsRecords.
-func (mg *DsRecords) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *DsRecords) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this DsRecords.
-func (mg *DsRecords) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *DsRecords) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this Name.
-func (mg *Name) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *Name) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this Name.
-func (mg *Name) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *Name) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this Name.
-func (mg *Name) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *Name) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this Name.
-func (mg *Name) GetProviderConfigReference() *xpv1.Reference {
+func (mg *Name) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this Name.
-func (mg *Name) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *Name) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this Name.
-func (mg *Name) SetConditions(c ...xpv1.Condition) {
+func (mg *Name) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this Name.
-func (mg *Name) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *Name) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this Name.
-func (mg *Name) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *Name) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this Name.
-func (mg *Name) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *Name) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this Name.
-func (mg *Name) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *Name) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this NameServers.
-func (mg *NameServers) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *NameServers) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this NameServers.
-func (mg *NameServers) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *NameServers) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this NameServers.
-func (mg *NameServers) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *NameServers) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this NameServers.
-func (mg *NameServers) GetProviderConfigReference() *xpv1.Reference {
+func (mg *NameServers) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this NameServers.
-func (mg *NameServers) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *NameServers) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this NameServers.
-func (mg *NameServers) SetConditions(c ...xpv1.Condition) {
+func (mg *NameServers) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this NameServers.
-func (mg *NameServers) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *NameServers) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this NameServers.
-func (mg *NameServers) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *NameServers) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this NameServers.
-func (mg *NameServers) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *NameServers) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this NameServers.
-func (mg *NameServers) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *NameServers) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this Zone.
-func (mg *Zone) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *Zone) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this Zone.
-func (mg *Zone) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *Zone) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this Zone.
-func (mg *Zone) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *Zone) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this Zone.
-func (mg *Zone) GetProviderConfigReference() *xpv1.Reference {
+func (mg *Zone) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this Zone.
-func (mg *Zone) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *Zone) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this Zone.
-func (mg *Zone) SetConditions(c ...xpv1.Condition) {
+func (mg *Zone) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this Zone.
-func (mg *Zone) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *Zone) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this Zone.
-func (mg *Zone) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *Zone) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this Zone.
-func (mg *Zone) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *Zone) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this Zone.
-func (mg *Zone) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *Zone) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ZoneDNSSEC.
-func (mg *ZoneDNSSEC) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ZoneDNSSEC) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ZoneDNSSEC.
-func (mg *ZoneDNSSEC) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ZoneDNSSEC) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ZoneDNSSEC.
-func (mg *ZoneDNSSEC) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ZoneDNSSEC) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ZoneDNSSEC.
-func (mg *ZoneDNSSEC) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ZoneDNSSEC) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ZoneDNSSEC.
-func (mg *ZoneDNSSEC) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ZoneDNSSEC) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ZoneDNSSEC.
-func (mg *ZoneDNSSEC) SetConditions(c ...xpv1.Condition) {
+func (mg *ZoneDNSSEC) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ZoneDNSSEC.
-func (mg *ZoneDNSSEC) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ZoneDNSSEC) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ZoneDNSSEC.
-func (mg *ZoneDNSSEC) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ZoneDNSSEC) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ZoneDNSSEC.
-func (mg *ZoneDNSSEC) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ZoneDNSSEC) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ZoneDNSSEC.
-func (mg *ZoneDNSSEC) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ZoneDNSSEC) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ZoneDynhostLogin.
-func (mg *ZoneDynhostLogin) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ZoneDynhostLogin) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ZoneDynhostLogin.
-func (mg *ZoneDynhostLogin) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ZoneDynhostLogin) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ZoneDynhostLogin.
-func (mg *ZoneDynhostLogin) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ZoneDynhostLogin) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ZoneDynhostLogin.
-func (mg *ZoneDynhostLogin) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ZoneDynhostLogin) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ZoneDynhostLogin.
-func (mg *ZoneDynhostLogin) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ZoneDynhostLogin) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ZoneDynhostLogin.
-func (mg *ZoneDynhostLogin) SetConditions(c ...xpv1.Condition) {
+func (mg *ZoneDynhostLogin) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ZoneDynhostLogin.
-func (mg *ZoneDynhostLogin) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ZoneDynhostLogin) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ZoneDynhostLogin.
-func (mg *ZoneDynhostLogin) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ZoneDynhostLogin) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ZoneDynhostLogin.
-func (mg *ZoneDynhostLogin) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ZoneDynhostLogin) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ZoneDynhostLogin.
-func (mg *ZoneDynhostLogin) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ZoneDynhostLogin) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ZoneDynhostRecord.
-func (mg *ZoneDynhostRecord) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ZoneDynhostRecord) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ZoneDynhostRecord.
-func (mg *ZoneDynhostRecord) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ZoneDynhostRecord) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ZoneDynhostRecord.
-func (mg *ZoneDynhostRecord) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ZoneDynhostRecord) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ZoneDynhostRecord.
-func (mg *ZoneDynhostRecord) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ZoneDynhostRecord) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ZoneDynhostRecord.
-func (mg *ZoneDynhostRecord) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ZoneDynhostRecord) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ZoneDynhostRecord.
-func (mg *ZoneDynhostRecord) SetConditions(c ...xpv1.Condition) {
+func (mg *ZoneDynhostRecord) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ZoneDynhostRecord.
-func (mg *ZoneDynhostRecord) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ZoneDynhostRecord) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ZoneDynhostRecord.
-func (mg *ZoneDynhostRecord) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ZoneDynhostRecord) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ZoneDynhostRecord.
-func (mg *ZoneDynhostRecord) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ZoneDynhostRecord) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ZoneDynhostRecord.
-func (mg *ZoneDynhostRecord) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ZoneDynhostRecord) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ZoneRecord.
-func (mg *ZoneRecord) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ZoneRecord) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ZoneRecord.
-func (mg *ZoneRecord) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ZoneRecord) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ZoneRecord.
-func (mg *ZoneRecord) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ZoneRecord) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ZoneRecord.
-func (mg *ZoneRecord) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ZoneRecord) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ZoneRecord.
-func (mg *ZoneRecord) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ZoneRecord) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ZoneRecord.
-func (mg *ZoneRecord) SetConditions(c ...xpv1.Condition) {
+func (mg *ZoneRecord) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ZoneRecord.
-func (mg *ZoneRecord) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ZoneRecord) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ZoneRecord.
-func (mg *ZoneRecord) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ZoneRecord) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ZoneRecord.
-func (mg *ZoneRecord) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ZoneRecord) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ZoneRecord.
-func (mg *ZoneRecord) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ZoneRecord) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ZoneRedirection.
-func (mg *ZoneRedirection) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ZoneRedirection) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this ZoneRedirection.
-func (mg *ZoneRedirection) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *ZoneRedirection) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this ZoneRedirection.
-func (mg *ZoneRedirection) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ZoneRedirection) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ZoneRedirection.
-func (mg *ZoneRedirection) GetProviderConfigReference() *xpv1.Reference {
+func (mg *ZoneRedirection) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ZoneRedirection.
-func (mg *ZoneRedirection) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *ZoneRedirection) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ZoneRedirection.
-func (mg *ZoneRedirection) SetConditions(c ...xpv1.Condition) {
+func (mg *ZoneRedirection) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this ZoneRedirection.
-func (mg *ZoneRedirection) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *ZoneRedirection) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this ZoneRedirection.
-func (mg *ZoneRedirection) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ZoneRedirection) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ZoneRedirection.
-func (mg *ZoneRedirection) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *ZoneRedirection) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ZoneRedirection.
-func (mg *ZoneRedirection) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *ZoneRedirection) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

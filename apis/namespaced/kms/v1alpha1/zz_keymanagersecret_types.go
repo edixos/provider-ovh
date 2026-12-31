@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type CurrentStateLocationInitParameters struct {
@@ -88,7 +87,7 @@ type KeyManagerSecretInitParameters struct {
 	PayloadContentType *string `json:"payloadContentType,omitempty" tf:"payload_content_type,omitempty"`
 
 	// Secret payload data (base64-encoded). Write-only, never returned in responses. Requires `payload_content_type`.
-	PayloadSecretRef *v1.LocalSecretKeySelector `json:"payloadSecretRef,omitempty" tf:"-"`
+	PayloadSecretRef *v2.LocalSecretKeySelector `json:"payloadSecretRef,omitempty" tf:"-"`
 
 	// Region where the secret will be created
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
@@ -190,7 +189,7 @@ type KeyManagerSecretParameters struct {
 
 	// Secret payload data (base64-encoded). Write-only, never returned in responses. Requires `payload_content_type`.
 	// +kubebuilder:validation:Optional
-	PayloadSecretRef *v1.LocalSecretKeySelector `json:"payloadSecretRef,omitempty" tf:"-"`
+	PayloadSecretRef *v2.LocalSecretKeySelector `json:"payloadSecretRef,omitempty" tf:"-"`
 
 	// Region where the secret will be created
 	// +kubebuilder:validation:Optional
@@ -224,8 +223,8 @@ type KeyManagerSecretSpec struct {
 
 // KeyManagerSecretStatus defines the observed state of KeyManagerSecret.
 type KeyManagerSecretStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        KeyManagerSecretObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               KeyManagerSecretObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
