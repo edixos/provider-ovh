@@ -3,6 +3,8 @@
 > IMPORTANT: Update this file for each tagged release before (or as part of) CI so it accurately reflects changes delivered in that version. The CI workflow will append this file along with other extension assets to the published package.
 
 ## Unreleased
+
+## v2.27.1 - 2026-12-31
 ### Fixed
 - `Cluster`, `NodePool`, `IpRestriction` and `LogSubscription` (`kube`): observe
   no longer reports `external resource does not exist` for resources that
