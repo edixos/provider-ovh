@@ -268,118 +268,18 @@ func TestKubePoolExternalNameFromState(t *testing.T) {
 	}
 }
 
-func TestServiceNameIdentifierFromProvider(t *testing.T) {
-	cases := map[string]struct {
-		externalName string
-		params       map[string]any
-		want         string
-		wantErr      string
-	}{
-		"EmptyExternalNameReturnsEmpty": {
-			externalName: "",
-			params:       map[string]any{"service_name": "svc-1"},
-			want:         "",
-		},
-		"HappyPath": {
-			externalName: "stream-1",
-			params:       map[string]any{"service_name": "svc-1"},
-			want:         "svc-1/stream-1",
-		},
-		"MissingServiceName": {
-			externalName: "stream-1",
-			params:       map[string]any{},
-			wantErr:      "service_name",
-		},
-	}
-
-	for name, tc := range cases {
-		t.Run(name, func(t *testing.T) {
-			got, err := serviceNameIdentifierFromProvider.GetIDFn(context.Background(), tc.externalName, tc.params, nil)
-			assertGetID(t, got, err, tc.want, tc.wantErr)
-		})
-	}
-}
-
-func TestDatabaseClusterIdentifierFromProvider(t *testing.T) {
-	cases := map[string]struct {
-		externalName string
-		params       map[string]any
-		want         string
-		wantErr      string
-	}{
-		"EmptyExternalNameReturnsEmpty": {
-			externalName: "",
-			params:       map[string]any{"service_name": "svc-1", "cluster_id": "cluster-1"},
-			want:         "",
-		},
-		"HappyPath": {
-			externalName: "user-1",
-			params:       map[string]any{"service_name": "svc-1", "cluster_id": "cluster-1"},
-			want:         "svc-1/cluster-1/user-1",
-		},
-		"MissingClusterID": {
-			externalName: "user-1",
-			params:       map[string]any{"service_name": "svc-1"},
-			wantErr:      "cluster_id",
-		},
-	}
-
-	for name, tc := range cases {
-		t.Run(name, func(t *testing.T) {
-			got, err := databaseClusterIdentifierFromProvider.GetIDFn(context.Background(), tc.externalName, tc.params, nil)
-			assertGetID(t, got, err, tc.want, tc.wantErr)
-		})
-	}
-}
-
-func TestDatabaseLogSubscriptionIdentifierFromProvider(t *testing.T) {
-	cases := map[string]struct {
-		externalName string
-		params       map[string]any
-		want         string
-		wantErr      string
-	}{
-		"EmptyExternalNameReturnsEmpty": {
-			externalName: "",
-			params:       map[string]any{"service_name": "svc-1", "cluster_id": "cluster-1", "engine": "kafka"},
-			want:         "",
-		},
-		"HappyPath": {
-			externalName: "sub-1",
-			params:       map[string]any{"service_name": "svc-1", "cluster_id": "cluster-1", "engine": "kafka"},
-			want:         "svc-1/kafka/cluster-1/sub-1",
-		},
-		"MissingEngine": {
-			externalName: "sub-1",
-			params:       map[string]any{"service_name": "svc-1", "cluster_id": "cluster-1"},
-			wantErr:      "engine",
-		},
-		"WrongTypeEngine": {
-			externalName: "sub-1",
-			params:       map[string]any{"service_name": "svc-1", "cluster_id": "cluster-1", "engine": 42},
-			wantErr:      "engine",
-		},
-	}
-
-	for name, tc := range cases {
-		t.Run(name, func(t *testing.T) {
-			got, err := databaseLogSubscriptionIdentifierFromProvider.GetIDFn(context.Background(), tc.externalName, tc.params, nil)
-			assertGetID(t, got, err, tc.want, tc.wantErr)
-		})
-	}
-}
-
 func TestSDKMapBindingsRestored(t *testing.T) {
 	cases := map[string]string{
-		"ovh_cloud_project_user":                     "u",
-		"ovh_cloud_project_database_postgresql_user": "u",
-		"ovh_cloud_project_database_clickhouse_user": "svc-1/cluster-1/u",
-		// service_name/engine/cluster_id/id
-		"ovh_cloud_project_database_log_subscription": "svc-1/postgresql/cluster-1/u",
+		"ovh_cloud_project_user":                      "u",
+		"ovh_cloud_project_database_postgresql_user":  "u",
+		"ovh_cloud_project_database_clickhouse_user":  "u",
+		"ovh_cloud_project_database_log_subscription": "u",
 		// bare subscription_id: Terraform's Read uses d.Id() as the last path segment
-		"ovh_cloud_project_kube_log_subscription": "u",
-		// service_name/stream_id
-		"ovh_dbaas_logs_output_graylog_stream": "svc-1/u",
+		"ovh_cloud_project_kube_log_subscription":     "u",
+		"ovh_dbaas_logs_output_graylog_stream":        "u",
+		"ovh_cloud_project_network_private":           "u",
+		"ovh_cloud_project_network_private_subnet":    "u",
+		"ovh_cloud_project_network_private_subnet_v2": "u",
 	}
 
 	params := map[string]any{
@@ -408,15 +308,21 @@ func TestSDKMapBindingsRestored(t *testing.T) {
 	}
 }
 
-// The kube entries return the bare ID, which IdentifierFromProvider would too for a
+// These entries return the bare ID, which IdentifierFromProvider would too for a
 // bare external-name. A composite (legacy) external-name tells them apart:
 // IdentifierFromProvider passes it through unchanged, which breaks Read.
-func TestKubeMapBindingsStripCompositeExternalName(t *testing.T) {
+func TestMapBindingsStripCompositeExternalName(t *testing.T) {
 	cases := map[string]string{
-		"ovh_cloud_project_kube":                  "svc-1/kube-1",
-		"ovh_cloud_project_kube_iprestrictions":   "svc-1/kube-1",
-		"ovh_cloud_project_kube_nodepool":         "svc-1/kube-1/pool-1",
-		"ovh_cloud_project_kube_log_subscription": "svc-1/kube-1/sub-1",
+		"ovh_cloud_project_kube":                      "svc-1/kube-1",
+		"ovh_cloud_project_kube_iprestrictions":       "svc-1/kube-1",
+		"ovh_cloud_project_kube_nodepool":             "svc-1/kube-1/pool-1",
+		"ovh_cloud_project_kube_log_subscription":     "svc-1/kube-1/sub-1",
+		"ovh_cloud_project_network_private":           "svc-1/pn-1",
+		"ovh_cloud_project_network_private_subnet":    "svc-1/pn-1/subnet-1",
+		"ovh_cloud_project_network_private_subnet_v2": "svc-1/GRA9/pn-1/subnet-1",
+		"ovh_cloud_project_database_clickhouse_user":  "svc-1/cluster-1/user-1",
+		"ovh_cloud_project_database_log_subscription": "svc-1/kafka/cluster-1/sub-1",
+		"ovh_dbaas_logs_output_graylog_stream":        "svc-1/stream-1",
 	}
 	params := map[string]any{"service_name": "svc-1", "kube_id": "kube-1"}
 
@@ -433,6 +339,12 @@ func TestKubeMapBindingsStripCompositeExternalName(t *testing.T) {
 			want := externalName[strings.LastIndex(externalName, "/")+1:]
 			if got != want {
 				t.Errorf("%s: got %q, want bare %q", name, got, want)
+			}
+			if got, err := cfg.GetExternalNameFn(map[string]any{"id": externalName}); err != nil || got != want {
+				t.Errorf("%s: GetExternalNameFn() = %q, %v, want %q", name, got, err, want)
+			}
+			if got, err := cfg.GetIDFn(context.Background(), "", params, nil); err != nil || got != "" {
+				t.Errorf("%s: empty external-name gave %q, %v, want empty", name, got, err)
 			}
 		})
 	}

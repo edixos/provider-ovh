@@ -106,10 +106,13 @@ OVH Terraform IDs are usually composite (`serviceName/id`,
 `config.ExternalName` with a `GetIDFn` that rebuilds the ID from spec fields,
 plus `DisableNameInitializer: true`. Reusable ones live at the top of
 `config/external_name.go` (`kubeIdentifierFromProvider`,
-`subnetIdentifierFromProvider`, `postgresqlUserIdentifierFromProvider`, …).
+`bareIdentifier`, `postgresqlUserIdentifierFromProvider`, …).
 
-Two conventions matter:
+Three conventions matter:
 
+- For SDK resources, return what the upstream `Read` expects in `d.Id()`, not the
+  import format: the importer never runs in-process. A wrong ID reads as a 404
+  after a restart, and the resource is created again.
 - When `externalName` is empty the resource does not exist yet — return `""`,
   not a half-built ID.
 - `postgresqlUserIdentifierFromProvider` goes further and calls the OVH API
