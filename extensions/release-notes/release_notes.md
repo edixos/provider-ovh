@@ -11,6 +11,14 @@
   the importer, which is skipped since resources are reconciled in-process.
   Existing `<service_name>/...` external-names keep working and are rewritten to
   the bare id on the next observe.
+- The same fix applies to `ovh_cloud_project_network_private`,
+  `ovh_cloud_project_network_private_subnet`,
+  `ovh_cloud_project_network_private_subnet_v2`,
+  `ovh_cloud_project_database_clickhouse_user`,
+  `ovh_cloud_project_database_log_subscription` and
+  `ovh_dbaas_logs_output_graylog_stream`. Since v2.19.1, after a provider
+  restart these kinds and the `kube` ones could be read as missing and, with
+  the Create management policy, created a second time.
 
 ## v2.27.0 - 2026-12-31
 ### Added

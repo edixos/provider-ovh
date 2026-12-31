@@ -38,30 +38,6 @@ func isOVHNotFoundError(diags []*tfprotov6.Diagnostic) bool {
 	return false
 }
 
-func serviceName(parameters map[string]any) (string, error) {
-	serviceName, ok := parameters["service_name"]
-	if !ok {
-		return "", errors.Errorf(ErrFmtNoAttribute, "service_name")
-	}
-	serviceNameStr, ok := serviceName.(string)
-	if !ok {
-		return "", errors.Errorf(ErrFmtUnexpectedType, "service_name")
-	}
-	return serviceNameStr, nil
-}
-
-func clusterID(parameters map[string]any) (string, error) {
-	clusterID, ok := parameters["cluster_id"]
-	if !ok {
-		return "", errors.Errorf(ErrFmtNoAttribute, "cluster_id")
-	}
-	clusterIDStr, ok := clusterID.(string)
-	if !ok {
-		return "", errors.Errorf(ErrFmtUnexpectedType, "cluster_id")
-	}
-	return clusterIDStr, nil
-}
-
 // kubePoolIdentifierFromProvider is used by resources that live under a kube cluster
 // (node pools, log subscriptions). Their Terraform Read builds the path from the
 // service_name and kube_id parameters and uses d.Id() only as the last segment, so the
@@ -121,50 +97,30 @@ func bareID(kind, externalName string, maxParts int) (string, error) {
 	return id, nil
 }
 
-var privateNetworkIdentifierFromProvider = config.ExternalName{
-	SetIdentifierArgumentFn: config.NopSetIdentifierArgument,
-	GetExternalNameFn:       config.IDAsExternalName,
-	GetIDFn: func(ctx context.Context, externalName string, parameters map[string]any, providerConfig map[string]any) (string, error) {
-		// If external-name is empty, the resource hasn't been created yet,
-		// so we should return empty string instead of constructing an incomplete ID
-		if externalName == "" {
-			return "", nil
-		}
-		serviceName, err := serviceName(parameters)
-		if err != nil {
-			return serviceName, err
-		}
-		return fmt.Sprintf("%s/%s", serviceName, externalName), nil
-	},
-	DisableNameInitializer: true,
-}
-
-var subnetIdentifierFromProvider = config.ExternalName{
-	SetIdentifierArgumentFn: config.NopSetIdentifierArgument,
-	GetExternalNameFn:       config.IDAsExternalName,
-	GetIDFn: func(ctx context.Context, externalName string, parameters map[string]any, providerConfig map[string]any) (string, error) {
-		// If external-name is empty, the resource hasn't been created yet,
-		// so we should return empty string instead of constructing an incomplete ID
-		if externalName == "" {
-			return "", nil
-		}
-		serviceName, err := serviceName(parameters)
-		if err != nil {
-			return serviceName, err
-		}
-
-		networkID, ok := parameters["network_id"]
-		if !ok {
-			return "", errors.Errorf(ErrFmtNoAttribute, "network_id")
-		}
-		networkIDStr, ok := networkID.(string)
-		if !ok {
-			return "", errors.Errorf(ErrFmtUnexpectedType, "network_id")
-		}
-
-		return fmt.Sprintf("%s/%s/%s", serviceName, networkIDStr, externalName), nil
-	},
-	DisableNameInitializer: true,
+// bareIdentifier is for SDK resources whose Terraform Read uses d.Id() as the bare id
+// and takes its parents (service_name, cluster_id, ...) from the parameters. The
+// composite form was only accepted by Terraform's importer, which is not run since
+// resources are reconciled in-process. Existing composite external-names with at most
+// maxParts segments keep working.
+func bareIdentifier(kind string, maxParts int) config.ExternalName {
+	return config.ExternalName{
+		SetIdentifierArgumentFn: config.NopSetIdentifierArgument,
+		GetExternalNameFn: func(tfstate map[string]any) (string, error) {
+			id, err := config.IDAsExternalName(tfstate)
+			if err != nil {
+				return "", err
+			}
+			return bareID(kind, id, maxParts)
+		},
+		GetIDFn: func(_ context.Context, externalName string, _ map[string]any, _ map[string]any) (string, error) {
+			// If external-name is empty, the resource hasn't been created yet
+			if externalName == "" {
+				return "", nil
+			}
+			return bareID(kind, externalName, maxParts)
+		},
+		DisableNameInitializer: true,
+	}
 }
 
 var userIdentifierFromProvider = config.ExternalName{
@@ -293,85 +249,13 @@ func ipFirewallIdentifier(withSequence bool) config.ExternalName {
 	}
 }
 
-// serviceNameIdentifierFromProvider builds the "<service_name>/<id>" Terraform
-// identifier used by resources scoped to a single service.
-var serviceNameIdentifierFromProvider = config.ExternalName{
-	SetIdentifierArgumentFn: config.NopSetIdentifierArgument,
-	GetExternalNameFn:       config.IDAsExternalName,
-	GetIDFn: func(ctx context.Context, externalName string, parameters map[string]any, providerConfig map[string]any) (string, error) {
-		if externalName == "" {
-			return "", nil
-		}
-		serviceName, err := serviceName(parameters)
-		if err != nil {
-			return serviceName, err
-		}
-		return fmt.Sprintf("%s/%s", serviceName, externalName), nil
-	},
-	DisableNameInitializer: true,
-}
-
-// databaseClusterIdentifierFromProvider builds the
-// "<service_name>/<cluster_id>/<id>" Terraform identifier used by resources
-// that hang off a managed database cluster.
-var databaseClusterIdentifierFromProvider = config.ExternalName{
-	SetIdentifierArgumentFn: config.NopSetIdentifierArgument,
-	GetExternalNameFn:       config.IDAsExternalName,
-	GetIDFn: func(ctx context.Context, externalName string, parameters map[string]any, providerConfig map[string]any) (string, error) {
-		if externalName == "" {
-			return "", nil
-		}
-		serviceName, err := serviceName(parameters)
-		if err != nil {
-			return serviceName, err
-		}
-		clusterID, err := clusterID(parameters)
-		if err != nil {
-			return "", err
-		}
-		return fmt.Sprintf("%s/%s/%s", serviceName, clusterID, externalName), nil
-	},
-	DisableNameInitializer: true,
-}
-
-// databaseLogSubscriptionIdentifierFromProvider builds the
-// "<service_name>/<engine>/<cluster_id>/<id>" Terraform identifier used by
-// ovh_cloud_project_database_log_subscription.
-var databaseLogSubscriptionIdentifierFromProvider = config.ExternalName{
-	SetIdentifierArgumentFn: config.NopSetIdentifierArgument,
-	GetExternalNameFn:       config.IDAsExternalName,
-	GetIDFn: func(ctx context.Context, externalName string, parameters map[string]any, providerConfig map[string]any) (string, error) {
-		if externalName == "" {
-			return "", nil
-		}
-		serviceName, err := serviceName(parameters)
-		if err != nil {
-			return serviceName, err
-		}
-		clusterID, err := clusterID(parameters)
-		if err != nil {
-			return "", err
-		}
-		engine, ok := parameters["engine"]
-		if !ok {
-			return "", errors.Errorf(ErrFmtNoAttribute, "engine")
-		}
-		engineStr, ok := engine.(string)
-		if !ok {
-			return "", errors.Errorf(ErrFmtUnexpectedType, "engine")
-		}
-		return fmt.Sprintf("%s/%s/%s/%s", serviceName, engineStr, clusterID, externalName), nil
-	},
-	DisableNameInitializer: true,
-}
-
 // TerraformPluginSDKExternalNameConfigs contains all external name
 // configurations for Terraform Plugin SDK resources
 var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	// Import requires using a randomly generated ID from provider: nl-2e21sda
-	"ovh_cloud_project_network_private":           privateNetworkIdentifierFromProvider,
-	"ovh_cloud_project_network_private_subnet":    subnetIdentifierFromProvider,
-	"ovh_cloud_project_network_private_subnet_v2": subnetIdentifierFromProvider,
+	"ovh_cloud_project_network_private":           bareIdentifier("private network", 2),
+	"ovh_cloud_project_network_private_subnet":    bareIdentifier("subnet", 4),
+	"ovh_cloud_project_network_private_subnet_v2": bareIdentifier("subnet", 4),
 
 	"ovh_cloud_project_workflow_backup": config.NameAsIdentifier,
 	"ovh_cloud_project":                 config.IdentifierFromProvider,
@@ -426,8 +310,8 @@ var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	"ovh_dbaas_logs_output_opensearch_alias":                         config.IdentifierFromProvider,
 	"ovh_dbaas_logs_output_opensearch_index":                         config.IdentifierFromProvider,
 	"ovh_cloud_project_database":                                     config.IdentifierFromProvider,
-	"ovh_cloud_project_database_clickhouse_user":                     databaseClusterIdentifierFromProvider,
-	"ovh_cloud_project_database_log_subscription":                    databaseLogSubscriptionIdentifierFromProvider,
+	"ovh_cloud_project_database_clickhouse_user":                     bareIdentifier("database user", 3),
+	"ovh_cloud_project_database_log_subscription":                    bareIdentifier("database log subscription", 4),
 	"ovh_cloud_project_database_database":                            config.IdentifierFromProvider,
 	"ovh_cloud_project_database_integration":                         config.IdentifierFromProvider,
 	"ovh_cloud_project_database_kafka_acl":                           config.IdentifierFromProvider,
@@ -476,7 +360,7 @@ var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	// Framework resources moved to TerraformPluginFrameworkExternalNameConfigs
 	"ovh_dbaas_logs_role":                     config.IdentifierFromProvider,
 	"ovh_dbaas_logs_role_permission_stream":   config.IdentifierFromProvider,
-	"ovh_dbaas_logs_output_graylog_stream":    serviceNameIdentifierFromProvider,
+	"ovh_dbaas_logs_output_graylog_stream":    bareIdentifier("graylog stream", 2),
 	"ovh_vrack_ipv6":                          config.IdentifierFromProvider,
 	"ovh_vrack_vrackservices":                 config.IdentifierFromProvider,
 	"ovh_dedicated_server_reinstall_task":     config.IdentifierFromProvider,

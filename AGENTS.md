@@ -106,7 +106,7 @@ OVH Terraform IDs are usually composite (`serviceName/id`,
 `config.ExternalName` with a `GetIDFn` that rebuilds the ID from spec fields,
 plus `DisableNameInitializer: true`. Reusable ones live at the top of
 `config/external_name.go` (`kubeIdentifierFromProvider`,
-`subnetIdentifierFromProvider`, `postgresqlUserIdentifierFromProvider`, …).
+`bareIdentifier`, `postgresqlUserIdentifierFromProvider`, …).
 
 Two conventions matter:
 
